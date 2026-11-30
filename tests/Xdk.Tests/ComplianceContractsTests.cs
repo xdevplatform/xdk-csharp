@@ -55,6 +55,69 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
 
     
     [Fact]
+    public async Task Contract_DownloadJobResults()
+    {
+        
+        var expectedBinary = new byte[] { 0x00, 0x01, 0x58, 0x44, 0x4B, 0xFF };
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Bytes(
+            200,
+            "application/octet-stream",
+            expectedBinary));
+        
+
+        
+
+        
+        
+        var options = new ComplianceClient.DownloadJobResultsOptions();
+        options.Headers["X-Contract-Operation"] = "DownloadJobResults";
+        
+        
+        
+        options.ComplianceJobFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Compliance.DownloadJobResultsAsync("test_id", "test_token", options);
+        Assert.Equal(expectedBinary, result);
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/compliance/jobs/", captured.Path);
+        
+        Assert.Equal("DownloadJobResults", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_GetJobs()
     {
         
@@ -302,69 +365,6 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
         Assert.Contains("/2/compliance/jobs/", captured.Path);
         
         Assert.Equal("DeleteJobsById", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_DownloadJobResults()
-    {
-        
-        var expectedBinary = new byte[] { 0x00, 0x01, 0x58, 0x44, 0x4B, 0xFF };
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Bytes(
-            200,
-            "application/octet-stream",
-            expectedBinary));
-        
-
-        
-
-        
-        
-        var options = new ComplianceClient.DownloadJobResultsOptions();
-        options.Headers["X-Contract-Operation"] = "DownloadJobResults";
-        
-        
-        
-        options.ComplianceJobFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Compliance.DownloadJobResultsAsync("test_id", "test_token", options);
-        Assert.Equal(expectedBinary, result);
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/compliance/jobs/", captured.Path);
-        
-        Assert.Equal("DownloadJobResults", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));

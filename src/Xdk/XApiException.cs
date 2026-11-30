@@ -11,7 +11,7 @@ namespace Xdk;
 /// <summary>
 /// Exception thrown when an X API request returns a non-success HTTP status or fails.
 /// </summary>
-public sealed class XApiException : Exception
+public class XApiException : Exception
 {
     public HttpStatusCode StatusCode { get; }
     public int Status => (int)StatusCode;

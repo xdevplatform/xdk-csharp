@@ -42,7 +42,7 @@ public sealed class StreamClient
 
 
 
-    public sealed class LikesFirehoseOptions
+    public sealed class PostsFirehosePtOptions
     {
         
         
@@ -50,15 +50,7 @@ public sealed class StreamClient
         
         
         
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        public List<string>? LikeWithTweetAuthorFields { get; set; }
+        public List<string>? TweetFields { get; set; }
         
         
         
@@ -70,11 +62,23 @@ public sealed class StreamClient
         
         
         
+        public List<string>? PollFields { get; set; }
+        
+        
+        
         public List<string>? UserFields { get; set; }
         
         
         
-        public List<string>? TweetFields { get; set; }
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
         
         
         
@@ -83,9 +87,9 @@ public sealed class StreamClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public LikesFirehoseOptions Clone()
+        public PostsFirehosePtOptions Clone()
         {
-            var copy = (LikesFirehoseOptions)MemberwiseClone();
+            var copy = (PostsFirehosePtOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -156,214 +160,6 @@ public sealed class StreamClient
 
 
 
-    public sealed class PostsFirehoseKoOptions
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public PostsFirehoseKoOptions Clone()
-        {
-            var copy = (PostsFirehoseKoOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class ActivityOptions
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public ActivityOptions Clone()
-        {
-            var copy = (ActivityOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class LikesSample10Options
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        public List<string>? LikeWithTweetAuthorFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public LikesSample10Options Clone()
-        {
-            var copy = (LikesSample10Options)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class PostsFirehosePtOptions
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public PostsFirehosePtOptions Clone()
-        {
-            var copy = (PostsFirehosePtOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class PostsSample10Options
     {
         
@@ -423,35 +219,11 @@ public sealed class StreamClient
 
 
 
-    public sealed class PostsFirehoseJaOptions
+    public sealed class LabelsComplianceOptions
     {
         
         
         public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
         
         
         
@@ -468,9 +240,9 @@ public sealed class StreamClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public PostsFirehoseJaOptions Clone()
+        public LabelsComplianceOptions Clone()
         {
-            var copy = (PostsFirehoseJaOptions)MemberwiseClone();
+            var copy = (LabelsComplianceOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -482,89 +254,20 @@ public sealed class StreamClient
 
 
 
-    public sealed class PostsFirehoseOptions
+    public sealed class GetRuleCountsOptions
     {
         
         
-        public int? BackfillMinutes { get; set; }
+        public string? RulesCountFields { get; set; }
         
         
         
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public PostsFirehoseOptions Clone()
+        public GetRuleCountsOptions Clone()
         {
-            var copy = (PostsFirehoseOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class PostsComplianceOptions
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public PostsComplianceOptions Clone()
-        {
-            var copy = (PostsComplianceOptions)MemberwiseClone();
+            var copy = (GetRuleCountsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -611,57 +314,6 @@ public sealed class StreamClient
 
 
 
-    public sealed class PostsSampleOptions
-    {
-        
-        
-        public int? BackfillMinutes { get; set; }
-        
-        
-        
-        public List<string>? TweetFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
-        
-        
-        
-        
-        public StreamOptions? StreamOptions { get; set; }
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public PostsSampleOptions Clone()
-        {
-            var copy = (PostsSampleOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class UsersComplianceOptions
     {
         
@@ -697,20 +349,30 @@ public sealed class StreamClient
 
 
 
-    public sealed class GetRuleCountsOptions
+    public sealed class ActivityOptions
     {
         
         
-        public string? RulesCountFields { get; set; }
+        public int? BackfillMinutes { get; set; }
         
         
         
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetRuleCountsOptions Clone()
+        public ActivityOptions Clone()
         {
-            var copy = (GetRuleCountsOptions)MemberwiseClone();
+            var copy = (ActivityOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -784,7 +446,172 @@ public sealed class StreamClient
 
 
 
-    public sealed class LabelsComplianceOptions
+    public sealed class PostsFirehoseOptions
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? PollFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public PostsFirehoseOptions Clone()
+        {
+            var copy = (PostsFirehoseOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class PostsSampleOptions
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? PollFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public PostsSampleOptions Clone()
+        {
+            var copy = (PostsSampleOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class LikesFirehoseOptions
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        public List<string>? LikeWithTweetAuthorFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public LikesFirehoseOptions Clone()
+        {
+            var copy = (LikesFirehoseOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class PostsComplianceOptions
     {
         
         
@@ -805,9 +632,182 @@ public sealed class StreamClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public LabelsComplianceOptions Clone()
+        public PostsComplianceOptions Clone()
         {
-            var copy = (LabelsComplianceOptions)MemberwiseClone();
+            var copy = (PostsComplianceOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class PostsFirehoseKoOptions
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? PollFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public PostsFirehoseKoOptions Clone()
+        {
+            var copy = (PostsFirehoseKoOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class PostsFirehoseJaOptions
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? PollFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public PostsFirehoseJaOptions Clone()
+        {
+            var copy = (PostsFirehoseJaOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class LikesSample10Options
+    {
+        
+        
+        public int? BackfillMinutes { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        public List<string>? LikeWithTweetAuthorFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? TweetFields { get; set; }
+        
+        
+        
+        
+        public StreamOptions? StreamOptions { get; set; }
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public LikesSample10Options Clone()
+        {
+            var copy = (LikesSample10Options)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -887,12 +887,12 @@ public sealed class StreamClient
 
 
     
-    public EventStream<StreamLikesFirehoseResponse> LikesFirehoseStream(int partition, LikesFirehoseOptions? options = null)
+    public EventStream<StreamPostsFirehosePtResponse> PostsFirehosePtStream(int partition, PostsFirehosePtOptions? options = null)
     {
         
-        var opts = options ?? new LikesFirehoseOptions();
+        var opts = options ?? new PostsFirehosePtOptions();
         
-        var path = "/2/likes/firehose/stream";
+        var path = "/2/tweets/firehose/stream/lang/pt";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -900,6 +900,42 @@ public sealed class StreamClient
         
         
         XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
         
         
         
@@ -921,36 +957,6 @@ public sealed class StreamClient
         
         
         
-        
-        
-        XClient.AddQueryParam(queryParams, "like_with_tweet_author.fields", opts.LikeWithTweetAuthorFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
 
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
@@ -958,7 +964,7 @@ public sealed class StreamClient
         IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
 
-        return _client.OpenStream<StreamLikesFirehoseResponse>(
+        return _client.OpenStream<StreamPostsFirehosePtResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1083,362 +1089,6 @@ public sealed class StreamClient
 
 
     
-    public EventStream<StreamPostsFirehoseKoResponse> PostsFirehoseKoStream(int partition, PostsFirehoseKoOptions? options = null)
-    {
-        
-        var opts = options ?? new PostsFirehoseKoOptions();
-        
-        var path = "/2/tweets/firehose/stream/lang/ko";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamPostsFirehoseKoResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<ActivityStreamResponse> ActivityStream(ActivityOptions? options = null)
-    {
-        
-        var opts = options ?? new ActivityOptions();
-        
-        var path = "/2/activity/stream";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<ActivityStreamResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<StreamLikesSample10Response> LikesSample10Stream(int partition, LikesSample10Options? options = null)
-    {
-        
-        var opts = options ?? new LikesSample10Options();
-        
-        var path = "/2/likes/sample10/stream";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "like_with_tweet_author.fields", opts.LikeWithTweetAuthorFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamLikesSample10Response>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<StreamPostsFirehosePtResponse> PostsFirehosePtStream(int partition, PostsFirehosePtOptions? options = null)
-    {
-        
-        var opts = options ?? new PostsFirehosePtOptions();
-        
-        var path = "/2/tweets/firehose/stream/lang/pt";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamPostsFirehosePtResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public EventStream<StreamPostsSample10Response> PostsSample10Stream(int partition, PostsSample10Options? options = null)
     {
         
@@ -1540,12 +1190,12 @@ public sealed class StreamClient
 
 
     
-    public EventStream<StreamPostsFirehoseJaResponse> PostsFirehoseJaStream(int partition, PostsFirehoseJaOptions? options = null)
+    public EventStream<JsonElement> LabelsComplianceStream(LabelsComplianceOptions? options = null)
     {
         
-        var opts = options ?? new PostsFirehoseJaOptions();
+        var opts = options ?? new LabelsComplianceOptions();
         
-        var path = "/2/tweets/firehose/stream/lang/ja";
+        var path = "/2/tweets/label/stream";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1553,214 +1203,6 @@ public sealed class StreamClient
         
         
         XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamPostsFirehoseJaResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<StreamPostsFirehoseResponse> PostsFirehoseStream(int partition, PostsFirehoseOptions? options = null)
-    {
-        
-        var opts = options ?? new PostsFirehoseOptions();
-        
-        var path = "/2/tweets/firehose/stream";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamPostsFirehoseResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<JsonElement> PostsComplianceStream(int partition, PostsComplianceOptions? options = null)
-    {
-        
-        var opts = options ?? new PostsComplianceOptions();
-        
-        var path = "/2/tweets/compliance/stream";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "partition", partition);
         
         
         
@@ -1791,6 +1233,57 @@ public sealed class StreamClient
             requestBody,
             securitySchemes,
             opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetRuleCountsResponse> GetRuleCountsAsync(GetRuleCountsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetRuleCountsOptions();
+        
+        var path = "/2/tweets/search/stream/rules/counts";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "rules_count.fields", opts.RulesCountFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetRuleCountsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
     }
     
 
@@ -1843,89 +1336,6 @@ public sealed class StreamClient
         object? requestBody = null;
 
         return _client.OpenStream<JsonElement>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            securitySchemes,
-            opts.StreamOptions);
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public EventStream<StreamPostsSampleResponse> PostsSampleStream(PostsSampleOptions? options = null)
-    {
-        
-        var opts = options ?? new PostsSampleOptions();
-        
-        var path = "/2/tweets/sample/stream";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-
-        return _client.OpenStream<StreamPostsSampleResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2014,19 +1424,31 @@ public sealed class StreamClient
 
 
     
-    public Task<GetRuleCountsResponse> GetRuleCountsAsync(GetRuleCountsOptions? options = null, CancellationToken cancellationToken = default)
+    public EventStream<ActivityStreamResponse> ActivityStream(ActivityOptions? options = null)
     {
         
-        var opts = options ?? new GetRuleCountsOptions();
+        var opts = options ?? new ActivityOptions();
         
-        var path = "/2/tweets/search/stream/rules/counts";
+        var path = "/2/activity/stream";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "rules_count.fields", opts.RulesCountFields);
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
         
         
         
@@ -2036,19 +1458,15 @@ public sealed class StreamClient
 
         IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
-        var contentType = "application/json";
 
-        
-        return _client.SendJsonAsync<GetRuleCountsResponse>(
+        return _client.OpenStream<ActivityStreamResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
             requestBody,
-            contentType,
             securitySchemes,
-            cancellationToken);
-        
+            opts.StreamOptions);
     }
     
 
@@ -2203,12 +1621,12 @@ public sealed class StreamClient
 
 
     
-    public EventStream<JsonElement> LabelsComplianceStream(LabelsComplianceOptions? options = null)
+    public EventStream<StreamPostsFirehoseResponse> PostsFirehoseStream(int partition, PostsFirehoseOptions? options = null)
     {
         
-        var opts = options ?? new LabelsComplianceOptions();
+        var opts = options ?? new PostsFirehoseOptions();
         
-        var path = "/2/tweets/label/stream";
+        var path = "/2/tweets/firehose/stream";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -2216,6 +1634,291 @@ public sealed class StreamClient
         
         
         XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamPostsFirehoseResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<StreamPostsSampleResponse> PostsSampleStream(PostsSampleOptions? options = null)
+    {
+        
+        var opts = options ?? new PostsSampleOptions();
+        
+        var path = "/2/tweets/sample/stream";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamPostsSampleResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<StreamLikesFirehoseResponse> LikesFirehoseStream(int partition, LikesFirehoseOptions? options = null)
+    {
+        
+        var opts = options ?? new LikesFirehoseOptions();
+        
+        var path = "/2/likes/firehose/stream";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "like_with_tweet_author.fields", opts.LikeWithTweetAuthorFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamLikesFirehoseResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<JsonElement> PostsComplianceStream(int partition, PostsComplianceOptions? options = null)
+    {
+        
+        var opts = options ?? new PostsComplianceOptions();
+        
+        var path = "/2/tweets/compliance/stream";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
         
         
         
@@ -2239,6 +1942,303 @@ public sealed class StreamClient
         object? requestBody = null;
 
         return _client.OpenStream<JsonElement>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<StreamPostsFirehoseKoResponse> PostsFirehoseKoStream(int partition, PostsFirehoseKoOptions? options = null)
+    {
+        
+        var opts = options ?? new PostsFirehoseKoOptions();
+        
+        var path = "/2/tweets/firehose/stream/lang/ko";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamPostsFirehoseKoResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<StreamPostsFirehoseJaResponse> PostsFirehoseJaStream(int partition, PostsFirehoseJaOptions? options = null)
+    {
+        
+        var opts = options ?? new PostsFirehoseJaOptions();
+        
+        var path = "/2/tweets/firehose/stream/lang/ja";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamPostsFirehoseJaResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            securitySchemes,
+            opts.StreamOptions);
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public EventStream<StreamLikesSample10Response> LikesSample10Stream(int partition, LikesSample10Options? options = null)
+    {
+        
+        var opts = options ?? new LikesSample10Options();
+        
+        var path = "/2/likes/sample10/stream";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "backfill_minutes", opts.BackfillMinutes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "partition", partition);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "like_with_tweet_author.fields", opts.LikeWithTweetAuthorFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "tweet.fields", opts.TweetFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+
+        return _client.OpenStream<StreamLikesSample10Response>(
             new HttpMethod("GET"),
             path,
             queryParams,

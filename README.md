@@ -9,7 +9,7 @@ Official C# / .NET SDK for the X API v2 (.NET 8+, zero external runtime dependen
 ## Installation
 
 ```bash
-dotnet add package XDevPlatform.Xdk --version 0.2.0
+dotnet add package XDevPlatform.Xdk --version 0.3.0
 ```
 
 ## Quick Start
@@ -36,7 +36,7 @@ Console.WriteLine(response.Data);
 ## Pagination & Streaming
 
 - Paginated endpoints expose `*Pages(...)` returning `Paginator<T>` (`IAsyncEnumerable<T>`), enabling `await foreach (var page in client.Users.GetFollowersPages(id))`.
-- Streaming endpoints return `EventStream<T>` (`IAsyncEnumerable<T>` and `IAsyncDisposable`) with incremental UTF-8 line decoding and exponential backoff reconnection.
+- Streaming endpoints return `EventStream<T>` (`IAsyncEnumerable<T>` and `IAsyncDisposable`) with incremental UTF-8 line decoding, exponential backoff reconnection, heartbeat callbacks (`OnKeepAlive`), `ReconnectOnClose`, and opt-in `IdleTimeout` (e.g. `TimeSpan.FromSeconds(60)`) to recover silently stalled connections.
 
 ## Examples & Continuous Canary
 
