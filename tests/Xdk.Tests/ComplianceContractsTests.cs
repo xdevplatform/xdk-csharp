@@ -55,69 +55,6 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
 
     
     [Fact]
-    public async Task Contract_DownloadJobResults()
-    {
-        
-        var expectedBinary = new byte[] { 0x00, 0x01, 0x58, 0x44, 0x4B, 0xFF };
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Bytes(
-            200,
-            "application/octet-stream",
-            expectedBinary));
-        
-
-        
-
-        
-        
-        var options = new ComplianceClient.DownloadJobResultsOptions();
-        options.Headers["X-Contract-Operation"] = "DownloadJobResults";
-        
-        
-        
-        options.ComplianceJobFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Compliance.DownloadJobResultsAsync("test_id", "test_token", options);
-        Assert.Equal(expectedBinary, result);
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/compliance/jobs/", captured.Path);
-        
-        Assert.Equal("DownloadJobResults", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_GetJobs()
     {
         
@@ -253,6 +190,82 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
     }
     
     [Fact]
+    public async Task Contract_UploadJobSubmission()
+    {
+        
+        var mockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqBody = Encoding.UTF8.GetBytes("binary_submission_payload");
+        
+        
+
+        
+        
+        var options = new ComplianceClient.UploadJobSubmissionOptions();
+        options.Headers["X-Contract-Operation"] = "UploadJobSubmission";
+        
+        
+        
+        options.ComplianceJobFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Compliance.UploadJobSubmissionAsync("test_id", "test_token", reqBody, options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("PUT", captured!.Method);
+        Assert.Contains("/2/compliance/jobs/", captured.Path);
+        
+        Assert.Equal("UploadJobSubmission", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_GetJobsById()
     {
         
@@ -373,25 +386,22 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_UploadJobSubmission()
+    public async Task Contract_DownloadJobResults()
     {
         
-        var mockJson = "{\"data\":{\"created_at\":\"test_value\",\"download_expires_at\":\"test_value\",\"download_url\":\"test_value\",\"id\":\"1234567890\",\"name\":\"test_value\",\"resumable\":true,\"status\":\"test_value\",\"type\":\"test_value\",\"upload_expires_at\":\"test_value\",\"upload_url\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+        var expectedBinary = new byte[] { 0x00, 0x01, 0x58, 0x44, 0x4B, 0xFF };
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Bytes(
             200,
-            mockJson));
+            "application/octet-stream",
+            expectedBinary));
+        
+
         
 
         
         
-        var reqBody = Encoding.UTF8.GetBytes("binary_submission_payload");
-        
-        
-
-        
-        
-        var options = new ComplianceClient.UploadJobSubmissionOptions();
-        options.Headers["X-Contract-Operation"] = "UploadJobSubmission";
+        var options = new ComplianceClient.DownloadJobResultsOptions();
+        options.Headers["X-Contract-Operation"] = "DownloadJobResults";
         
         
         
@@ -419,31 +429,21 @@ public class ComplianceContractsTests : IClassFixture<ComplianceLoopbackFixture>
         
         
         
-        
-        
-        
-        
 
         
-        var result = await _client.Compliance.UploadJobSubmissionAsync("test_id", "test_token", reqBody, options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        var result = await _client.Compliance.DownloadJobResultsAsync("test_id", "test_token", options);
+        Assert.Equal(expectedBinary, result);
         
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("PUT", captured!.Method);
+        Assert.Equal("GET", captured!.Method);
         Assert.Contains("/2/compliance/jobs/", captured.Path);
         
-        Assert.Equal("UploadJobSubmission", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("DownloadJobResults", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
         
         
     }

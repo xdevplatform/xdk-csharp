@@ -42,31 +42,6 @@ public sealed class ComplianceClient
 
 
 
-    public sealed class DownloadJobResultsOptions
-    {
-        
-        
-        public List<string>? ComplianceJobFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public DownloadJobResultsOptions Clone()
-        {
-            var copy = (DownloadJobResultsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class GetJobsOptions
     {
         
@@ -110,6 +85,31 @@ public sealed class ComplianceClient
         public CreateJobsOptions Clone()
         {
             var copy = (CreateJobsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class UploadJobSubmissionOptions
+    {
+        
+        
+        public List<string>? ComplianceJobFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public UploadJobSubmissionOptions Clone()
+        {
+            var copy = (UploadJobSubmissionOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -171,7 +171,7 @@ public sealed class ComplianceClient
 
 
 
-    public sealed class UploadJobSubmissionOptions
+    public sealed class DownloadJobResultsOptions
     {
         
         
@@ -182,9 +182,9 @@ public sealed class ComplianceClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public UploadJobSubmissionOptions Clone()
+        public DownloadJobResultsOptions Clone()
         {
-            var copy = (UploadJobSubmissionOptions)MemberwiseClone();
+            var copy = (DownloadJobResultsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -194,67 +194,6 @@ public sealed class ComplianceClient
 
 
 
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<byte[]> DownloadJobResultsAsync(string id, string token, DownloadJobResultsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new DownloadJobResultsOptions();
-        
-        var path = "/2/compliance/jobs/{id}/download";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "token", token);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "compliance_job.fields", opts.ComplianceJobFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendBytesAsync(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
 
 
 
@@ -356,6 +295,67 @@ public sealed class ComplianceClient
         
         return _client.SendJsonAsync<CreateComplianceJobsResponse>(
             new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UploadComplianceJobSubmissionResponse> UploadJobSubmissionAsync(string id, string token, byte[] body, UploadJobSubmissionOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new UploadJobSubmissionOptions();
+        
+        var path = "/2/compliance/jobs/{id}/upload";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "token", token);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "compliance_job.fields", opts.ComplianceJobFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = body;
+        var contentType = "application/octet-stream";
+
+        
+        return _client.SendJsonAsync<UploadComplianceJobSubmissionResponse>(
+            new HttpMethod("PUT"),
             path,
             queryParams,
             extraHeaders,
@@ -490,12 +490,12 @@ public sealed class ComplianceClient
 
 
     
-    public Task<UploadComplianceJobSubmissionResponse> UploadJobSubmissionAsync(string id, string token, byte[] body, UploadJobSubmissionOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<byte[]> DownloadJobResultsAsync(string id, string token, DownloadJobResultsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new UploadJobSubmissionOptions();
+        var opts = options ?? new DownloadJobResultsOptions();
         
-        var path = "/2/compliance/jobs/{id}/upload";
+        var path = "/2/compliance/jobs/{id}/download";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -521,12 +521,12 @@ public sealed class ComplianceClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = body;
-        var contentType = "application/octet-stream";
+        object? requestBody = null;
+        var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UploadComplianceJobSubmissionResponse>(
-            new HttpMethod("PUT"),
+        return _client.SendBytesAsync(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,

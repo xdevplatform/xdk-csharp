@@ -69,7 +69,7 @@ public class PostsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_GetQuoted()
+    public async Task Paginate_SearchAll()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -104,7 +104,7 @@ public class PostsPaginationTests
         
         
 
-        var paginator = client.Posts.GetQuotedPages("test_id");
+        var paginator = client.Posts.SearchAllPages("test_query");
         var pages = 0;
         await foreach (var page in paginator)
         {
@@ -122,9 +122,9 @@ public class PostsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_GetRepostedBy()
+    public async Task Paginate_GetPostDrafts()
     {
-        var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
+        var itemJson = "{\"id\":\"test_value\",\"text\":\"test_value\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
         var page2 = "{\"data\":[" + itemJson + "],\"meta\":{\"result_count\":1}}";
         var callIndex = 0;
@@ -151,13 +151,8 @@ public class PostsPaginationTests
 
         
         
-        
-        
-        
-        
-        
 
-        var paginator = client.Posts.GetRepostedByPages("test_id");
+        var paginator = client.Posts.GetPostDraftsPages();
         var pages = 0;
         await foreach (var page in paginator)
         {
@@ -228,7 +223,7 @@ public class PostsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_SearchAll()
+    public async Task Paginate_GetRepostedBy()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -263,7 +258,7 @@ public class PostsPaginationTests
         
         
 
-        var paginator = client.Posts.SearchAllPages("test_query");
+        var paginator = client.Posts.GetRepostedByPages("test_id");
         var pages = 0;
         await foreach (var page in paginator)
         {
@@ -334,9 +329,9 @@ public class PostsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_GetPostDrafts()
+    public async Task Paginate_GetQuoted()
     {
-        var itemJson = "{\"id\":\"test_value\",\"text\":\"test_value\"}";
+        var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
         var page2 = "{\"data\":[" + itemJson + "],\"meta\":{\"result_count\":1}}";
         var callIndex = 0;
@@ -363,8 +358,13 @@ public class PostsPaginationTests
 
         
         
+        
+        
+        
+        
+        
 
-        var paginator = client.Posts.GetPostDraftsPages();
+        var paginator = client.Posts.GetQuotedPages("test_id");
         var pages = 0;
         await foreach (var page in paginator)
         {

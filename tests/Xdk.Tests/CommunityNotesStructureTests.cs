@@ -29,6 +29,11 @@ public class CommunityNotesStructureTests
 
         
         Assert.True(
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on CommunityNotesClient");
+        
+        
+        Assert.True(
             methodNames.Contains("SearchWrittenAsync") || methodNames.Contains("SearchWrittenStream"),
             "Expected SearchWrittenAsync or SearchWrittenStream on CommunityNotesClient");
         
@@ -40,11 +45,6 @@ public class CommunityNotesStructureTests
             "Expected SearchEligiblePostsAsync or SearchEligiblePostsStream on CommunityNotesClient");
         
         Assert.Contains("SearchEligiblePostsPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on CommunityNotesClient");
         
         
         Assert.True(

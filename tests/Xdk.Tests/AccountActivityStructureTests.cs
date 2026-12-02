@@ -29,11 +29,6 @@ public class AccountActivityStructureTests
 
         
         Assert.True(
-            methodNames.Contains("DeleteSubscriptionAsync") || methodNames.Contains("DeleteSubscriptionStream"),
-            "Expected DeleteSubscriptionAsync or DeleteSubscriptionStream on AccountActivityClient");
-        
-        
-        Assert.True(
             methodNames.Contains("ValidateSubscriptionAsync") || methodNames.Contains("ValidateSubscriptionStream"),
             "Expected ValidateSubscriptionAsync or ValidateSubscriptionStream on AccountActivityClient");
         
@@ -46,6 +41,11 @@ public class AccountActivityStructureTests
         Assert.True(
             methodNames.Contains("GetSubscriptionsAsync") || methodNames.Contains("GetSubscriptionsStream"),
             "Expected GetSubscriptionsAsync or GetSubscriptionsStream on AccountActivityClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteSubscriptionAsync") || methodNames.Contains("DeleteSubscriptionStream"),
+            "Expected DeleteSubscriptionAsync or DeleteSubscriptionStream on AccountActivityClient");
         
         
         Assert.True(

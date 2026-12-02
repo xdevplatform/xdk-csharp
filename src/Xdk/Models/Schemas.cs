@@ -18883,7 +18883,7 @@ public partial class RemoveChatGroupMembersGroupKeyRotationData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? EncryptedTitle { get; set; }
 
-    /// <summary>Message keys re-encrypted with the rotated conversation key.</summary>
+    /// <summary>Pin keys re-wrapped with the rotated conversation key.</summary>
 
     [JsonPropertyName("rotated_pmk_bundle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -18927,7 +18927,19 @@ public partial class RemoveChatGroupMembersGroupKeyRotationDataConversationParti
 /// </summary>
 public partial class RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle
 {
-    /// <summary>Base64-encoded message key, encrypted with the new conversation key.</summary>
+    /// <summary>Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key.</summary>
+
+    [JsonPropertyName("base64_encoded_encrypted_edit_message_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Base64EncodedEncryptedEditMessageKey { get; set; }
+
+    /// <summary>Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key.</summary>
+
+    [JsonPropertyName("base64_encoded_encrypted_message_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Base64EncodedEncryptedMessageKey { get; set; }
+
+    /// <summary>Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key.</summary>
 
     [JsonPropertyName("base64_encoded_encrypted_pmk")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -22749,7 +22761,7 @@ public partial class UpdateChatGroupRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<string>? ModifiedFields { get; set; }
 
-    /// <summary>Message keys re-encrypted with the rotated conversation key.</summary>
+    /// <summary>Pin keys re-wrapped with the rotated conversation key.</summary>
 
     [JsonPropertyName("rotated_pmk_bundle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -22805,7 +22817,19 @@ public partial class UpdateChatGroupResponseData
 /// </summary>
 public partial class UpdateChatGroupRotatedPmkBundle
 {
-    /// <summary>Base64-encoded message key, encrypted with the new conversation key.</summary>
+    /// <summary>Base64-encoded per-message key of the pinned message's latest edit, wrapped with the rotated conversation key.</summary>
+
+    [JsonPropertyName("base64_encoded_encrypted_edit_message_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Base64EncodedEncryptedEditMessageKey { get; set; }
+
+    /// <summary>Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key.</summary>
+
+    [JsonPropertyName("base64_encoded_encrypted_message_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Base64EncodedEncryptedMessageKey { get; set; }
+
+    /// <summary>Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key.</summary>
 
     [JsonPropertyName("base64_encoded_encrypted_pmk")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
