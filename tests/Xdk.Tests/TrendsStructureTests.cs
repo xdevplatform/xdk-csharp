@@ -29,13 +29,13 @@ public class TrendsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("GetPersonalizedAsync") || methodNames.Contains("GetPersonalizedStream"),
-            "Expected GetPersonalizedAsync or GetPersonalizedStream on TrendsClient");
+            methodNames.Contains("GetByWoeidAsync") || methodNames.Contains("GetByWoeidStream"),
+            "Expected GetByWoeidAsync or GetByWoeidStream on TrendsClient");
         
         
         Assert.True(
-            methodNames.Contains("GetByWoeidAsync") || methodNames.Contains("GetByWoeidStream"),
-            "Expected GetByWoeidAsync or GetByWoeidStream on TrendsClient");
+            methodNames.Contains("GetPersonalizedAsync") || methodNames.Contains("GetPersonalizedStream"),
+            "Expected GetPersonalizedAsync or GetPersonalizedStream on TrendsClient");
         
         
         Assert.True(

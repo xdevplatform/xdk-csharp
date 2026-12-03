@@ -16679,7 +16679,7 @@ public partial class MuteChatConversationResponseData
 /// </summary>
 public partial class MuteChatUserRequest
 {
-    /// <summary>A broadcast whose host's chats the user is muted in. Required with `message_id`.</summary>
+    /// <summary>A live broadcast whose host's chats the user is muted in. Required with `message_id`. Cannot be combined with `host_id`.</summary>
 
     [JsonPropertyName("broadcast_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -16690,6 +16690,12 @@ public partial class MuteChatUserRequest
     [JsonPropertyName("end_at_ms")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? EndAtMs { get; set; }
+
+    /// <summary>The host whose chats the user is muted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`.</summary>
+
+    [JsonPropertyName("host_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? HostId { get; set; }
 
     /// <summary>A chat message in `broadcast_id` to remove while muting the user.</summary>
 
