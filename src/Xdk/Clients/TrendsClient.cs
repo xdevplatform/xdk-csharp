@@ -42,20 +42,20 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetLocationsOptions
+    public sealed class GetPersonalizedOptions
     {
         
         
-        public List<string>? TrendLocationFields { get; set; }
+        public List<string>? PersonalizedTrendFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetLocationsOptions Clone()
+        public GetPersonalizedOptions Clone()
         {
-            var copy = (GetLocationsOptions)MemberwiseClone();
+            var copy = (GetPersonalizedOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -96,20 +96,20 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetPersonalizedOptions
+    public sealed class GetLocationsOptions
     {
         
         
-        public List<string>? PersonalizedTrendFields { get; set; }
+        public List<string>? TrendLocationFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetPersonalizedOptions Clone()
+        public GetLocationsOptions Clone()
         {
-            var copy = (GetPersonalizedOptions)MemberwiseClone();
+            var copy = (GetLocationsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -130,19 +130,19 @@ public sealed class TrendsClient
 
 
     
-    public Task<GetTrendsLocationsResponse> GetLocationsAsync(GetLocationsOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetLocationsOptions();
+        var opts = options ?? new GetPersonalizedOptions();
         
-        var path = "/2/trends/locations";
+        var path = "/2/users/personalized_trends";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "trend_location.fields", opts.TrendLocationFields);
+        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
         
         
         
@@ -150,12 +150,12 @@ public sealed class TrendsClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetTrendsLocationsResponse>(
+        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -242,19 +242,19 @@ public sealed class TrendsClient
 
 
     
-    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetTrendsLocationsResponse> GetLocationsAsync(GetLocationsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetPersonalizedOptions();
+        var opts = options ?? new GetLocationsOptions();
         
-        var path = "/2/users/personalized_trends";
+        var path = "/2/trends/locations";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
+        XClient.AddQueryParam(queryParams, "trend_location.fields", opts.TrendLocationFields);
         
         
         
@@ -262,12 +262,12 @@ public sealed class TrendsClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
+        return _client.SendJsonAsync<GetTrendsLocationsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

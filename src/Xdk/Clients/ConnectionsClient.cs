@@ -104,10 +104,14 @@ public sealed class ConnectionsClient
 
 
     
-    public Task<DeleteAllConnectionsResponse> DeleteAllAsync(CancellationToken cancellationToken = default)
+    public Task<DeleteConnectionsByEndpointResponse> DeleteByEndpointAsync(string endpointId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/connections/all";
+        var path = "/2/connections/{endpoint_id}";
+        
+        
+        path = path.Replace("{endpoint_id}", XClient.EncodePathSegment(endpointId));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -121,7 +125,7 @@ public sealed class ConnectionsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteAllConnectionsResponse>(
+        return _client.SendJsonAsync<DeleteConnectionsByEndpointResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,
@@ -147,14 +151,10 @@ public sealed class ConnectionsClient
 
 
     
-    public Task<DeleteConnectionsByEndpointResponse> DeleteByEndpointAsync(string endpointId, CancellationToken cancellationToken = default)
+    public Task<DeleteAllConnectionsResponse> DeleteAllAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/connections/{endpoint_id}";
-        
-        
-        path = path.Replace("{endpoint_id}", XClient.EncodePathSegment(endpointId));
-        
+        var path = "/2/connections/all";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -168,7 +168,7 @@ public sealed class ConnectionsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteConnectionsByEndpointResponse>(
+        return _client.SendJsonAsync<DeleteAllConnectionsResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,

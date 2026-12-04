@@ -36,8 +36,13 @@ public class CommunityNotesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on CommunityNotesClient");
+            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
+            "Expected DeleteAsync or DeleteStream on CommunityNotesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("EvaluateAsync") || methodNames.Contains("EvaluateStream"),
+            "Expected EvaluateAsync or EvaluateStream on CommunityNotesClient");
         
         
         Assert.True(
@@ -48,13 +53,8 @@ public class CommunityNotesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
-            "Expected DeleteAsync or DeleteStream on CommunityNotesClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("EvaluateAsync") || methodNames.Contains("EvaluateStream"),
-            "Expected EvaluateAsync or EvaluateStream on CommunityNotesClient");
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on CommunityNotesClient");
         
         
     }

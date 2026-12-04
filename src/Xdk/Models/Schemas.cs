@@ -2545,6 +2545,34 @@ public partial class ChatConversationInvite
 
 
 /// <summary>
+/// Model for ChatConversationKey
+/// </summary>
+public partial class ChatConversationKey
+{
+    /// <summary>Public ID of the conversation this key belongs to (hyphen-joined for 1:1 chats, g-prefixed for groups).</summary>
+
+    [JsonPropertyName("conversation_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ConversationId { get; set; }
+
+    /// <summary>Base64-encoded Thrift MessageEvent wrapping a ConversationKeyChangeEvent. Decode and decrypt client-side with the Chat XDK.</summary>
+
+    [JsonPropertyName("encoded_event")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? EncodedEvent { get; set; }
+
+    /// <summary>Version identifier of this conversation encryption key.</summary>
+
+    [JsonPropertyName("key_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? KeyVersion { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for ChatGroupInvite
 /// </summary>
 public partial class ChatGroupInvite
@@ -3204,6 +3232,32 @@ public partial class Connection
     [JsonPropertyName("id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Id { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for ConversationKeyOutOfDateProblem
+/// </summary>
+public partial class ConversationKeyOutOfDateProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -11221,6 +11275,28 @@ public partial class GetChatConversationEventsResponse
 
 
 /// <summary>
+/// Model for GetChatConversationKeysResponse
+/// </summary>
+public partial class GetChatConversationKeysResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ChatConversationKey>? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonPropertyName("meta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GetChatConversationKeysResponseMeta? Meta { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for GetChatConversationPinnedMessagesResponse
 /// </summary>
 public partial class GetChatConversationPinnedMessagesResponse
@@ -18235,6 +18311,32 @@ public partial class PublicKey
 
 
 /// <summary>
+/// Model for RecipientKeyChangedProblem
+/// </summary>
+public partial class RecipientKeyChangedProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for RecipientNotMessageableProblem
 /// </summary>
 public partial class RecipientNotMessageableProblem
@@ -20604,6 +20706,32 @@ public partial class StreamPostsSampleResponse
     [JsonPropertyName("includes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Expansions? Includes { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for TooManyRequestsProblem
+/// </summary>
+public partial class TooManyRequestsProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -25479,6 +25607,22 @@ public partial class GetChatConversationEventsResponseMeta
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? NextToken { get; set; }
 
+    /// <summary>Number of items in the data array.</summary>
+
+    [JsonPropertyName("result_count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ResultCount { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for GetChatConversationKeysResponseMeta
+/// </summary>
+public partial class GetChatConversationKeysResponseMeta
+{
     /// <summary>Number of items in the data array.</summary>
 
     [JsonPropertyName("result_count")]

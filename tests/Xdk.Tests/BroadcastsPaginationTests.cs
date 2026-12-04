@@ -16,7 +16,7 @@ public class BroadcastsPaginationTests
 {
     
     [Fact]
-    public async Task Paginate_ListScheduled()
+    public async Task Paginate_GetChatMutedUsers()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -46,7 +46,7 @@ public class BroadcastsPaginationTests
         
         
 
-        var paginator = client.Broadcasts.ListScheduledPages();
+        var paginator = client.Broadcasts.GetChatMutedUsersPages();
         var pages = 0;
         await foreach (var page in paginator)
         {
@@ -165,7 +165,7 @@ public class BroadcastsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_GetChatMutedUsers()
+    public async Task Paginate_ListScheduled()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -195,7 +195,7 @@ public class BroadcastsPaginationTests
         
         
 
-        var paginator = client.Broadcasts.GetChatMutedUsersPages();
+        var paginator = client.Broadcasts.ListScheduledPages();
         var pages = 0;
         await foreach (var page in paginator)
         {

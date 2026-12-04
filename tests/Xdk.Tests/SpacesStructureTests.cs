@@ -29,8 +29,8 @@ public class SpacesStructureTests
 
         
         Assert.True(
-            methodNames.Contains("GetByCreatorIdsAsync") || methodNames.Contains("GetByCreatorIdsStream"),
-            "Expected GetByCreatorIdsAsync or GetByCreatorIdsStream on SpacesClient");
+            methodNames.Contains("GetByIdAsync") || methodNames.Contains("GetByIdStream"),
+            "Expected GetByIdAsync or GetByIdStream on SpacesClient");
         
         
         Assert.True(
@@ -41,13 +41,8 @@ public class SpacesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetByIdAsync") || methodNames.Contains("GetByIdStream"),
-            "Expected GetByIdAsync or GetByIdStream on SpacesClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
-            "Expected SearchAsync or SearchStream on SpacesClient");
+            methodNames.Contains("GetByIdsAsync") || methodNames.Contains("GetByIdsStream"),
+            "Expected GetByIdsAsync or GetByIdsStream on SpacesClient");
         
         
         Assert.True(
@@ -58,8 +53,13 @@ public class SpacesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetByIdsAsync") || methodNames.Contains("GetByIdsStream"),
-            "Expected GetByIdsAsync or GetByIdsStream on SpacesClient");
+            methodNames.Contains("GetByCreatorIdsAsync") || methodNames.Contains("GetByCreatorIdsStream"),
+            "Expected GetByCreatorIdsAsync or GetByCreatorIdsStream on SpacesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
+            "Expected SearchAsync or SearchStream on SpacesClient");
         
         
     }
