@@ -67,14 +67,6 @@ public sealed class MediaClient
 
 
 
-
-
-
-
-
-
-
-
     public sealed class GetByKeyOptions
     {
         
@@ -100,24 +92,52 @@ public sealed class MediaClient
 
 
 
-    public sealed class GetLibraryCategoriesOptions
+
+
+
+
+
+
+
+
+    public sealed class GetUploadStatusOptions
     {
         
         
-        public string? Lang { get; set; }
+        public string? Command { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetLibraryCategoriesOptions Clone()
+        public GetUploadStatusOptions Clone()
         {
-            var copy = (GetLibraryCategoriesOptions)MemberwiseClone();
+            var copy = (GetUploadStatusOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -178,40 +198,20 @@ public sealed class MediaClient
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetUploadStatusOptions
+    public sealed class GetLibraryCategoriesOptions
     {
         
         
-        public string? Command { get; set; }
+        public string? Lang { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetUploadStatusOptions Clone()
+        public GetLibraryCategoriesOptions Clone()
         {
-            var copy = (GetUploadStatusOptions)MemberwiseClone();
+            var copy = (GetLibraryCategoriesOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -293,96 +293,6 @@ public sealed class MediaClient
 
 
     
-    public Task<AddMediaToLibraryResponse> AddToLibraryAsync(AddMediaToLibraryRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/library";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AddMediaToLibraryResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetAmplifyProgramResponse> GetAmplifyProgramAsync(string programId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/amplify/programs/{program_id}";
-        
-        
-        path = path.Replace("{program_id}", XClient.EncodePathSegment(programId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetAmplifyProgramResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<GetMediaByMediaKeyResponse> GetByKeyAsync(string mediaKey, GetByKeyOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -438,19 +348,115 @@ public sealed class MediaClient
 
 
     
-    public Task<GetMediaLibraryCategoriesResponse> GetLibraryCategoriesAsync(GetLibraryCategoriesOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<AddPostToAmplifyProgramsResponse> AddPostToAmplifyProgramsAsync(AddPostToAmplifyProgramsRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetLibraryCategoriesOptions();
+        var path = "/2/media/amplify/posts";
         
-        var path = "/2/media/library/categories";
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddPostToAmplifyProgramsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetAmplifyProgramPostsResponse> GetAmplifyProgramPostsAsync(string programId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/amplify/programs/{program_id}/posts";
+        
+        
+        path = path.Replace("{program_id}", XClient.EncodePathSegment(programId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetAmplifyProgramPostsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetMediaUploadStatusResponse> GetUploadStatusAsync(string mediaId, GetUploadStatusOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetUploadStatusOptions();
+        
+        var path = "/2/media/upload";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "lang", opts.Lang);
+        XClient.AddQueryParam(queryParams, "media_id", mediaId);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "command", opts.Command);
         
         
         
@@ -463,8 +469,141 @@ public sealed class MediaClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetMediaLibraryCategoriesResponse>(
+        return _client.SendJsonAsync<GetMediaUploadStatusResponse>(
             new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<MediaUploadResponse> UploadAsync(MediaUploadRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/upload";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<MediaUploadResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<FinalizeMediaUploadResponse> FinalizeUploadAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/upload/{id}/finalize";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<FinalizeMediaUploadResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<InitializeMediaUploadResponse> InitializeUploadAsync(InitializeMediaUploadRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/upload/initialize";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<InitializeMediaUploadResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -551,304 +690,6 @@ public sealed class MediaClient
         
         return _client.SendJsonAsync<DeleteMediaSubtitlesResponse>(
             new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<AppendMediaUploadResponse> AppendUploadAsync(string id, AppendMediaUploadRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/upload/{id}/append";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AppendMediaUploadResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetAmplifyProgramPostsResponse> GetAmplifyProgramPostsAsync(string programId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/amplify/programs/{program_id}/posts";
-        
-        
-        path = path.Replace("{program_id}", XClient.EncodePathSegment(programId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetAmplifyProgramPostsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetAmplifyProgramsResponse> GetAmplifyProgramsAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/amplify/programs";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetAmplifyProgramsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetMediaAnalyticsResponse> GetAnalyticsAsync(List<string> mediaKeys, string startTime, string endTime, GetAnalyticsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetAnalyticsOptions();
-        
-        var path = "/2/media/analytics";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media_keys", mediaKeys);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", startTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", endTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "granularity", opts.Granularity);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media_analytics.fields", opts.MediaAnalyticsFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetMediaAnalyticsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateMediaMetadataResponse> CreateMetadataAsync(CreateMediaMetadataRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/metadata";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateMediaMetadataResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<AddPostToAmplifyProgramsResponse> AddPostToAmplifyProgramsAsync(AddPostToAmplifyProgramsRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/amplify/posts";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AddPostToAmplifyProgramsResponse>(
-            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -967,56 +808,13 @@ public sealed class MediaClient
 
 
     
-    public Task<InitializeMediaUploadResponse> InitializeUploadAsync(InitializeMediaUploadRequest body, CancellationToken cancellationToken = default)
+    public Task<GetAmplifyProgramResponse> GetAmplifyProgramAsync(string programId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/media/upload/initialize";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<InitializeMediaUploadResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<FinalizeMediaUploadResponse> FinalizeUploadAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/media/upload/{id}/finalize";
+        var path = "/2/media/amplify/programs/{program_id}";
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        path = path.Replace("{program_id}", XClient.EncodePathSegment(programId));
         
         
 
@@ -1031,64 +829,7 @@ public sealed class MediaClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<FinalizeMediaUploadResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetMediaUploadStatusResponse> GetUploadStatusAsync(string mediaId, GetUploadStatusOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetUploadStatusOptions();
-        
-        var path = "/2/media/upload";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media_id", mediaId);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "command", opts.Command);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetMediaUploadStatusResponse>(
+        return _client.SendJsonAsync<GetAmplifyProgramResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1114,10 +855,57 @@ public sealed class MediaClient
 
 
     
-    public Task<MediaUploadResponse> UploadAsync(MediaUploadRequest body, CancellationToken cancellationToken = default)
+    public Task<GetAmplifyProgramsResponse> GetAmplifyProgramsAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/media/upload";
+        var path = "/2/media/amplify/programs";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetAmplifyProgramsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AppendMediaUploadResponse> AppendUploadAsync(string id, AppendMediaUploadRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/upload/{id}/append";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1131,7 +919,219 @@ public sealed class MediaClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<MediaUploadResponse>(
+        return _client.SendJsonAsync<AppendMediaUploadResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetMediaAnalyticsResponse> GetAnalyticsAsync(List<string> mediaKeys, string startTime, string endTime, GetAnalyticsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetAnalyticsOptions();
+        
+        var path = "/2/media/analytics";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media_keys", mediaKeys);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", startTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", endTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "granularity", opts.Granularity);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media_analytics.fields", opts.MediaAnalyticsFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetMediaAnalyticsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddMediaToLibraryResponse> AddToLibraryAsync(AddMediaToLibraryRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/library";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddMediaToLibraryResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetMediaLibraryCategoriesResponse> GetLibraryCategoriesAsync(GetLibraryCategoriesOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetLibraryCategoriesOptions();
+        
+        var path = "/2/media/library/categories";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "lang", opts.Lang);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetMediaLibraryCategoriesResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateMediaMetadataResponse> CreateMetadataAsync(CreateMediaMetadataRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/media/metadata";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateMediaMetadataResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,

@@ -56,14 +56,27 @@ public sealed class OAuth2Pkce
             throw new ArgumentOutOfRangeException(nameof(length), "RFC 7636 requires verifier length 43..128.");
         }
         var byteLen = (int)Math.Ceiling((length * 3.0) / 4.0);
+#if NETSTANDARD2_0
+        var bytes = new byte[byteLen];
+        using (var rng = RandomNumberGenerator.Create())
+        {
+            rng.GetBytes(bytes);
+        }
+#else
         var bytes = RandomNumberGenerator.GetBytes(byteLen);
+#endif
         var base64Url = Base64UrlEncode(bytes);
-        return base64Url[..length];
+        return base64Url.Substring(0, length);
     }
 
     public static string GenerateCodeChallenge(string verifier)
     {
+#if NETSTANDARD2_0
+        using var sha = SHA256.Create();
+        var hash = sha.ComputeHash(Encoding.ASCII.GetBytes(verifier));
+#else
         var hash = SHA256.HashData(Encoding.ASCII.GetBytes(verifier));
+#endif
         return Base64UrlEncode(hash);
     }
 
@@ -105,7 +118,7 @@ public sealed class OAuth2Pkce
             ["code"] = code,
             ["redirect_uri"] = _redirectUri,
         };
-        if (!string.IsNullOrEmpty(verifier))
+        if (verifier is { Length: > 0 })
         {
             form["code_verifier"] = verifier;
         }
@@ -117,7 +130,7 @@ public sealed class OAuth2Pkce
         CancellationToken cancellationToken = default)
     {
         var tokenToUse = refreshToken ?? Token?.RefreshToken;
-        if (string.IsNullOrEmpty(tokenToUse))
+        if (tokenToUse is not { Length: > 0 })
         {
             throw new InvalidOperationException("No refresh token available.");
         }
@@ -172,7 +185,16 @@ public sealed class OAuth2Pkce
         req.Content = new FormUrlEncodedContent(form);
 
         using var res = await _httpClient.SendAsync(req, cancellationToken).ConfigureAwait(false);
+#if NETSTANDARD2_0
+        string text;
+        using (cancellationToken.Register(() => { try { res.Dispose(); } catch { } }))
+        {
+            text = await res.Content.ReadAsStringAsync().ConfigureAwait(false);
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+#else
         var text = await res.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+#endif
         if (!res.IsSuccessStatusCode)
         {
             throw new XApiException(

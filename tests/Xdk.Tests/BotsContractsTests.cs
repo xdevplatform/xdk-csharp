@@ -55,10 +55,10 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
 
     
     [Fact]
-    public async Task Contract_RotateBotToken()
+    public async Task Contract_UpdateBot()
     {
         
-        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"name\":\"test_value\",\"scopes\":[\"test_value\"],\"token\":\"test_value\",\"token_expires_at_ms\":5000000000,\"username\":\"XDevelopers\"}}";
+        var mockJson = "{\"data\":{\"updated\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -66,8 +66,8 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
 
         
         
-        var reqMockJson = "{\"scopes\":[\"test_value\"]}";
-        var reqBody = JsonSerializer.Deserialize<RotateBotTokenRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"display_name\":\"test_value\",\"dm_permission\":\"everyone\",\"handle\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<UpdateBotRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -88,7 +88,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
         
 
         
-        var result = await _client.Bots.RotateBotTokenAsync("test_id", reqBody);
+        var result = await _client.Bots.UpdateBotAsync("test_id", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -97,7 +97,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
+        Assert.Equal("PUT", captured!.Method);
         Assert.Contains("/2/bots/", captured.Path);
         
         
@@ -113,10 +113,10 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_RevokeBotToken()
+    public async Task Contract_DeleteBot()
     {
         
-        var mockJson = "{\"data\":{\"revoked\":true}}";
+        var mockJson = "{\"data\":{\"deleted\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -137,7 +137,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
         
 
         
-        var result = await _client.Bots.RevokeBotTokenAsync("test_id");
+        var result = await _client.Bots.DeleteBotAsync("test_id");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -271,10 +271,10 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_UpdateBot()
+    public async Task Contract_RotateBotToken()
     {
         
-        var mockJson = "{\"data\":{\"updated\":true}}";
+        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"name\":\"test_value\",\"scopes\":[\"test_value\"],\"token\":\"test_value\",\"token_expires_at_ms\":5000000000,\"username\":\"XDevelopers\"}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -282,8 +282,8 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
 
         
         
-        var reqMockJson = "{\"display_name\":\"test_value\",\"dm_permission\":\"everyone\",\"handle\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<UpdateBotRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"scopes\":[\"test_value\"]}";
+        var reqBody = JsonSerializer.Deserialize<RotateBotTokenRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -304,7 +304,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
         
 
         
-        var result = await _client.Bots.UpdateBotAsync("test_id", reqBody);
+        var result = await _client.Bots.RotateBotTokenAsync("test_id", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -313,7 +313,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("PUT", captured!.Method);
+        Assert.Equal("POST", captured!.Method);
         Assert.Contains("/2/bots/", captured.Path);
         
         
@@ -329,10 +329,10 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_DeleteBot()
+    public async Task Contract_RevokeBotToken()
     {
         
-        var mockJson = "{\"data\":{\"deleted\":true}}";
+        var mockJson = "{\"data\":{\"revoked\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -353,7 +353,7 @@ public class BotsContractsTests : IClassFixture<BotsLoopbackFixture>
         
 
         
-        var result = await _client.Bots.DeleteBotAsync("test_id");
+        var result = await _client.Bots.RevokeBotTokenAsync("test_id");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);

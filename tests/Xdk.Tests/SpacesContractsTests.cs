@@ -124,148 +124,6 @@ public class SpacesContractsTests : IClassFixture<SpacesLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_GetByIds()
-    {
-        
-        var mockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new SpacesClient.GetByIdsOptions();
-        options.Headers["X-Contract-Operation"] = "GetByIds";
-        
-        
-        
-        options.SpaceFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        options.Expansions = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Spaces.GetByIdsAsync(new List<string> { "item1" }, options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/spaces", captured.Path);
-        
-        Assert.Equal("GetByIds", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_Search()
-    {
-        
-        var mockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new SpacesClient.SearchOptions();
-        options.Headers["X-Contract-Operation"] = "Search";
-        
-        
-        
-        options.State = "opt_state";
-        
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Spaces.SearchAsync("test_query", options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/spaces/search", captured.Path);
-        
-        Assert.Equal("Search", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_GetBuyers()
     {
         
@@ -406,6 +264,79 @@ public class SpacesContractsTests : IClassFixture<SpacesLoopbackFixture>
     }
     
     [Fact]
+    public async Task Contract_Search()
+    {
+        
+        var mockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new SpacesClient.SearchOptions();
+        options.Headers["X-Contract-Operation"] = "Search";
+        
+        
+        
+        options.State = "opt_state";
+        
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Spaces.SearchAsync("test_query", options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/spaces/search", captured.Path);
+        
+        Assert.Equal("Search", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_GetPosts()
     {
         
@@ -475,6 +406,75 @@ public class SpacesContractsTests : IClassFixture<SpacesLoopbackFixture>
         Assert.Contains("/2/spaces/", captured.Path);
         
         Assert.Equal("GetPosts", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_GetByIds()
+    {
+        
+        var mockJson = "{\"data\":[{\"created_at\":\"2025-01-15T12:00:00.000Z\",\"creator_id\":\"test_value\",\"ended_at\":\"2025-01-15T12:00:00.000Z\",\"host_ids\":[\"test_value\"],\"id\":\"1234567890\",\"invited_user_ids\":[\"test_value\"],\"is_ticketed\":true,\"lang\":\"test_value\",\"participant_count\":1,\"scheduled_start\":\"2025-01-15T12:00:00.000Z\",\"speaker_ids\":[\"test_value\"],\"started_at\":\"2025-01-15T12:00:00.000Z\",\"state\":\"test_value\",\"subscriber_count\":1,\"title\":\"test_value\",\"topic_ids\":[\"test_value\"],\"updated_at\":\"2025-01-15T12:00:00.000Z\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new SpacesClient.GetByIdsOptions();
+        options.Headers["X-Contract-Operation"] = "GetByIds";
+        
+        
+        
+        options.SpaceFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        options.Expansions = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Spaces.GetByIdsAsync(new List<string> { "item1" }, options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/spaces", captured.Path);
+        
+        Assert.Equal("GetByIds", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));

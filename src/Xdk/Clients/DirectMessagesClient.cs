@@ -42,6 +42,14 @@ public sealed class DirectMessagesClient
 
 
 
+
+
+
+
+
+
+
+
     public sealed class GetEventsByIdOptions
     {
         
@@ -76,10 +84,6 @@ public sealed class DirectMessagesClient
             return copy;
         }
     }
-
-
-
-
 
 
 
@@ -137,6 +141,10 @@ public sealed class DirectMessagesClient
             return copy;
         }
     }
+
+
+
+
 
 
 
@@ -260,6 +268,96 @@ public sealed class DirectMessagesClient
 
 
 
+
+
+    
+    public Task<CreateDirectMessagesConversationResponse> CreateConversationAsync(CreateDirectMessagesConversationRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateDirectMessagesConversationResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<byte[]> DmConversationsMediaDownloadAsync(string dmId, string mediaId, string resourceId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
+        
+        
+        path = path.Replace("{dm_id}", XClient.EncodePathSegment(dmId));
+        
+        
+        
+        path = path.Replace("{media_id}", XClient.EncodePathSegment(mediaId));
+        
+        
+        
+        path = path.Replace("{resource_id}", XClient.EncodePathSegment(resourceId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendBytesAsync(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
 
 
 
@@ -397,49 +495,6 @@ public sealed class DirectMessagesClient
 
 
     
-    public Task<CreateDirectMessagesConversationResponse> CreateConversationAsync(CreateDirectMessagesConversationRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/dm_conversations";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateDirectMessagesConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<GetDirectMessagesEventsByConversationIdResponse> GetEventsByConversationIdAsync(string id, GetEventsByConversationIdOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -543,6 +598,53 @@ public sealed class DirectMessagesClient
             },
             initialToken);
     }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateDirectMessagesByConversationIdResponse> CreateByConversationIdAsync(string dmConversationId, CreateDirectMessagesByConversationIdRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations/{dm_conversation_id}/messages";
+        
+        
+        path = path.Replace("{dm_conversation_id}", XClient.EncodePathSegment(dmConversationId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateDirectMessagesByConversationIdResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
     
 
 
@@ -816,108 +918,6 @@ public sealed class DirectMessagesClient
             },
             initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateDirectMessagesByConversationIdResponse> CreateByConversationIdAsync(string dmConversationId, CreateDirectMessagesByConversationIdRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/dm_conversations/{dm_conversation_id}/messages";
-        
-        
-        path = path.Replace("{dm_conversation_id}", XClient.EncodePathSegment(dmConversationId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateDirectMessagesByConversationIdResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<byte[]> DmConversationsMediaDownloadAsync(string dmId, string mediaId, string resourceId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
-        
-        
-        path = path.Replace("{dm_id}", XClient.EncodePathSegment(dmId));
-        
-        
-        
-        path = path.Replace("{media_id}", XClient.EncodePathSegment(mediaId));
-        
-        
-        
-        path = path.Replace("{resource_id}", XClient.EncodePathSegment(resourceId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendBytesAsync(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
     
 
 }

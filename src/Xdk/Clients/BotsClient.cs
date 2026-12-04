@@ -104,10 +104,10 @@ public sealed class BotsClient
 
 
     
-    public Task<RotateBotTokenResponse> RotateBotTokenAsync(string id, RotateBotTokenRequest body, CancellationToken cancellationToken = default)
+    public Task<UpdateBotResponse> UpdateBotAsync(string id, UpdateBotRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/bots/{id}/token";
+        var path = "/2/bots/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -120,13 +120,13 @@ public sealed class BotsClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RotateBotTokenResponse>(
-            new HttpMethod("POST"),
+        return _client.SendJsonAsync<UpdateBotResponse>(
+            new HttpMethod("PUT"),
             path,
             queryParams,
             extraHeaders,
@@ -151,10 +151,10 @@ public sealed class BotsClient
 
 
     
-    public Task<RevokeBotTokenResponse> RevokeBotTokenAsync(string id, CancellationToken cancellationToken = default)
+    public Task<DeleteBotResponse> DeleteBotAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/bots/{id}/token";
+        var path = "/2/bots/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -167,12 +167,12 @@ public sealed class BotsClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RevokeBotTokenResponse>(
+        return _client.SendJsonAsync<DeleteBotResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,
@@ -304,10 +304,10 @@ public sealed class BotsClient
 
 
     
-    public Task<UpdateBotResponse> UpdateBotAsync(string id, UpdateBotRequest body, CancellationToken cancellationToken = default)
+    public Task<RotateBotTokenResponse> RotateBotTokenAsync(string id, RotateBotTokenRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/bots/{id}";
+        var path = "/2/bots/{id}/token";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -320,13 +320,13 @@ public sealed class BotsClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UpdateBotResponse>(
-            new HttpMethod("PUT"),
+        return _client.SendJsonAsync<RotateBotTokenResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -351,10 +351,10 @@ public sealed class BotsClient
 
 
     
-    public Task<DeleteBotResponse> DeleteBotAsync(string id, CancellationToken cancellationToken = default)
+    public Task<RevokeBotTokenResponse> RevokeBotTokenAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/bots/{id}";
+        var path = "/2/bots/{id}/token";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -367,12 +367,12 @@ public sealed class BotsClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteBotResponse>(
+        return _client.SendJsonAsync<RevokeBotTokenResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,

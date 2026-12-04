@@ -26,8 +26,8 @@ namespace Xdk;
 /// </summary>
 public sealed class XClient : IDisposable
 {
-    public const string Version = "0.3.2";
-    public const string UserAgent = "xdk-csharp/0.3.2";
+    public const string Version = "0.4.0";
+    public const string UserAgent = "xdk-csharp/0.4.0";
 
     private static readonly HashSet<int> RetryableStatusCodes = new() { 429, 500, 502, 503, 504 };
 
@@ -46,53 +46,53 @@ public sealed class XClient : IDisposable
     public JsonSerializerOptions JsonOptions { get; }
 
 
-    public ComplianceClient Compliance { get; }
+    public CommunityNotesClient CommunityNotes { get; }
 
-    public CallsClient Calls { get; }
-
-    public UsersClient Users { get; }
-
-    public NewsClient News { get; }
-
-    public ActivityClient Activity { get; }
-
-    public ConnectionsClient Connections { get; }
-
-    public ArticlesClient Articles { get; }
-
-    public AccountActivityClient AccountActivity { get; }
-
-    public MediaClient Media { get; }
+    public TrendsClient Trends { get; }
 
     public CommunitiesClient Communities { get; }
 
     public StreamClient Stream { get; }
 
-    public DirectMessagesClient DirectMessages { get; }
+    public UsersClient Users { get; }
 
-    public CommunityNotesClient CommunityNotes { get; }
-
-    public PostsClient Posts { get; }
-
-    public AccountClient Account { get; }
-
-    public WebhooksClient Webhooks { get; }
-
-    public TrendsClient Trends { get; }
-
-    public BroadcastsClient Broadcasts { get; }
-
-    public UsageClient Usage { get; }
-
-    public ChatClient Chat { get; }
+    public ActivityClient Activity { get; }
 
     public GeneralClient General { get; }
 
-    public BotsClient Bots { get; }
+    public ComplianceClient Compliance { get; }
+
+    public ListsClient Lists { get; }
 
     public SpacesClient Spaces { get; }
 
-    public ListsClient Lists { get; }
+    public ArticlesClient Articles { get; }
+
+    public CallsClient Calls { get; }
+
+    public UsageClient Usage { get; }
+
+    public BotsClient Bots { get; }
+
+    public ChatClient Chat { get; }
+
+    public ConnectionsClient Connections { get; }
+
+    public AccountActivityClient AccountActivity { get; }
+
+    public PostsClient Posts { get; }
+
+    public NewsClient News { get; }
+
+    public BroadcastsClient Broadcasts { get; }
+
+    public WebhooksClient Webhooks { get; }
+
+    public AccountClient Account { get; }
+
+    public DirectMessagesClient DirectMessages { get; }
+
+    public MediaClient Media { get; }
 
 
     public XClient(XClientOptions? options = null)
@@ -138,53 +138,53 @@ public sealed class XClient : IDisposable
         };
 
 
-        Compliance = new ComplianceClient(this);
+        CommunityNotes = new CommunityNotesClient(this);
 
-        Calls = new CallsClient(this);
-
-        Users = new UsersClient(this);
-
-        News = new NewsClient(this);
-
-        Activity = new ActivityClient(this);
-
-        Connections = new ConnectionsClient(this);
-
-        Articles = new ArticlesClient(this);
-
-        AccountActivity = new AccountActivityClient(this);
-
-        Media = new MediaClient(this);
+        Trends = new TrendsClient(this);
 
         Communities = new CommunitiesClient(this);
 
         Stream = new StreamClient(this);
 
-        DirectMessages = new DirectMessagesClient(this);
+        Users = new UsersClient(this);
 
-        CommunityNotes = new CommunityNotesClient(this);
-
-        Posts = new PostsClient(this);
-
-        Account = new AccountClient(this);
-
-        Webhooks = new WebhooksClient(this);
-
-        Trends = new TrendsClient(this);
-
-        Broadcasts = new BroadcastsClient(this);
-
-        Usage = new UsageClient(this);
-
-        Chat = new ChatClient(this);
+        Activity = new ActivityClient(this);
 
         General = new GeneralClient(this);
 
-        Bots = new BotsClient(this);
+        Compliance = new ComplianceClient(this);
+
+        Lists = new ListsClient(this);
 
         Spaces = new SpacesClient(this);
 
-        Lists = new ListsClient(this);
+        Articles = new ArticlesClient(this);
+
+        Calls = new CallsClient(this);
+
+        Usage = new UsageClient(this);
+
+        Bots = new BotsClient(this);
+
+        Chat = new ChatClient(this);
+
+        Connections = new ConnectionsClient(this);
+
+        AccountActivity = new AccountActivityClient(this);
+
+        Posts = new PostsClient(this);
+
+        News = new NewsClient(this);
+
+        Broadcasts = new BroadcastsClient(this);
+
+        Webhooks = new WebhooksClient(this);
+
+        Account = new AccountClient(this);
+
+        DirectMessages = new DirectMessagesClient(this);
+
+        Media = new MediaClient(this);
 
     }
 
@@ -286,7 +286,7 @@ public sealed class XClient : IDisposable
             Timeout,
             cancellationToken).ConfigureAwait(false);
 
-        var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        var bytes = await ReadContentBytesAsync(response, cancellationToken).ConfigureAwait(false);
         if (bytes.Length == 0)
         {
             return JsonSerializer.Deserialize<T>("{}", JsonOptions)!;
@@ -316,7 +316,7 @@ public sealed class XClient : IDisposable
             Timeout,
             cancellationToken).ConfigureAwait(false);
 
-        return await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        return await ReadContentBytesAsync(response, cancellationToken).ConfigureAwait(false);
     }
 
     public EventStream<T> OpenStream<T>(
@@ -346,7 +346,7 @@ public sealed class XClient : IDisposable
                     allowRetry: false).ConfigureAwait(false);
                 try
                 {
-                    return await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+                    return await ReadContentStreamAsync(response, ct).ConfigureAwait(false);
                 }
                 catch
                 {
@@ -419,7 +419,7 @@ public sealed class XClient : IDisposable
                     continue;
                 }
 
-                var rawText = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                var rawText = await ReadContentStringAsync(response, cancellationToken).ConfigureAwait(false);
                 var headersDict = response.Headers
                     .Concat(response.Content.Headers)
                     .ToDictionary(h => h.Key, h => h.Value, StringComparer.OrdinalIgnoreCase);
@@ -649,6 +649,51 @@ public sealed class XClient : IDisposable
             if (schemes.Contains("UserToken") && hasOAuth1) return "oauth1";
         }
         return null;
+    }
+
+    private static async Task<byte[]> ReadContentBytesAsync(
+        HttpResponseMessage response,
+        CancellationToken cancellationToken)
+    {
+#if NETSTANDARD2_0
+        using (cancellationToken.Register(() => { try { response.Dispose(); } catch { } }))
+        {
+            var bytes = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            return bytes;
+        }
+#else
+        return await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+#endif
+    }
+
+    private static async Task<string> ReadContentStringAsync(
+        HttpResponseMessage response,
+        CancellationToken cancellationToken)
+    {
+#if NETSTANDARD2_0
+        using (cancellationToken.Register(() => { try { response.Dispose(); } catch { } }))
+        {
+            var text = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            return text;
+        }
+#else
+        return await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+#endif
+    }
+
+    private static async Task<Stream> ReadContentStreamAsync(
+        HttpResponseMessage response,
+        CancellationToken cancellationToken)
+    {
+#if NETSTANDARD2_0
+        var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return stream;
+#else
+        return await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+#endif
     }
 
     public void Dispose()

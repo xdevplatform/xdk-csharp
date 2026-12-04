@@ -44,6 +44,7 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
 
         while (!ct.IsCancellationRequested)
         {
+            Stream? rawStream = null;
             StreamReader? reader = null;
             var shouldReconnect = false;
             Exception? lastException = null;
@@ -53,9 +54,14 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
                 var stream = await _streamFactory(ct).ConfigureAwait(false);
                 if (ct.IsCancellationRequested)
                 {
+#if NETSTANDARD2_0
+                    stream.Dispose();
+#else
                     await stream.DisposeAsync().ConfigureAwait(false);
+#endif
                     yield break;
                 }
+                rawStream = stream;
                 _activeStream = stream;
                 var monitored = new ActivityTrackingStream(
                     stream,
@@ -90,15 +96,22 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
             if (reader != null)
             {
                 using (reader)
+#if NETSTANDARD2_0
+                using (ct.Register(() => { try { rawStream?.Dispose(); } catch { } }))
+#endif
                 {
                     while (!ct.IsCancellationRequested)
                     {
                         string? line;
                         try
                         {
+#if NETSTANDARD2_0
+                            line = await reader.ReadLineAsync().ConfigureAwait(false);
+#else
                             line = await reader.ReadLineAsync(ct).ConfigureAwait(false);
+#endif
                         }
-                        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                        catch (Exception) when (ct.IsCancellationRequested)
                         {
                             yield break;
                         }
@@ -107,6 +120,11 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
                             lastException = ex;
                             shouldReconnect = true;
                             break;
+                        }
+
+                        if (ct.IsCancellationRequested)
+                        {
+                            yield break;
                         }
 
                         if (line is null)
@@ -184,7 +202,11 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
     public ValueTask DisposeAsync()
     {
         Dispose();
+#if NETSTANDARD2_0
+        return default;
+#else
         return ValueTask.CompletedTask;
+#endif
     }
 
     private static bool IsRetryable(XApiException ex) =>
@@ -231,6 +253,64 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
             return n;
         }
 
+#if NETSTANDARD2_0
+        public override async Task<int> ReadAsync(
+            byte[] buffer,
+            int offset,
+            int count,
+            CancellationToken cancellationToken)
+        {
+            if (_idleTimeout is not { } idle)
+            {
+                var n = await _inner.ReadAsync(buffer, offset, count, cancellationToken).ConfigureAwait(false);
+                if (n > 0)
+                {
+                    _onBytesReceived?.Invoke();
+                }
+                return n;
+            }
+
+            using var idleCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            var completed = 0;
+            var timedOut = 0;
+            using var reg = idleCts.Token.Register(() =>
+            {
+                if (!cancellationToken.IsCancellationRequested
+                    && Interlocked.CompareExchange(ref completed, 1, 0) == 0)
+                {
+                    Volatile.Write(ref timedOut, 1);
+                    try
+                    {
+                        _inner.Dispose();
+                    }
+                    catch
+                    {
+                    }
+                }
+            });
+            idleCts.CancelAfter(idle);
+
+            try
+            {
+                var n = await _inner.ReadAsync(buffer, offset, count, idleCts.Token).ConfigureAwait(false);
+                if (Interlocked.CompareExchange(ref completed, 1, 0) == 0)
+                {
+                    if (n > 0)
+                    {
+                        _onBytesReceived?.Invoke();
+                    }
+                    return n;
+                }
+                throw new StreamIdleTimeoutException(idle);
+            }
+            catch (Exception ex) when (
+                Volatile.Read(ref timedOut) == 1
+                || (!cancellationToken.IsCancellationRequested && idleCts.IsCancellationRequested))
+            {
+                throw new StreamIdleTimeoutException(idle, ex);
+            }
+        }
+#else
         public override Task<int> ReadAsync(
             byte[] buffer,
             int offset,
@@ -294,6 +374,7 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
                 throw new StreamIdleTimeoutException(idle, ex);
             }
         }
+#endif
 
         protected override void Dispose(bool disposing)
         {
@@ -304,10 +385,12 @@ public sealed class EventStream<T> : IAsyncEnumerable<T>, IAsyncDisposable, IDis
             base.Dispose(disposing);
         }
 
+#if !NETSTANDARD2_0
         public override async ValueTask DisposeAsync()
         {
             await _inner.DisposeAsync().ConfigureAwait(false);
             await base.DisposeAsync().ConfigureAwait(false);
         }
+#endif
     }
 }
