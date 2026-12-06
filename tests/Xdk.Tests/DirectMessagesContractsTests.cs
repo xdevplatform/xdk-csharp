@@ -55,40 +55,57 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
 
     
     [Fact]
-    public async Task Contract_CreateByConversationId()
+    public async Task Contract_GetEventsById()
     {
         
-        var mockJson = "{\"data\":{\"dm_conversation_id\":\"test_value\",\"dm_event_id\":\"test_value\"}}";
+        var mockJson = "{\"data\":{\"attachments\":{\"card_ids\":[\"test_value\"],\"media_keys\":[\"test_value\"]},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"dm_conversation_id\":\"test_value\",\"entities\":{\"cashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"hashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"mentions\":[{\"end\":1,\"id\":\"1234567890\",\"start\":1,\"username\":\"XDevelopers\"}],\"urls\":[{\"end\":1,\"start\":1,\"url\":\"test_value\"}]},\"event_type\":\"test_value\",\"id\":\"1234567890\",\"participant_ids\":[\"test_value\"],\"referenced_posts\":[{\"id\":\"1234567890\"}],\"sender_id\":\"test_value\",\"text\":\"Hello from XDK!\"},\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            201,
+            200,
             mockJson));
         
 
         
+
         
-        var reqMockJson = "{\"attachments\":[{\"media_id\":\"1234567890\"}],\"text\":\"Hello from XDK!\"}";
-        var reqBody = JsonSerializer.Deserialize<CreateDirectMessagesByConversationIdRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        var options = new DirectMessagesClient.GetEventsByIdOptions();
+        options.Headers["X-Contract-Operation"] = "GetEventsById";
+        
+        
+        
+        options.DmEventFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        options.Expansions = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        
+        
+        
+        
         
         
 
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.DirectMessages.CreateByConversationIdAsync("test_dmConversationId", reqBody);
+        var result = await _client.DirectMessages.GetEventsByIdAsync("test_eventId", options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -97,37 +114,28 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/dm_conversations/", captured.Path);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/dm_events/", captured.Path);
+        
+        Assert.Equal("GetEventsById", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
     
     [Fact]
-    public async Task Contract_CreateConversation()
+    public async Task Contract_DeleteEvents()
     {
         
-        var mockJson = "{\"data\":{\"dm_conversation_id\":\"test_value\",\"dm_event_id\":\"test_value\"}}";
+        var mockJson = "{\"data\":{\"deleted\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            201,
+            200,
             mockJson));
         
 
         
-        
-        var reqMockJson = "{\"conversation_type\":\"Group\",\"message\":{\"attachments\":[{\"media_id\":\"1234567890\"}],\"text\":\"Hello from XDK!\"},\"participant_ids\":[\"test_value\"]}";
-        var reqBody = JsonSerializer.Deserialize<CreateDirectMessagesConversationRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
 
         
 
@@ -139,9 +147,10 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
         
         
         
+        
 
         
-        var result = await _client.DirectMessages.CreateConversationAsync(reqBody);
+        var result = await _client.DirectMessages.DeleteEventsAsync("test_eventId");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -150,17 +159,11 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/dm_conversations", captured.Path);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/dm_events/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
@@ -294,6 +297,189 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
     }
     
     [Fact]
+    public async Task Contract_GetEvents()
+    {
+        
+        var mockJson = "{\"data\":[{\"attachments\":{},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"dm_conversation_id\":\"test_value\",\"entities\":{},\"event_type\":\"test_value\",\"id\":\"1234567890\",\"participant_ids\":[\"test_value\"],\"referenced_posts\":[{\"id\":\"1234567890\"}],\"sender_id\":\"test_value\",\"text\":\"Hello from XDK!\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new DirectMessagesClient.GetEventsOptions();
+        options.Headers["X-Contract-Operation"] = "GetEvents";
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
+        options.PaginationToken = "opt_paginationToken";
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.DirectMessages.GetEventsAsync(options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/dm_events", captured.Path);
+        
+        Assert.Equal("GetEvents", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_CreateByConversationId()
+    {
+        
+        var mockJson = "{\"data\":{\"dm_conversation_id\":\"test_value\",\"dm_event_id\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            201,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"attachments\":[{\"media_id\":\"1234567890\"}],\"text\":\"Hello from XDK!\"}";
+        var reqBody = JsonSerializer.Deserialize<CreateDirectMessagesByConversationIdRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.DirectMessages.CreateByConversationIdAsync("test_dmConversationId", reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/dm_conversations/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_CreateConversation()
+    {
+        
+        var mockJson = "{\"data\":{\"dm_conversation_id\":\"test_value\",\"dm_event_id\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            201,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"conversation_type\":\"Group\",\"message\":{\"attachments\":[{\"media_id\":\"1234567890\"}],\"text\":\"Hello from XDK!\"},\"participant_ids\":[\"test_value\"]}";
+        var reqBody = JsonSerializer.Deserialize<CreateDirectMessagesConversationRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.DirectMessages.CreateConversationAsync(reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/dm_conversations", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_GetEventsByConversationId()
     {
         
@@ -371,78 +557,6 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
     }
     
     [Fact]
-    public async Task Contract_GetEvents()
-    {
-        
-        var mockJson = "{\"data\":[{\"attachments\":{},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"dm_conversation_id\":\"test_value\",\"entities\":{},\"event_type\":\"test_value\",\"id\":\"1234567890\",\"participant_ids\":[\"test_value\"],\"referenced_posts\":[{\"id\":\"1234567890\"}],\"sender_id\":\"test_value\",\"text\":\"Hello from XDK!\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new DirectMessagesClient.GetEventsOptions();
-        options.Headers["X-Contract-Operation"] = "GetEvents";
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
-        options.PaginationToken = "opt_paginationToken";
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.DirectMessages.GetEventsAsync(options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/dm_events", captured.Path);
-        
-        Assert.Equal("GetEvents", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_CreateByParticipantId()
     {
         
@@ -496,120 +610,6 @@ public class DirectMessagesContractsTests : IClassFixture<DirectMessagesLoopback
         
         using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
         Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetEventsById()
-    {
-        
-        var mockJson = "{\"data\":{\"attachments\":{\"card_ids\":[\"test_value\"],\"media_keys\":[\"test_value\"]},\"created_at\":\"2025-01-15T12:00:00.000Z\",\"dm_conversation_id\":\"test_value\",\"entities\":{\"cashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"hashtags\":[{\"end\":1,\"start\":1,\"tag\":\"test_value\"}],\"mentions\":[{\"end\":1,\"id\":\"1234567890\",\"start\":1,\"username\":\"XDevelopers\"}],\"urls\":[{\"end\":1,\"start\":1,\"url\":\"test_value\"}]},\"event_type\":\"test_value\",\"id\":\"1234567890\",\"participant_ids\":[\"test_value\"],\"referenced_posts\":[{\"id\":\"1234567890\"}],\"sender_id\":\"test_value\",\"text\":\"Hello from XDK!\"},\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new DirectMessagesClient.GetEventsByIdOptions();
-        options.Headers["X-Contract-Operation"] = "GetEventsById";
-        
-        
-        
-        options.DmEventFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        options.Expansions = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.DirectMessages.GetEventsByIdAsync("test_eventId", options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/dm_events/", captured.Path);
-        
-        Assert.Equal("GetEventsById", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_DeleteEvents()
-    {
-        
-        var mockJson = "{\"data\":{\"deleted\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.DirectMessages.DeleteEventsAsync("test_eventId");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/dm_events/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
         
         
     }

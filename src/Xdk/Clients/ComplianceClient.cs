@@ -67,6 +67,31 @@ public sealed class ComplianceClient
 
 
 
+    public sealed class DownloadJobResultsOptions
+    {
+        
+        
+        public List<string>? ComplianceJobFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public DownloadJobResultsOptions Clone()
+        {
+            var copy = (DownloadJobResultsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
     public sealed class GetJobsByIdOptions
     {
         
@@ -171,31 +196,6 @@ public sealed class ComplianceClient
 
 
 
-    public sealed class DownloadJobResultsOptions
-    {
-        
-        
-        public List<string>? ComplianceJobFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public DownloadJobResultsOptions Clone()
-        {
-            var copy = (DownloadJobResultsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
 
 
 
@@ -242,6 +242,67 @@ public sealed class ComplianceClient
         
         return _client.SendJsonAsync<UploadComplianceJobSubmissionResponse>(
             new HttpMethod("PUT"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<byte[]> DownloadJobResultsAsync(string id, string token, DownloadJobResultsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new DownloadJobResultsOptions();
+        
+        var path = "/2/compliance/jobs/{id}/download";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "token", token);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "compliance_job.fields", opts.ComplianceJobFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendBytesAsync(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -466,67 +527,6 @@ public sealed class ComplianceClient
         
         return _client.SendJsonAsync<CreateComplianceJobsResponse>(
             new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<byte[]> DownloadJobResultsAsync(string id, string token, DownloadJobResultsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new DownloadJobResultsOptions();
-        
-        var path = "/2/compliance/jobs/{id}/download";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "token", token);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "compliance_job.fields", opts.ComplianceJobFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendBytesAsync(
-            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,

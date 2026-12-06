@@ -26,8 +26,8 @@ namespace Xdk;
 /// </summary>
 public sealed class XClient : IDisposable
 {
-    public const string Version = "0.5.0";
-    public const string UserAgent = "xdk-csharp/0.5.0";
+    public const string Version = "0.5.1";
+    public const string UserAgent = "xdk-csharp/0.5.1";
 
     private static readonly HashSet<int> RetryableStatusCodes = new() { 429, 500, 502, 503, 504 };
 
@@ -49,25 +49,29 @@ public sealed class XClient : IDisposable
 
     public UsageClient Usage { get; }
 
+    public TrendsClient Trends { get; }
+
+    public AccountActivityClient AccountActivity { get; }
+
+    public WebhooksClient Webhooks { get; }
+
+    public PostsClient Posts { get; }
+
+    public ConnectionsClient Connections { get; }
+
     public MediaClient Media { get; }
 
     public SpacesClient Spaces { get; }
 
-    public AccountActivityClient AccountActivity { get; }
+    public StreamClient Stream { get; }
 
-    public CommunityNotesClient CommunityNotes { get; }
-
-    public PostsClient Posts { get; }
-
-    public CallsClient Calls { get; }
-
-    public ConnectionsClient Connections { get; }
+    public BotsClient Bots { get; }
 
     public ArticlesClient Articles { get; }
 
     public CommunitiesClient Communities { get; }
 
-    public ComplianceClient Compliance { get; }
+    public ChatClient Chat { get; }
 
     public ActivityClient Activity { get; }
 
@@ -75,25 +79,21 @@ public sealed class XClient : IDisposable
 
     public ListsClient Lists { get; }
 
-    public WebhooksClient Webhooks { get; }
+    public CommunityNotesClient CommunityNotes { get; }
+
+    public GeneralClient General { get; }
+
+    public CallsClient Calls { get; }
+
+    public DirectMessagesClient DirectMessages { get; }
+
+    public ComplianceClient Compliance { get; }
 
     public AccountClient Account { get; }
 
     public BroadcastsClient Broadcasts { get; }
 
-    public TrendsClient Trends { get; }
-
-    public BotsClient Bots { get; }
-
-    public GeneralClient General { get; }
-
     public NewsClient News { get; }
-
-    public DirectMessagesClient DirectMessages { get; }
-
-    public ChatClient Chat { get; }
-
-    public StreamClient Stream { get; }
 
 
     public XClient(XClientOptions? options = null)
@@ -148,25 +148,29 @@ public sealed class XClient : IDisposable
 
         Usage = new UsageClient(this);
 
+        Trends = new TrendsClient(this);
+
+        AccountActivity = new AccountActivityClient(this);
+
+        Webhooks = new WebhooksClient(this);
+
+        Posts = new PostsClient(this);
+
+        Connections = new ConnectionsClient(this);
+
         Media = new MediaClient(this);
 
         Spaces = new SpacesClient(this);
 
-        AccountActivity = new AccountActivityClient(this);
+        Stream = new StreamClient(this);
 
-        CommunityNotes = new CommunityNotesClient(this);
-
-        Posts = new PostsClient(this);
-
-        Calls = new CallsClient(this);
-
-        Connections = new ConnectionsClient(this);
+        Bots = new BotsClient(this);
 
         Articles = new ArticlesClient(this);
 
         Communities = new CommunitiesClient(this);
 
-        Compliance = new ComplianceClient(this);
+        Chat = new ChatClient(this);
 
         Activity = new ActivityClient(this);
 
@@ -174,25 +178,21 @@ public sealed class XClient : IDisposable
 
         Lists = new ListsClient(this);
 
-        Webhooks = new WebhooksClient(this);
+        CommunityNotes = new CommunityNotesClient(this);
+
+        General = new GeneralClient(this);
+
+        Calls = new CallsClient(this);
+
+        DirectMessages = new DirectMessagesClient(this);
+
+        Compliance = new ComplianceClient(this);
 
         Account = new AccountClient(this);
 
         Broadcasts = new BroadcastsClient(this);
 
-        Trends = new TrendsClient(this);
-
-        Bots = new BotsClient(this);
-
-        General = new GeneralClient(this);
-
         News = new NewsClient(this);
-
-        DirectMessages = new DirectMessagesClient(this);
-
-        Chat = new ChatClient(this);
-
-        Stream = new StreamClient(this);
 
     }
 

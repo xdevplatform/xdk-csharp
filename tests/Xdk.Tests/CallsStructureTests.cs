@@ -29,23 +29,18 @@ public class CallsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("GetScheduledCallAsync") || methodNames.Contains("GetScheduledCallStream"),
-            "Expected GetScheduledCallAsync or GetScheduledCallStream on CallsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("UpdateScheduledCallAsync") || methodNames.Contains("UpdateScheduledCallStream"),
-            "Expected UpdateScheduledCallAsync or UpdateScheduledCallStream on CallsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CancelScheduledCallAsync") || methodNames.Contains("CancelScheduledCallStream"),
-            "Expected CancelScheduledCallAsync or CancelScheduledCallStream on CallsClient");
-        
-        
-        Assert.True(
             methodNames.Contains("JoinCallAsync") || methodNames.Contains("JoinCallStream"),
             "Expected JoinCallAsync or JoinCallStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("LeaveCallAsync") || methodNames.Contains("LeaveCallStream"),
+            "Expected LeaveCallAsync or LeaveCallStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("RespondToScheduledCallAsync") || methodNames.Contains("RespondToScheduledCallStream"),
+            "Expected RespondToScheduledCallAsync or RespondToScheduledCallStream on CallsClient");
         
         
         Assert.True(
@@ -64,18 +59,23 @@ public class CallsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("LeaveCallAsync") || methodNames.Contains("LeaveCallStream"),
-            "Expected LeaveCallAsync or LeaveCallStream on CallsClient");
-        
-        
-        Assert.True(
             methodNames.Contains("GetCallAsync") || methodNames.Contains("GetCallStream"),
             "Expected GetCallAsync or GetCallStream on CallsClient");
         
         
         Assert.True(
-            methodNames.Contains("RespondToScheduledCallAsync") || methodNames.Contains("RespondToScheduledCallStream"),
-            "Expected RespondToScheduledCallAsync or RespondToScheduledCallStream on CallsClient");
+            methodNames.Contains("GetScheduledCallAsync") || methodNames.Contains("GetScheduledCallStream"),
+            "Expected GetScheduledCallAsync or GetScheduledCallStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UpdateScheduledCallAsync") || methodNames.Contains("UpdateScheduledCallStream"),
+            "Expected UpdateScheduledCallAsync or UpdateScheduledCallStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CancelScheduledCallAsync") || methodNames.Contains("CancelScheduledCallStream"),
+            "Expected CancelScheduledCallAsync or CancelScheduledCallStream on CallsClient");
         
         
     }

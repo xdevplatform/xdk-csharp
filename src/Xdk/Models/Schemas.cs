@@ -593,6 +593,34 @@ public partial class AddConversationKeysActionSignaturesMessageEventSignatureMes
 
 
 /// <summary>
+/// Model for AddConversationKeysConnectedAppConversationKeys
+/// </summary>
+public partial class AddConversationKeysConnectedAppConversationKeys
+{
+    /// <summary>Conversation key encrypted with this connected app's public key.</summary>
+
+    [JsonPropertyName("encrypted_conversation_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? EncryptedConversationKey { get; set; }
+
+    /// <summary>Version of the connected app's public key used for encryption.</summary>
+
+    [JsonPropertyName("public_key_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PublicKeyVersion { get; set; }
+
+    /// <summary>Owner user ID of the connected app.</summary>
+
+    [JsonPropertyName("user_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? UserId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for AddConversationKeysConversationParticipantKeys
 /// </summary>
 public partial class AddConversationKeysConversationParticipantKeys
@@ -636,6 +664,12 @@ public partial class AddConversationKeysRequest
     [JsonPropertyName("base64_encoded_key_rotation")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Base64EncodedKeyRotation { get; set; }
+
+    /// <summary>Encrypted conversation keys for connected apps.</summary>
+
+    [JsonPropertyName("connected_app_conversation_keys")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<AddConversationKeysConnectedAppConversationKeys>? ConnectedAppConversationKeys { get; set; }
 
     /// <summary>Version of the conversation encryption key (typically a timestamp in milliseconds).</summary>
 
@@ -18279,6 +18313,24 @@ public partial class ProfileUpdateActivityResponsePayload
 /// </summary>
 public partial class PublicKey
 {
+    /// <summary>Connected third-party apps authorized for this user's X Chat key.</summary>
+
+    [JsonPropertyName("connected_apps")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<PublicKeyConnectedAppsItem>? ConnectedApps { get; set; }
+
+    /// <summary>Signature over the connected apps list.</summary>
+
+    [JsonPropertyName("connected_apps_binding_signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ConnectedAppsBindingSignature { get; set; }
+
+    /// <summary>Version of the connected apps list.</summary>
+
+    [JsonPropertyName("connected_apps_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ConnectedAppsVersion { get; set; }
+
     [JsonPropertyName("identity_public_key_signature")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? IdentityPublicKeySignature { get; set; }
@@ -18304,6 +18356,52 @@ public partial class PublicKey
     [JsonPropertyName("user_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? UserId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// A third-party app connected to a user's X Chat public key.
+/// </summary>
+public partial class PublicKeyConnectedAppsItem
+{
+    /// <summary>ID of the connected client application.</summary>
+
+    [JsonPropertyName("client_app_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ClientAppId { get; set; }
+
+    /// <summary>Signature over the connected app's identity public key.</summary>
+
+    [JsonPropertyName("identity_public_key_signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? IdentityPublicKeySignature { get; set; }
+
+    /// <summary>User ID of the account that owns the connected client application.</summary>
+
+    [JsonPropertyName("owner_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OwnerId { get; set; }
+
+    /// <summary>Public encryption key for the connected app.</summary>
+
+    [JsonPropertyName("public_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PublicKey { get; set; }
+
+    /// <summary>Version of the connected app's public key.</summary>
+
+    [JsonPropertyName("public_key_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PublicKeyVersion { get; set; }
+
+    /// <summary>Signing public key for the connected app.</summary>
+
+    [JsonPropertyName("signing_public_key")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SigningPublicKey { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
