@@ -2917,7 +2917,7 @@ public partial class ChatMessageEvent
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsTrusted { get; set; }
 
-    /// <summary>Usually present on encrypted events; unencrypted events have none. Treat an encrypted event without one as unverified.</summary>
+    /// <summary>Usually present on encrypted events and signed read receipts; unencrypted events have none. Includes `third_party_app_signature` when signed by a connected app. Treat an encrypted event without one as unverified.</summary>
 
     [JsonPropertyName("message_event_signature")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -15885,6 +15885,10 @@ public partial class MarkChatConversationReadActionSignaturesMessageEventSignatu
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SigningPublicKey { get; set; }
 
+    [JsonPropertyName("third_party_app_signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature? ThirdPartyAppSignature { get; set; }
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
@@ -15912,6 +15916,46 @@ public partial class MarkChatConversationReadActionSignaturesMessageEventSignatu
     [JsonPropertyName("signing_public_key")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SigningPublicKey { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature
+/// </summary>
+public partial class MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature
+{
+    /// <summary>Optional client application ID of the connected app; when provided, it must match the calling app.</summary>
+
+    [JsonPropertyName("client_application_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ClientApplicationId { get; set; }
+
+    /// <summary>Optional user ID of the account that owns the connected app; when provided, it must match the app owner.</summary>
+
+    [JsonPropertyName("owner_user_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OwnerUserId { get; set; }
+
+    /// <summary>The version of the connected app's public key used for signing.</summary>
+
+    [JsonPropertyName("public_key_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PublicKeyVersion { get; set; }
+
+    /// <summary>Base64-encoded signature produced by the connected app.</summary>
+
+    [JsonPropertyName("signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Signature { get; set; }
+
+    /// <summary>The version of the signature algorithm.</summary>
+
+    [JsonPropertyName("signature_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SignatureVersion { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }

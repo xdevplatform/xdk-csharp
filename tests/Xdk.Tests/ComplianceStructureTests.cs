@@ -29,13 +29,18 @@ public class ComplianceStructureTests
 
         
         Assert.True(
-            methodNames.Contains("UploadJobSubmissionAsync") || methodNames.Contains("UploadJobSubmissionStream"),
-            "Expected UploadJobSubmissionAsync or UploadJobSubmissionStream on ComplianceClient");
+            methodNames.Contains("GetJobsAsync") || methodNames.Contains("GetJobsStream"),
+            "Expected GetJobsAsync or GetJobsStream on ComplianceClient");
         
         
         Assert.True(
-            methodNames.Contains("DownloadJobResultsAsync") || methodNames.Contains("DownloadJobResultsStream"),
-            "Expected DownloadJobResultsAsync or DownloadJobResultsStream on ComplianceClient");
+            methodNames.Contains("CreateJobsAsync") || methodNames.Contains("CreateJobsStream"),
+            "Expected CreateJobsAsync or CreateJobsStream on ComplianceClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UploadJobSubmissionAsync") || methodNames.Contains("UploadJobSubmissionStream"),
+            "Expected UploadJobSubmissionAsync or UploadJobSubmissionStream on ComplianceClient");
         
         
         Assert.True(
@@ -49,13 +54,8 @@ public class ComplianceStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetJobsAsync") || methodNames.Contains("GetJobsStream"),
-            "Expected GetJobsAsync or GetJobsStream on ComplianceClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateJobsAsync") || methodNames.Contains("CreateJobsStream"),
-            "Expected CreateJobsAsync or CreateJobsStream on ComplianceClient");
+            methodNames.Contains("DownloadJobResultsAsync") || methodNames.Contains("DownloadJobResultsStream"),
+            "Expected DownloadJobResultsAsync or DownloadJobResultsStream on ComplianceClient");
         
         
     }

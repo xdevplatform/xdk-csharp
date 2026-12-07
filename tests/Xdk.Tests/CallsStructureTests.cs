@@ -29,13 +29,8 @@ public class CallsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("JoinCallAsync") || methodNames.Contains("JoinCallStream"),
-            "Expected JoinCallAsync or JoinCallStream on CallsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("LeaveCallAsync") || methodNames.Contains("LeaveCallStream"),
-            "Expected LeaveCallAsync or LeaveCallStream on CallsClient");
+            methodNames.Contains("GetCallAsync") || methodNames.Contains("GetCallStream"),
+            "Expected GetCallAsync or GetCallStream on CallsClient");
         
         
         Assert.True(
@@ -59,8 +54,13 @@ public class CallsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetCallAsync") || methodNames.Contains("GetCallStream"),
-            "Expected GetCallAsync or GetCallStream on CallsClient");
+            methodNames.Contains("LeaveCallAsync") || methodNames.Contains("LeaveCallStream"),
+            "Expected LeaveCallAsync or LeaveCallStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("JoinCallAsync") || methodNames.Contains("JoinCallStream"),
+            "Expected JoinCallAsync or JoinCallStream on CallsClient");
         
         
         Assert.True(

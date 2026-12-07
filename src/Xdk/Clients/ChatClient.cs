@@ -42,113 +42,7 @@ public sealed class ChatClient
 
 
 
-
-
-
-
-    public sealed class GetConversationEventsOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? ChatMessageEventFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetConversationEventsOptions Clone()
-        {
-            var copy = (GetConversationEventsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetConversationKeysOptions
-    {
-        
-        
-        public List<string>? KeyVersions { get; set; }
-        
-        
-        
-        public List<string>? ChatConversationKeyFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetConversationKeysOptions Clone()
-        {
-            var copy = (GetConversationKeysOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetGroupAdminRequestsOptions
+    public sealed class GetConversationPinnedMessagesOptions
     {
         
         
@@ -156,28 +50,60 @@ public sealed class ChatClient
         
         
         
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
+        public List<string>? ChatPinnedMessageFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetGroupAdminRequestsOptions Clone()
+        public GetConversationPinnedMessagesOptions Clone()
         {
-            var copy = (GetGroupAdminRequestsOptions)MemberwiseClone();
+            var copy = (GetConversationPinnedMessagesOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -278,6 +204,297 @@ public sealed class ChatClient
 
 
 
+    public sealed class GetMessageRequestOptions
+    {
+        
+        
+        public List<string>? ChatMessageRequestDetailFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetMessageRequestOptions Clone()
+        {
+            var copy = (GetMessageRequestOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetGroupAdminRequestsOptions
+    {
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetGroupAdminRequestsOptions Clone()
+        {
+            var copy = (GetGroupAdminRequestsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetConversationEventsOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? ChatMessageEventFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetConversationEventsOptions Clone()
+        {
+            var copy = (GetConversationEventsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetMessageRequestsOptions
+    {
+        
+        
+        public string? InboxType { get; set; }
+        
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? ChatMessageRequestFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetMessageRequestsOptions Clone()
+        {
+            var copy = (GetMessageRequestsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetConversationOptions
+    {
+        
+        
+        public List<string>? ChatConversationFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetConversationOptions Clone()
+        {
+            var copy = (GetConversationOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetConversationKeysOptions
+    {
+        
+        
+        public List<string>? KeyVersions { get; set; }
+        
+        
+        
+        public List<string>? ChatConversationKeyFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetConversationKeysOptions Clone()
+        {
+            var copy = (GetConversationKeysOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetGroupInviteOptions
+    {
+        
+        
+        public List<string>? ChatGroupInviteFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetGroupInviteOptions Clone()
+        {
+            var copy = (GetGroupInviteOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
 
 
 
@@ -331,228 +548,13 @@ public sealed class ChatClient
 
 
 
-    public sealed class GetMessageRequestsOptions
-    {
-        
-        
-        public string? InboxType { get; set; }
-        
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? ChatMessageRequestFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetMessageRequestsOptions Clone()
-        {
-            var copy = (GetMessageRequestsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetConversationPinnedMessagesOptions
-    {
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? ChatPinnedMessageFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetConversationPinnedMessagesOptions Clone()
-        {
-            var copy = (GetConversationPinnedMessagesOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetGroupInviteOptions
-    {
-        
-        
-        public List<string>? ChatGroupInviteFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetGroupInviteOptions Clone()
-        {
-            var copy = (GetGroupInviteOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetConversationOptions
-    {
-        
-        
-        public List<string>? ChatConversationFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetConversationOptions Clone()
-        {
-            var copy = (GetConversationOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetMessageRequestOptions
-    {
-        
-        
-        public List<string>? ChatMessageRequestDetailFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetMessageRequestOptions Clone()
-        {
-            var copy = (GetMessageRequestOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     
-    public Task<MuteChatConversationResponse> MuteConversationAsync(string id, MuteChatConversationRequest body, CancellationToken cancellationToken = default)
+    public Task<GetChatConversationPinnedMessagesResponse> GetConversationPinnedMessagesAsync(string id, GetConversationPinnedMessagesOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/mute";
+        var opts = options ?? new GetConversationPinnedMessagesOptions();
+        
+        var path = "/2/chat/conversations/{id}/pinned_messages";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -560,61 +562,6 @@ public sealed class ChatClient
         
 
         var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<MuteChatConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatConversationEventsResponse> GetConversationEventsAsync(string id, GetConversationEventsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetConversationEventsOptions();
-        
-        var path = "/2/chat/conversations/{id}/events";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
         
         
         
@@ -624,7 +571,7 @@ public sealed class ChatClient
         
         
         
-        XClient.AddQueryParam(queryParams, "chat_message_event.fields", opts.ChatMessageEventFields);
+        XClient.AddQueryParam(queryParams, "chat_pinned_message.fields", opts.ChatPinnedMessageFields);
         
         
         
@@ -637,7 +584,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetChatConversationEventsResponse>(
+        return _client.SendJsonAsync<GetChatConversationPinnedMessagesResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -656,16 +603,16 @@ public sealed class ChatClient
     
     
 
-    public Paginator<GetChatConversationEventsResponse> GetConversationEventsPages(string id, GetConversationEventsOptions? options = null)
+    public Paginator<GetChatConversationPinnedMessagesResponse> GetConversationPinnedMessagesPages(string id, GetConversationPinnedMessagesOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetConversationEventsOptions();
+        var baseOpts = options?.Clone() ?? new GetConversationPinnedMessagesOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetChatConversationEventsResponse>(
+        return new Paginator<GetChatConversationPinnedMessagesResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetConversationEventsAsync(id, pageOpts, ct);
+                return GetConversationPinnedMessagesAsync(id, pageOpts, ct);
             },
             initialToken);
     }
@@ -681,71 +628,10 @@ public sealed class ChatClient
 
 
     
-    public Task<GetChatConversationKeysResponse> GetConversationKeysAsync(string id, GetConversationKeysOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<MarkChatConversationReadResponse> MarkConversationReadAsync(string id, MarkChatConversationReadRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetConversationKeysOptions();
-        
-        var path = "/2/chat/conversations/{id}/keys";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "key_versions", opts.KeyVersions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "chat_conversation_key.fields", opts.ChatConversationKeyFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatConversationKeysResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<AddConversationKeysResponse> AddConversationKeysAsync(string id, AddConversationKeysRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/keys";
+        var path = "/2/chat/conversations/{id}/read";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -763,7 +649,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<AddConversationKeysResponse>(
+        return _client.SendJsonAsync<MarkChatConversationReadResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -789,10 +675,14 @@ public sealed class ChatClient
 
 
     
-    public Task<ChatMediaUploadInitializeResponse> MediaUploadInitializeAsync(ChatMediaUploadInitializeRequest body, CancellationToken cancellationToken = default)
+    public Task<RejectChatGroupJoinRequestsResponse> RejectGroupJoinRequestsAsync(string id, RejectChatGroupJoinRequestsRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/media/upload/initialize";
+        var path = "/2/chat/conversations/{id}/join_requests/reject";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -806,7 +696,195 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ChatMediaUploadInitializeResponse>(
+        return _client.SendJsonAsync<RejectChatGroupJoinRequestsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DisableChatGroupInviteResponse> DisableGroupInviteAsync(string id, DisableChatGroupInviteRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/invite/disable";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DisableChatGroupInviteResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<ApproveChatGroupAdminRequestResponse> ApproveGroupAdminRequestAsync(string id, string userId, ApproveChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/admin_requests/{user_id}/approve";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ApproveChatGroupAdminRequestResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddChatGroupMembersResponse> AddGroupMembersAsync(string id, AddChatGroupMembersRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/members";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddChatGroupMembersResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateChatConversationResponse> CreateConversationAsync(CreateChatConversationRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/group";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateChatConversationResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -926,10 +1004,10 @@ public sealed class ChatClient
 
 
     
-    public Task<SendChatMessageResponse> SendMessageAsync(string id, SendChatMessageRequest body, CancellationToken cancellationToken = default)
+    public Task<MuteChatConversationResponse> MuteConversationAsync(string id, MuteChatConversationRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/messages";
+        var path = "/2/chat/conversations/{id}/mute";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -947,7 +1025,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<SendChatMessageResponse>(
+        return _client.SendJsonAsync<MuteChatConversationResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -973,17 +1051,13 @@ public sealed class ChatClient
 
 
     
-    public Task<RejectChatGroupAdminRequestResponse> RejectGroupAdminRequestAsync(string id, string userId, RejectChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
+    public Task<CreateChatGroupJoinRequestResponse> CreateGroupJoinRequestAsync(string id, CreateChatGroupJoinRequestRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/admin_requests/{user_id}/reject";
+        var path = "/2/chat/conversations/{id}/join_requests";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
         
         
 
@@ -998,7 +1072,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RejectChatGroupAdminRequestResponse>(
+        return _client.SendJsonAsync<CreateChatGroupJoinRequestResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1024,14 +1098,10 @@ public sealed class ChatClient
 
 
     
-    public Task<AddChatGroupMembersResponse> AddGroupMembersAsync(string id, AddChatGroupMembersRequest body, CancellationToken cancellationToken = default)
+    public Task<ChatMediaUploadInitializeResponse> MediaUploadInitializeAsync(ChatMediaUploadInitializeRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/members";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/chat/media/upload/initialize";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1045,7 +1115,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<AddChatGroupMembersResponse>(
+        return _client.SendJsonAsync<ChatMediaUploadInitializeResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1071,10 +1141,10 @@ public sealed class ChatClient
 
 
     
-    public Task<ArchiveChatConversationResponse> ArchiveConversationAsync(string id, ArchiveChatConversationRequest body, CancellationToken cancellationToken = default)
+    public Task<DeleteChatConversationResponse> DeleteConversationAsync(string id, DeleteChatConversationRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/archive";
+        var path = "/2/chat/conversations/{id}/delete";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1092,7 +1162,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ArchiveChatConversationResponse>(
+        return _client.SendJsonAsync<DeleteChatConversationResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1118,10 +1188,10 @@ public sealed class ChatClient
 
 
     
-    public Task<UnarchiveChatConversationLegacyResponse> UnarchiveConversationLegacyAsync(string id, UnarchiveChatConversationLegacyRequest body, CancellationToken cancellationToken = default)
+    public Task<DeleteChatMessagesResponse> DeleteMessagesAsync(string id, DeleteChatMessagesRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/archive";
+        var path = "/2/chat/conversations/{id}/messages/delete";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1139,54 +1209,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UnarchiveChatConversationLegacyResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<ChatMediaUploadAppendResponse> MediaUploadAppendAsync(string id, ChatMediaUploadAppendRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/media/upload/{id}/append";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<ChatMediaUploadAppendResponse>(
+        return _client.SendJsonAsync<DeleteChatMessagesResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1212,249 +1235,13 @@ public sealed class ChatClient
 
 
     
-    public Task<GetChatGroupAdminRequestsResponse> GetGroupAdminRequestsAsync(string id, GetGroupAdminRequestsOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<AcceptChatMessageRequestResponse> AcceptMessageRequestAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetGroupAdminRequestsOptions();
-        
-        var path = "/2/chat/conversations/{id}/admin_requests";
+        var path = "/2/chat/message_requests/{id}/accept";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatGroupAdminRequestsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetChatGroupAdminRequestsResponse> GetGroupAdminRequestsPages(string id, GetGroupAdminRequestsOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetGroupAdminRequestsOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetChatGroupAdminRequestsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetGroupAdminRequestsAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateChatGroupAdminRequestResponse> CreateGroupAdminRequestAsync(string id, CreateChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/admin_requests";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateChatGroupAdminRequestResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UnmuteChatConversationResponse> UnmuteConversationAsync(string id, UnmuteChatConversationRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/unmute";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UnmuteChatConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<RejectChatGroupJoinRequestsResponse> RejectGroupJoinRequestsAsync(string id, RejectChatGroupJoinRequestsRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/join_requests/reject";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<RejectChatGroupJoinRequestsResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<byte[]> MediaDownloadAsync(string id, string mediaHashKey, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/media/{id}/{media_hash_key}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{media_hash_key}", XClient.EncodePathSegment(mediaHashKey));
         
         
 
@@ -1469,8 +1256,8 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendBytesAsync(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<AcceptChatMessageRequestResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -1495,14 +1282,10 @@ public sealed class ChatClient
 
 
     
-    public Task<RemoveChatGroupMembersResponse> RemoveGroupMembersAsync(string id, RemoveChatGroupMembersRequest body, CancellationToken cancellationToken = default)
+    public Task<InitializeChatGroupResponse> InitializeGroupAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/members/remove";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/chat/conversations/group/initialize";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1512,11 +1295,11 @@ public sealed class ChatClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
+        object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RemoveChatGroupMembersResponse>(
+        return _client.SendJsonAsync<InitializeChatGroupResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1683,10 +1466,12 @@ public sealed class ChatClient
 
 
     
-    public Task<AddChatGroupAdminsResponse> AddGroupAdminsAsync(string id, AddChatGroupAdminsRequest body, CancellationToken cancellationToken = default)
+    public Task<GetChatMessageRequestResponse> GetMessageRequestAsync(string id, GetMessageRequestOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/admins";
+        var opts = options ?? new GetMessageRequestOptions();
+        
+        var path = "/2/chat/message_requests/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1695,101 +1480,9 @@ public sealed class ChatClient
 
         var queryParams = new Dictionary<string, string>();
         
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AddChatGroupAdminsResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteChatConversationResponse> DeleteConversationAsync(string id, DeleteChatConversationRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/delete";
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteChatConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatSettingsResponse> GetSettingsAsync(GetSettingsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetSettingsOptions();
-        
-        var path = "/2/chat/settings";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "chat_settings.fields", opts.ChatSettingsFields);
+        XClient.AddQueryParam(queryParams, "chat_message_request_detail.fields", opts.ChatMessageRequestDetailFields);
         
         
         
@@ -1802,7 +1495,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetChatSettingsResponse>(
+        return _client.SendJsonAsync<GetChatMessageRequestResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1828,53 +1521,10 @@ public sealed class ChatClient
 
 
     
-    public Task<UpdateChatSettingsResponse> UpdateSettingsAsync(UpdateChatSettingsRequest body, CancellationToken cancellationToken = default)
+    public Task<ArchiveChatConversationResponse> ArchiveConversationAsync(string id, ArchiveChatConversationRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/settings";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UpdateChatSettingsResponse>(
-            new HttpMethod("PUT"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteChatConversationMessageTtlResponse> DeleteConversationMessageTtlAsync(string id, DeleteChatConversationMessageTtlRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/message_ttl/remove";
+        var path = "/2/chat/conversations/{id}/archive";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1892,7 +1542,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteChatConversationMessageTtlResponse>(
+        return _client.SendJsonAsync<ArchiveChatConversationResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1918,10 +1568,10 @@ public sealed class ChatClient
 
 
     
-    public Task<CreateChatGroupJoinRequestResponse> CreateGroupJoinRequestAsync(string id, CreateChatGroupJoinRequestRequest body, CancellationToken cancellationToken = default)
+    public Task<UnarchiveChatConversationLegacyResponse> UnarchiveConversationLegacyAsync(string id, UnarchiveChatConversationLegacyRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/join_requests";
+        var path = "/2/chat/conversations/{id}/archive";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1939,7 +1589,145 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateChatGroupJoinRequestResponse>(
+        return _client.SendJsonAsync<UnarchiveChatConversationLegacyResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatGroupAdminRequestsResponse> GetGroupAdminRequestsAsync(string id, GetGroupAdminRequestsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetGroupAdminRequestsOptions();
+        
+        var path = "/2/chat/conversations/{id}/admin_requests";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatGroupAdminRequestsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetChatGroupAdminRequestsResponse> GetGroupAdminRequestsPages(string id, GetGroupAdminRequestsOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetGroupAdminRequestsOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetChatGroupAdminRequestsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetGroupAdminRequestsAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateChatGroupAdminRequestResponse> CreateGroupAdminRequestAsync(string id, CreateChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/admin_requests";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateChatGroupAdminRequestResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1965,10 +1753,10 @@ public sealed class ChatClient
 
 
     
-    public Task<RemoveChatGroupAdminsResponse> RemoveGroupAdminsAsync(string id, RemoveChatGroupAdminsRequest body, CancellationToken cancellationToken = default)
+    public Task<ChatMediaUploadAppendResponse> MediaUploadAppendAsync(string id, ChatMediaUploadAppendRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/admins/remove";
+        var path = "/2/chat/media/upload/{id}/append";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1986,7 +1774,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RemoveChatGroupAdminsResponse>(
+        return _client.SendJsonAsync<ChatMediaUploadAppendResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -2012,13 +1800,17 @@ public sealed class ChatClient
 
 
     
-    public Task<UnarchiveChatConversationResponse> UnarchiveConversationAsync(string id, UnarchiveChatConversationRequest body, CancellationToken cancellationToken = default)
+    public Task<RejectChatGroupAdminRequestResponse> RejectGroupAdminRequestAsync(string id, string userId, RejectChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/unarchive";
+        var path = "/2/chat/conversations/{id}/admin_requests/{user_id}/reject";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
         
         
 
@@ -2033,7 +1825,139 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UnarchiveChatConversationResponse>(
+        return _client.SendJsonAsync<RejectChatGroupAdminRequestResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatConversationEventsResponse> GetConversationEventsAsync(string id, GetConversationEventsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetConversationEventsOptions();
+        
+        var path = "/2/chat/conversations/{id}/events";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "chat_message_event.fields", opts.ChatMessageEventFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatConversationEventsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetChatConversationEventsResponse> GetConversationEventsPages(string id, GetConversationEventsOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetConversationEventsOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetChatConversationEventsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetConversationEventsAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<MarkChatConversationUnreadResponse> MarkConversationUnreadAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/unread";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<MarkChatConversationUnreadResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -2134,422 +2058,6 @@ public sealed class ChatClient
             },
             initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<EnableChatGroupInviteResponse> EnableGroupInviteAsync(string id, EnableChatGroupInviteRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/invite";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<EnableChatGroupInviteResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatConversationPinnedMessagesResponse> GetConversationPinnedMessagesAsync(string id, GetConversationPinnedMessagesOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetConversationPinnedMessagesOptions();
-        
-        var path = "/2/chat/conversations/{id}/pinned_messages";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "chat_pinned_message.fields", opts.ChatPinnedMessageFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatConversationPinnedMessagesResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetChatConversationPinnedMessagesResponse> GetConversationPinnedMessagesPages(string id, GetConversationPinnedMessagesOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetConversationPinnedMessagesOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetChatConversationPinnedMessagesResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetConversationPinnedMessagesAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatGroupInviteResponse> GetGroupInviteAsync(string id, string token, GetGroupInviteOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetGroupInviteOptions();
-        
-        var path = "/2/chat/conversations/{id}/invites/{token}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{token}", XClient.EncodePathSegment(token));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "chat_group_invite.fields", opts.ChatGroupInviteFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatGroupInviteResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<SendChatTypingIndicatorResponse> SendTypingIndicatorAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/typing";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<SendChatTypingIndicatorResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<AddUserPublicKeyResponse> AddUserPublicKeyAsync(string id, AddUserPublicKeyRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/public_keys";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AddUserPublicKeyResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteChatMessagesResponse> DeleteMessagesAsync(string id, DeleteChatMessagesRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/messages/delete";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteChatMessagesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UpdateChatConversationMessageTtlResponse> UpdateConversationMessageTtlAsync(string id, UpdateChatConversationMessageTtlRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/message_ttl";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UpdateChatConversationMessageTtlResponse>(
-            new HttpMethod("PUT"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateChatConversationResponse> CreateConversationAsync(CreateChatConversationRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/group";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateChatConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
     
 
 
@@ -2723,17 +2231,13 @@ public sealed class ChatClient
 
 
     
-    public Task<ApproveChatGroupAdminRequestResponse> ApproveGroupAdminRequestAsync(string id, string userId, ApproveChatGroupAdminRequestRequest body, CancellationToken cancellationToken = default)
+    public Task<EnableChatGroupInviteResponse> EnableGroupInviteAsync(string id, EnableChatGroupInviteRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/admin_requests/{user_id}/approve";
+        var path = "/2/chat/conversations/{id}/invite";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
         
         
 
@@ -2748,8 +2252,743 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ApproveChatGroupAdminRequestResponse>(
+        return _client.SendJsonAsync<EnableChatGroupInviteResponse>(
             new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatConversationKeysResponse> GetConversationKeysAsync(string id, GetConversationKeysOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetConversationKeysOptions();
+        
+        var path = "/2/chat/conversations/{id}/keys";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "key_versions", opts.KeyVersions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "chat_conversation_key.fields", opts.ChatConversationKeyFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatConversationKeysResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddConversationKeysResponse> AddConversationKeysAsync(string id, AddConversationKeysRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/keys";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddConversationKeysResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<SendChatMessageResponse> SendMessageAsync(string id, SendChatMessageRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/messages";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<SendChatMessageResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<RemoveChatGroupMembersResponse> RemoveGroupMembersAsync(string id, RemoveChatGroupMembersRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/members/remove";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RemoveChatGroupMembersResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteChatConversationMessageTtlResponse> DeleteConversationMessageTtlAsync(string id, DeleteChatConversationMessageTtlRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/message_ttl/remove";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteChatConversationMessageTtlResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnmuteChatConversationResponse> UnmuteConversationAsync(string id, UnmuteChatConversationRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/unmute";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnmuteChatConversationResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddChatGroupAdminsResponse> AddGroupAdminsAsync(string id, AddChatGroupAdminsRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/admins";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddChatGroupAdminsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<SendChatTypingIndicatorResponse> SendTypingIndicatorAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/typing";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<SendChatTypingIndicatorResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddUserPublicKeyResponse> AddUserPublicKeyAsync(string id, AddUserPublicKeyRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/public_keys";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddUserPublicKeyResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UpdateChatConversationMessageTtlResponse> UpdateConversationMessageTtlAsync(string id, UpdateChatConversationMessageTtlRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/message_ttl";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UpdateChatConversationMessageTtlResponse>(
+            new HttpMethod("PUT"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<RemoveChatGroupAdminsResponse> RemoveGroupAdminsAsync(string id, RemoveChatGroupAdminsRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/conversations/{id}/admins/remove";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RemoveChatGroupAdminsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatGroupInviteResponse> GetGroupInviteAsync(string id, string token, GetGroupInviteOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetGroupInviteOptions();
+        
+        var path = "/2/chat/conversations/{id}/invites/{token}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{token}", XClient.EncodePathSegment(token));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "chat_group_invite.fields", opts.ChatGroupInviteFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatGroupInviteResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<byte[]> MediaDownloadAsync(string id, string mediaHashKey, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/media/{id}/{media_hash_key}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{media_hash_key}", XClient.EncodePathSegment(mediaHashKey));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendBytesAsync(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatSettingsResponse> GetSettingsAsync(GetSettingsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetSettingsOptions();
+        
+        var path = "/2/chat/settings";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "chat_settings.fields", opts.ChatSettingsFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatSettingsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UpdateChatSettingsResponse> UpdateSettingsAsync(UpdateChatSettingsRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/chat/settings";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UpdateChatSettingsResponse>(
+            new HttpMethod("PUT"),
             path,
             queryParams,
             extraHeaders,
@@ -2821,57 +3060,10 @@ public sealed class ChatClient
 
 
     
-    public Task<MarkChatConversationUnreadResponse> MarkConversationUnreadAsync(string id, CancellationToken cancellationToken = default)
+    public Task<UnarchiveChatConversationResponse> UnarchiveConversationAsync(string id, UnarchiveChatConversationRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/chat/conversations/{id}/unread";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<MarkChatConversationUnreadResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<MarkChatConversationReadResponse> MarkConversationReadAsync(string id, MarkChatConversationReadRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/read";
+        var path = "/2/chat/conversations/{id}/unarchive";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -2889,199 +3081,7 @@ public sealed class ChatClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<MarkChatConversationReadResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DisableChatGroupInviteResponse> DisableGroupInviteAsync(string id, DisableChatGroupInviteRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/{id}/invite/disable";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DisableChatGroupInviteResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatMessageRequestResponse> GetMessageRequestAsync(string id, GetMessageRequestOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetMessageRequestOptions();
-        
-        var path = "/2/chat/message_requests/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "chat_message_request_detail.fields", opts.ChatMessageRequestDetailFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatMessageRequestResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<AcceptChatMessageRequestResponse> AcceptMessageRequestAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/message_requests/{id}/accept";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AcceptChatMessageRequestResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<InitializeChatGroupResponse> InitializeGroupAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/chat/conversations/group/initialize";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<InitializeChatGroupResponse>(
+        return _client.SendJsonAsync<UnarchiveChatConversationResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,

@@ -42,7 +42,32 @@ public sealed class CallsClient
 
 
 
+    public sealed class GetCallOptions
+    {
+        
+        
+        public List<string>? CallFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
+        public GetCallOptions Clone()
+        {
+            var copy = (GetCallOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
 
 
 
@@ -111,32 +136,7 @@ public sealed class CallsClient
 
 
 
-    public sealed class GetCallOptions
-    {
-        
-        
-        public List<string>? CallFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetCallOptions Clone()
-        {
-            var copy = (GetCallOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
 
 
 
@@ -227,10 +227,12 @@ public sealed class CallsClient
 
 
     
-    public Task<JoinCallResponse> JoinCallAsync(string id, JoinCallRequest body, CancellationToken cancellationToken = default)
+    public Task<GetCallResponse> GetCallAsync(string id, GetCallOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/calls/{id}/join";
+        var opts = options ?? new GetCallOptions();
+        
+        var path = "/2/calls/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -239,64 +241,35 @@ public sealed class CallsClient
 
         var queryParams = new Dictionary<string, string>();
         
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<JoinCallResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<LeaveCallResponse> LeaveCallAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/calls/{id}/leave";
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        XClient.AddQueryParam(queryParams, "call.fields", opts.CallFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
         
         
 
-        var queryParams = new Dictionary<string, string>();
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<LeaveCallResponse>(
-            new HttpMethod("POST"),
+        return _client.SendJsonAsync<GetCallResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -541,12 +514,10 @@ public sealed class CallsClient
 
 
     
-    public Task<GetCallResponse> GetCallAsync(string id, GetCallOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<LeaveCallResponse> LeaveCallAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetCallOptions();
-        
-        var path = "/2/calls/{id}";
+        var path = "/2/calls/{id}/leave";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -555,35 +526,64 @@ public sealed class CallsClient
 
         var queryParams = new Dictionary<string, string>();
         
-        
-        
-        XClient.AddQueryParam(queryParams, "call.fields", opts.CallFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
+
+        var extraHeaders = new Dictionary<string, string>();
         
 
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetCallResponse>(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<LeaveCallResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<JoinCallResponse> JoinCallAsync(string id, JoinCallRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/calls/{id}/join";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<JoinCallResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,

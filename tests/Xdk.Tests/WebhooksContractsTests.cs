@@ -216,6 +216,44 @@ public class WebhooksContractsTests : IClassFixture<WebhooksLoopbackFixture>
     }
     
     [Fact]
+    public async Task Contract_GetStreamLinks()
+    {
+        
+        var mockJson = "{\"data\":[{\"application_id\":\"test_value\",\"business_user_id\":\"test_value\",\"created_at\":\"test_value\",\"fields\":[\"test_value\"],\"instance_id\":\"test_value\",\"webhook_id\":\"test_value\"}]}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+
+        
+        var result = await _client.Webhooks.GetStreamLinksAsync();
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/tweets/search/webhooks", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_Validate()
     {
         
@@ -380,44 +418,6 @@ public class WebhooksContractsTests : IClassFixture<WebhooksLoopbackFixture>
         Assert.NotNull(captured);
         Assert.Equal("DELETE", captured!.Method);
         Assert.Contains("/2/tweets/search/webhooks/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetStreamLinks()
-    {
-        
-        var mockJson = "{\"data\":[{\"application_id\":\"test_value\",\"business_user_id\":\"test_value\",\"created_at\":\"test_value\",\"fields\":[\"test_value\"],\"instance_id\":\"test_value\",\"webhook_id\":\"test_value\"}]}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-
-        
-        var result = await _client.Webhooks.GetStreamLinksAsync();
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/tweets/search/webhooks", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
