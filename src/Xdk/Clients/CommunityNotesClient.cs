@@ -42,6 +42,10 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
     public sealed class SearchEligiblePostsOptions
     {
         
@@ -103,14 +107,6 @@ public sealed class CommunityNotesClient
 
 
 
-
-
-
-
-
-
-
-
     public sealed class SearchWrittenOptions
     {
         
@@ -142,6 +138,53 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<EvaluateCommunityNotesResponse> EvaluateAsync(EvaluateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes/evaluate";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<EvaluateCommunityNotesResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
 
 
 
@@ -323,92 +366,6 @@ public sealed class CommunityNotesClient
 
 
     
-    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<EvaluateCommunityNotesResponse> EvaluateAsync(EvaluateCommunityNotesRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes/evaluate";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<EvaluateCommunityNotesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<SearchCommunityNotesWrittenResponse> SearchWrittenAsync(bool testMode, SearchWrittenOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -484,6 +441,49 @@ public sealed class CommunityNotesClient
             },
             initialToken);
     }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
     
 
 }

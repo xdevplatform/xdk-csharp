@@ -42,67 +42,6 @@ public sealed class DirectMessagesClient
 
 
 
-
-
-
-
-    public sealed class GetEventsByConversationIdOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? EventTypes { get; set; }
-        
-        
-        
-        public List<string>? DmEventFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetEventsByConversationIdOptions Clone()
-        {
-            var copy = (GetEventsByConversationIdOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
     public sealed class GetEventsOptions
     {
         
@@ -157,47 +96,6 @@ public sealed class DirectMessagesClient
 
 
 
-
-
-
-
-
-
-
-    public sealed class GetEventsByIdOptions
-    {
-        
-        
-        public List<string>? DmEventFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetEventsByIdOptions Clone()
-        {
-            var copy = (GetEventsByIdOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
 
 
 
@@ -266,47 +164,40 @@ public sealed class DirectMessagesClient
 
 
 
-
-
-
-
-    
-    public Task<CreateDirectMessagesByParticipantIdResponse> CreateByParticipantIdAsync(string participantId, CreateDirectMessagesByParticipantIdRequest body, CancellationToken cancellationToken = default)
+    public sealed class GetEventsByIdOptions
     {
         
-        var path = "/2/dm_conversations/with/{participant_id}/messages";
+        
+        public List<string>? DmEventFields { get; set; }
         
         
-        path = path.Replace("{participant_id}", XClient.EncodePathSegment(participantId));
+        
+        public List<string>? Expansions { get; set; }
         
         
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateDirectMessagesByParticipantIdResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetEventsByIdOptions Clone()
+        {
+            var copy = (GetEventsByIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -317,154 +208,58 @@ public sealed class DirectMessagesClient
 
 
 
-    
-    public Task<GetDirectMessagesEventsByConversationIdResponse> GetEventsByConversationIdAsync(string id, GetEventsByConversationIdOptions? options = null, CancellationToken cancellationToken = default)
+
+    public sealed class GetEventsByConversationIdOptions
     {
         
-        var opts = options ?? new GetEventsByConversationIdOptions();
         
-        var path = "/2/dm_conversations/{id}/dm_events";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        public int? MaxResults { get; set; }
         
         
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? EventTypes { get; set; }
+        
+        
+        
+        public List<string>? DmEventFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "event_types", opts.EventTypes);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "dm_event.fields", opts.DmEventFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetDirectMessagesEventsByConversationIdResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetEventsByConversationIdOptions Clone()
+        {
+            var copy = (GetEventsByConversationIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetDirectMessagesEventsByConversationIdResponse> GetEventsByConversationIdPages(string id, GetEventsByConversationIdOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetEventsByConversationIdOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetDirectMessagesEventsByConversationIdResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetEventsByConversationIdAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
 
 
 
 
 
-
-
-
-
-
-    
-    public Task<CreateDirectMessagesConversationResponse> CreateConversationAsync(CreateDirectMessagesConversationRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/dm_conversations";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateDirectMessagesConversationResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
 
 
 
@@ -587,6 +382,108 @@ public sealed class DirectMessagesClient
 
 
     
+    public Task<byte[]> DmConversationsMediaDownloadAsync(string dmId, string mediaId, string resourceId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
+        
+        
+        path = path.Replace("{dm_id}", XClient.EncodePathSegment(dmId));
+        
+        
+        
+        path = path.Replace("{media_id}", XClient.EncodePathSegment(mediaId));
+        
+        
+        
+        path = path.Replace("{resource_id}", XClient.EncodePathSegment(resourceId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendBytesAsync(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateDirectMessagesByParticipantIdResponse> CreateByParticipantIdAsync(string participantId, CreateDirectMessagesByParticipantIdRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations/with/{participant_id}/messages";
+        
+        
+        path = path.Replace("{participant_id}", XClient.EncodePathSegment(participantId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateDirectMessagesByParticipantIdResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
     public Task<CreateDirectMessagesByConversationIdResponse> CreateByConversationIdAsync(string dmConversationId, CreateDirectMessagesByConversationIdRequest body, CancellationToken cancellationToken = default)
     {
         
@@ -634,22 +531,125 @@ public sealed class DirectMessagesClient
 
 
     
-    public Task<byte[]> DmConversationsMediaDownloadAsync(string dmId, string mediaId, string resourceId, CancellationToken cancellationToken = default)
+    public Task<GetDirectMessagesEventsByParticipantIdResponse> GetEventsByParticipantIdAsync(string participantId, GetEventsByParticipantIdOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/dm_conversations/media/{dm_id}/{media_id}/{resource_id}";
+        var opts = options ?? new GetEventsByParticipantIdOptions();
+        
+        var path = "/2/dm_conversations/with/{participant_id}/dm_events";
         
         
-        path = path.Replace("{dm_id}", XClient.EncodePathSegment(dmId));
+        path = path.Replace("{participant_id}", XClient.EncodePathSegment(participantId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
         
         
         
-        path = path.Replace("{media_id}", XClient.EncodePathSegment(mediaId));
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
         
         
         
-        path = path.Replace("{resource_id}", XClient.EncodePathSegment(resourceId));
         
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "event_types", opts.EventTypes);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "dm_event.fields", opts.DmEventFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetDirectMessagesEventsByParticipantIdResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetDirectMessagesEventsByParticipantIdResponse> GetEventsByParticipantIdPages(string participantId, GetEventsByParticipantIdOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetEventsByParticipantIdOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetDirectMessagesEventsByParticipantIdResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetEventsByParticipantIdAsync(participantId, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateDirectMessagesConversationResponse> CreateConversationAsync(CreateDirectMessagesConversationRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/dm_conversations";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -658,13 +658,13 @@ public sealed class DirectMessagesClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = null;
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendBytesAsync(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<CreateDirectMessagesConversationResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -815,15 +815,15 @@ public sealed class DirectMessagesClient
 
 
     
-    public Task<GetDirectMessagesEventsByParticipantIdResponse> GetEventsByParticipantIdAsync(string participantId, GetEventsByParticipantIdOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetDirectMessagesEventsByConversationIdResponse> GetEventsByConversationIdAsync(string id, GetEventsByConversationIdOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetEventsByParticipantIdOptions();
+        var opts = options ?? new GetEventsByConversationIdOptions();
         
-        var path = "/2/dm_conversations/with/{participant_id}/dm_events";
+        var path = "/2/dm_conversations/{id}/dm_events";
         
         
-        path = path.Replace("{participant_id}", XClient.EncodePathSegment(participantId));
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
         
 
@@ -886,7 +886,7 @@ public sealed class DirectMessagesClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetDirectMessagesEventsByParticipantIdResponse>(
+        return _client.SendJsonAsync<GetDirectMessagesEventsByConversationIdResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -905,16 +905,16 @@ public sealed class DirectMessagesClient
     
     
 
-    public Paginator<GetDirectMessagesEventsByParticipantIdResponse> GetEventsByParticipantIdPages(string participantId, GetEventsByParticipantIdOptions? options = null)
+    public Paginator<GetDirectMessagesEventsByConversationIdResponse> GetEventsByConversationIdPages(string id, GetEventsByConversationIdOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetEventsByParticipantIdOptions();
+        var baseOpts = options?.Clone() ?? new GetEventsByConversationIdOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetDirectMessagesEventsByParticipantIdResponse>(
+        return new Paginator<GetDirectMessagesEventsByConversationIdResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetEventsByParticipantIdAsync(participantId, pageOpts, ct);
+                return GetEventsByConversationIdAsync(id, pageOpts, ct);
             },
             initialToken);
     }

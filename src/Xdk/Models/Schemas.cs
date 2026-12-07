@@ -431,11 +431,33 @@ public partial class AddChatGroupMembersResponse
 {
     [JsonPropertyName("data")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public Post? Data { get; set; }
+    public AddChatGroupMembersResponseData? Data { get; set; }
 
     [JsonPropertyName("errors")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for AddChatGroupMembersResponseData
+/// </summary>
+public partial class AddChatGroupMembersResponseData
+{
+    /// <summary>Sequence ID of the conversation key change.</summary>
+
+    [JsonPropertyName("conversation_key_change_sequence_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ConversationKeyChangeSequenceId { get; set; }
+
+    /// <summary>User IDs of the current members of the group conversation.</summary>
+
+    [JsonPropertyName("current_member_ids")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? CurrentMemberIds { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }

@@ -42,15 +42,15 @@ public sealed class SpacesClient
 
 
 
-    public sealed class GetByIdsOptions
+    public sealed class GetBuyersOptions
     {
         
         
-        public List<string>? SpaceFields { get; set; }
+        public int? MaxResults { get; set; }
         
         
         
-        public List<string>? Expansions { get; set; }
+        public string? PaginationToken { get; set; }
         
         
         
@@ -58,16 +58,20 @@ public sealed class SpacesClient
         
         
         
-        public List<string>? TopicFields { get; set; }
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetByIdsOptions Clone()
+        public GetBuyersOptions Clone()
         {
-            var copy = (GetByIdsOptions)MemberwiseClone();
+            var copy = (GetBuyersOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -124,19 +128,11 @@ public sealed class SpacesClient
 
 
 
-    public sealed class GetBuyersOptions
+    public sealed class GetByIdsOptions
     {
         
         
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
+        public List<string>? SpaceFields { get; set; }
         
         
         
@@ -144,16 +140,20 @@ public sealed class SpacesClient
         
         
         
-        public List<string>? PostFields { get; set; }
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? TopicFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetBuyersOptions Clone()
+        public GetByIdsOptions Clone()
         {
-            var copy = (GetBuyersOptions)MemberwiseClone();
+            var copy = (GetByIdsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -218,43 +218,6 @@ public sealed class SpacesClient
 
 
 
-    public sealed class GetByIdOptions
-    {
-        
-        
-        public List<string>? SpaceFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? TopicFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetByIdOptions Clone()
-        {
-            var copy = (GetByIdOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class GetByCreatorIdsOptions
     {
         
@@ -292,6 +255,43 @@ public sealed class SpacesClient
 
 
 
+    public sealed class GetByIdOptions
+    {
+        
+        
+        public List<string>? SpaceFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? TopicFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetByIdOptions Clone()
+        {
+            var copy = (GetByIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
 
 
 
@@ -301,31 +301,29 @@ public sealed class SpacesClient
 
 
     
-    public Task<GetSpacesByIdsResponse> GetByIdsAsync(List<string> ids, GetByIdsOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetSpacesBuyersResponse> GetBuyersAsync(string id, GetBuyersOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetByIdsOptions();
+        var opts = options ?? new GetBuyersOptions();
         
-        var path = "/2/spaces";
+        var path = "/2/spaces/{id}/buyers";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "ids", ids);
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
         
         
         
         
         
-        XClient.AddQueryParam(queryParams, "space.fields", opts.SpaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
         
         
         
@@ -337,7 +335,13 @@ public sealed class SpacesClient
         
         
         
-        XClient.AddQueryParam(queryParams, "topic.fields", opts.TopicFields);
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
         
         
         
@@ -345,12 +349,12 @@ public sealed class SpacesClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetSpacesByIdsResponse>(
+        return _client.SendJsonAsync<GetSpacesBuyersResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -364,6 +368,24 @@ public sealed class SpacesClient
     
 
     
+    
+    
+    
+    
+
+    public Paginator<GetSpacesBuyersResponse> GetBuyersPages(string id, GetBuyersOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetBuyersOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetSpacesBuyersResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetBuyersAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
     
 
 
@@ -463,35 +485,25 @@ public sealed class SpacesClient
 
 
     
-    public Task<GetSpacesBuyersResponse> GetBuyersAsync(string id, GetBuyersOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetSpacesByIdsResponse> GetByIdsAsync(List<string> ids, GetByIdsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetBuyersOptions();
+        var opts = options ?? new GetByIdsOptions();
         
-        var path = "/2/spaces/{id}/buyers";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/spaces";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        XClient.AddQueryParam(queryParams, "ids", ids);
         
         
         
         
         
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        XClient.AddQueryParam(queryParams, "space.fields", opts.SpaceFields);
         
         
         
@@ -503,7 +515,13 @@ public sealed class SpacesClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "topic.fields", opts.TopicFields);
         
         
         
@@ -511,12 +529,12 @@ public sealed class SpacesClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetSpacesBuyersResponse>(
+        return _client.SendJsonAsync<GetSpacesByIdsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -530,24 +548,6 @@ public sealed class SpacesClient
     
 
     
-    
-    
-    
-    
-
-    public Paginator<GetSpacesBuyersResponse> GetBuyersPages(string id, GetBuyersOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetBuyersOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetSpacesBuyersResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetBuyersAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
     
 
 
@@ -675,79 +675,6 @@ public sealed class SpacesClient
 
 
     
-    public Task<GetSpacesByIdResponse> GetByIdAsync(string id, GetByIdOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetByIdOptions();
-        
-        var path = "/2/spaces/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "space.fields", opts.SpaceFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "topic.fields", opts.TopicFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetSpacesByIdResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<GetSpacesByCreatorIdsResponse> GetByCreatorIdsAsync(List<string> userIds, GetByCreatorIdsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -798,6 +725,79 @@ public sealed class SpacesClient
 
         
         return _client.SendJsonAsync<GetSpacesByCreatorIdsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetSpacesByIdResponse> GetByIdAsync(string id, GetByIdOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetByIdOptions();
+        
+        var path = "/2/spaces/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "space.fields", opts.SpaceFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "topic.fields", opts.TopicFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetSpacesByIdResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

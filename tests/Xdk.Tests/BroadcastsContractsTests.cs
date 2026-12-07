@@ -55,10 +55,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
     
     [Fact]
-    public async Task Contract_GetBroadcast()
+    public async Task Contract_List()
     {
         
-        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"share_url\":\"test_value\",\"source_id\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}}";
+        var mockJson = "{\"data\":[{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"share_url\":\"test_value\",\"source_id\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}],\"meta\":{\"result_count\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -68,12 +68,21 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         
         
-        var options = new BroadcastsClient.GetBroadcastOptions();
-        options.Headers["X-Contract-Operation"] = "GetBroadcast";
+        var options = new BroadcastsClient.ListOptions();
+        options.Headers["X-Contract-Operation"] = "List";
         
         
         
-        options.BroadcastFields = new List<string> { "id", "created_at" };
+        options.Ids = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
         
         
         
@@ -87,14 +96,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.GetBroadcastAsync("test_id", options);
+        var result = await _client.Broadcasts.ListAsync(options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -104,9 +108,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
+        Assert.Contains("/2/broadcasts", captured.Path);
         
-        Assert.Equal("GetBroadcast", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("List", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -115,19 +119,19 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_UpdateBroadcast()
+    public async Task Contract_CreateBroadcast()
     {
         
         var mockJson = "{\"data\":{\"broadcast_id\":\"test_value\",\"chat_option\":1,\"id\":\"1234567890\",\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"share_url\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"tweet_id\":\"1234567890\"}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
+            201,
             mockJson));
         
 
         
         
-        var reqMockJson = "{\"chat_option\":1,\"live_category_id\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<UpdateBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"additional_source_ids\":[\"test_value\"],\"chat_option\":1,\"live_category_id\":\"test_value\",\"locale\":\"test_value\",\"should_not_tweet\":true,\"source_id\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<CreateBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -141,14 +145,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.UpdateBroadcastAsync("test_id", reqBody);
+        var result = await _client.Broadcasts.CreateBroadcastAsync(reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -157,8 +156,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("PUT", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/broadcasts", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -173,10 +172,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_DeleteBroadcast()
+    public async Task Contract_GetBroadcastChat()
     {
         
-        var mockJson = "{\"data\":{\"deleted\":true}}";
+        var mockJson = "{\"data\":[{\"author_id\":\"test_value\",\"author_name\":\"test_value\",\"author_username\":\"test_value\",\"broadcast_id\":\"test_value\",\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"relay_source\":\"test_value\",\"relay_user\":\"test_value\",\"reply_to\":\"test_value\",\"text\":\"Hello from XDK!\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -185,6 +184,28 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
+        
+        var options = new BroadcastsClient.GetBroadcastChatOptions();
+        options.Headers["X-Contract-Operation"] = "GetBroadcastChat";
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
+        options.PaginationToken = "opt_paginationToken";
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         
         
@@ -195,9 +216,13 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
+        
+        
+        
+        
 
         
-        var result = await _client.Broadcasts.DeleteBroadcastAsync("test_id");
+        var result = await _client.Broadcasts.GetBroadcastChatAsync("test_id", options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -206,11 +231,71 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/broadcasts/", captured.Path);
+        
+        Assert.Equal("GetBroadcastChat", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_SendBroadcastChat()
+    {
+        
+        var mockJson = "{\"data\":{\"success\":true,\"timestamp\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"relay_source\":\"test_value\",\"relay_user\":\"test_value\",\"reply_to\":\"test_value\",\"text\":\"Hello from XDK!\"}";
+        var reqBody = JsonSerializer.Deserialize<SendBroadcastChatRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.SendBroadcastChatAsync("test_id", reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
         Assert.Contains("/2/broadcasts/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
@@ -307,10 +392,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_ListScheduled()
+    public async Task Contract_GetRegion()
     {
         
-        var mockJson = "{\"data\":[{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}]}";
+        var mockJson = "{\"region\":\"us-east-1\"}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -319,38 +404,14 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        
-        var options = new BroadcastsClient.ListScheduledOptions();
-        options.Headers["X-Contract-Operation"] = "ListScheduled";
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
-        options.OldestStartTime = "opt_oldestStartTime";
-        
-        
-        
-        
+
         
         
         
         
 
         
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.ListScheduledAsync(options);
+        var result = await _client.Broadcasts.GetRegionAsync();
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -360,166 +421,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts/scheduled", captured.Path);
-        
-        Assert.Equal("ListScheduled", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Contains("/2/region", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_CreateScheduledBroadcast()
-    {
-        
-        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            201,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"available_for_replay\":true,\"chat_option\":\"test_value\",\"description\":\"test_value\",\"is_locked\":true,\"locale\":\"test_value\",\"manual_publish\":true,\"recurrence\":{\"frequency\":\"Daily\",\"repeats\":\"test_value\"},\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<CreateScheduledBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.CreateScheduledBroadcastAsync(reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts/scheduled", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetSourceStreamKey()
-    {
-        
-        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"stream_key\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.GetSourceStreamKeyAsync("test_id");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/sources/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_UpdateBroadcastState()
-    {
-        
-        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"state\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"chat_option\":1,\"locale\":\"test_value\",\"should_not_tweet\":true,\"state\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<UpdateBroadcastStateRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.UpdateBroadcastStateAsync("test_id", reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("PUT", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
@@ -563,10 +468,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_DeleteBroadcastChatMessage()
+    public async Task Contract_GetChatModerators()
     {
         
-        var mockJson = "{\"data\":{\"deleted\":true}}";
+        var mockJson = "{\"data\":[{\"active_follower_count\":1,\"affiliation\":{},\"confirmed_email\":\"test_value\",\"connection_status\":[\"blocking\"],\"created_at\":\"2025-01-15T12:00:00.000Z\",\"description\":\"test_value\",\"entities\":{},\"id\":\"1234567890\",\"is_identity_verified\":true,\"location\":\"test_value\",\"most_recent_post_id\":\"test_value\",\"name\":\"test_value\",\"org_only\":true,\"parody\":true,\"pinned_post_id\":\"test_value\",\"profile_banner_url\":\"test_value\",\"profile_image_url\":\"test_value\",\"protected\":true,\"public_metrics\":{\"followers_count\":1,\"following_count\":1,\"listed_count\":1,\"post_count\":1},\"receives_your_chat\":\"test_value\",\"receives_your_dm\":true,\"subscriber_count\":1,\"subscribes_to_you\":true,\"subscription\":{\"subscribes_to_you\":true},\"subscription_type\":\"test_value\",\"url\":\"test_value\",\"username\":\"XDevelopers\",\"verified\":true,\"verified_followers_count\":1,\"verified_type\":\"test_value\",\"withheld\":{}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -575,6 +480,24 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
+        
+        var options = new BroadcastsClient.GetChatModeratorsOptions();
+        options.Headers["X-Contract-Operation"] = "GetChatModerators";
+        
+        
+        
+        options.UserFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        options.Expansions = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+        
+        
 
         
         
@@ -584,15 +507,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.DeleteBroadcastChatMessageAsync("test_id", "test_messageId");
+        var result = await _client.Broadcasts.GetChatModeratorsAsync(options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -601,8 +518,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/broadcasts/chat/moderators", captured.Path);
+        
+        Assert.Equal("GetChatModerators", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -611,10 +530,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_UpdateUserBroadcastState()
+    public async Task Contract_AddChatModerator()
     {
         
-        var mockJson = "{\"data\":{\"broadcast\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"media_id\":\"1234567890\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"status\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1},\"success\":true,\"tweet_error\":\"test_value\"}}";
+        var mockJson = "{\"data\":{\"moderator_user_ids\":[\"test_value\"]}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -622,8 +541,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         
         
-        var reqMockJson = "{\"chat_option\":1,\"locale\":\"test_value\",\"should_not_tweet\":true,\"state\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<UpdateUserBroadcastStateRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"user_id\":\"1234567890\"}";
+        var reqBody = JsonSerializer.Deserialize<AddChatModeratorRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -637,19 +556,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.UpdateUserBroadcastStateAsync("test_id", "test_broadcastId", reqBody);
+        var result = await _client.Broadcasts.AddChatModeratorAsync(reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -658,8 +567,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("PUT", captured!.Method);
-        Assert.Contains("/2/users/", captured.Path);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/broadcasts/chat/moderators", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -669,6 +578,49 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
         Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_GoLiveScheduledBroadcast()
+    {
+        
+        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.GoLiveScheduledBroadcastAsync("test_id");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/broadcasts/scheduled/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
         
         
     }
@@ -833,58 +785,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_UnmuteBroadcastChatUser()
+    public async Task Contract_GetChatMutedUsers()
     {
         
-        var mockJson = "{\"data\":{\"muted\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.UnmuteBroadcastChatUserAsync("test_id", "test_userId");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetBroadcastChat()
-    {
-        
-        var mockJson = "{\"data\":[{\"author_id\":\"test_value\",\"author_name\":\"test_value\",\"author_username\":\"test_value\",\"broadcast_id\":\"test_value\",\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"relay_source\":\"test_value\",\"relay_user\":\"test_value\",\"reply_to\":\"test_value\",\"text\":\"Hello from XDK!\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":[{\"end_at_ms\":\"test_value\",\"user_id\":\"1234567890\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -894,8 +798,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         
         
-        var options = new BroadcastsClient.GetBroadcastChatOptions();
-        options.Headers["X-Contract-Operation"] = "GetBroadcastChat";
+        var options = new BroadcastsClient.GetChatMutedUsersOptions();
+        options.Headers["X-Contract-Operation"] = "GetChatMutedUsers";
         
         
         
@@ -924,14 +828,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.GetBroadcastChatAsync("test_id", options);
+        var result = await _client.Broadcasts.GetChatMutedUsersAsync(options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -941,9 +840,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
+        Assert.Contains("/2/broadcasts/chat/mutes", captured.Path);
         
-        Assert.Equal("GetBroadcastChat", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("GetChatMutedUsers", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -952,10 +851,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_SendBroadcastChat()
+    public async Task Contract_MuteChatUser()
     {
         
-        var mockJson = "{\"data\":{\"success\":true,\"timestamp\":\"test_value\"}}";
+        var mockJson = "{\"data\":{\"muted\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -963,8 +862,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         
         
-        var reqMockJson = "{\"relay_source\":\"test_value\",\"relay_user\":\"test_value\",\"reply_to\":\"test_value\",\"text\":\"Hello from XDK!\"}";
-        var reqBody = JsonSerializer.Deserialize<SendBroadcastChatRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"broadcast_id\":\"test_value\",\"end_at_ms\":\"test_value\",\"host_id\":\"test_value\",\"message_id\":\"test_value\",\"user_id\":\"1234567890\"}";
+        var reqBody = JsonSerializer.Deserialize<MuteChatUserRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -978,14 +877,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Broadcasts.SendBroadcastChatAsync("test_id", reqBody);
+        var result = await _client.Broadcasts.MuteChatUserAsync(reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -995,7 +889,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts/", captured.Path);
+        Assert.Contains("/2/broadcasts/chat/mutes", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -1010,10 +904,101 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_List()
+    public async Task Contract_DeleteBroadcastChatMessage()
     {
         
-        var mockJson = "{\"data\":[{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"share_url\":\"test_value\",\"source_id\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}],\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":{\"deleted\":true}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.DeleteBroadcastChatMessageAsync("test_id", "test_messageId");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/broadcasts/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_RemoveChatModerator()
+    {
+        
+        var mockJson = "{\"data\":{\"moderator_user_ids\":[\"test_value\"]}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.RemoveChatModeratorAsync("test_userId");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/broadcasts/chat/moderators/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_GetBroadcast()
+    {
+        
+        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"share_url\":\"test_value\",\"source_id\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -1023,21 +1008,12 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         
         
-        var options = new BroadcastsClient.ListOptions();
-        options.Headers["X-Contract-Operation"] = "List";
+        var options = new BroadcastsClient.GetBroadcastOptions();
+        options.Headers["X-Contract-Operation"] = "GetBroadcast";
         
         
         
-        options.Ids = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
+        options.BroadcastFields = new List<string> { "id", "created_at" };
         
         
         
@@ -1051,9 +1027,14 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
+        
+        
+        
+        
+        
 
         
-        var result = await _client.Broadcasts.ListAsync(options);
+        var result = await _client.Broadcasts.GetBroadcastAsync("test_id", options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -1063,9 +1044,9 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts", captured.Path);
+        Assert.Contains("/2/broadcasts/", captured.Path);
         
-        Assert.Equal("List", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("GetBroadcast", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -1074,153 +1055,19 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_CreateBroadcast()
+    public async Task Contract_UpdateBroadcast()
     {
         
         var mockJson = "{\"data\":{\"broadcast_id\":\"test_value\",\"chat_option\":1,\"id\":\"1234567890\",\"language\":\"test_value\",\"live_category_id\":\"test_value\",\"media_key\":\"test_value\",\"share_url\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"title\":\"test_value\",\"tweet_id\":\"1234567890\"}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            201,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"additional_source_ids\":[\"test_value\"],\"chat_option\":1,\"live_category_id\":\"test_value\",\"locale\":\"test_value\",\"should_not_tweet\":true,\"source_id\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<CreateBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.CreateBroadcastAsync(reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetRegion()
-    {
-        
-        var mockJson = "{\"region\":\"us-east-1\"}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.GetRegionAsync();
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/region", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetSource()
-    {
-        
-        var mockJson = "{\"data\":{\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"is_stream_active\":true,\"name\":\"test_value\",\"region\":\"test_value\",\"rtmp_url\":\"test_value\",\"rtmps_url\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.GetSourceAsync("test_id");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/sources/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_UpdateSource()
-    {
-        
-        var mockJson = "{\"data\":{\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"is_stream_active\":true,\"name\":\"test_value\",\"region\":\"test_value\",\"rtmp_url\":\"test_value\",\"rtmps_url\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
         
 
         
         
-        var reqMockJson = "{\"name\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<UpdateSourceRequest>(reqMockJson, _client.JsonOptions)!;
+        var reqMockJson = "{\"chat_option\":1,\"live_category_id\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<UpdateBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -1241,7 +1088,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        var result = await _client.Broadcasts.UpdateSourceAsync("test_id", reqBody);
+        var result = await _client.Broadcasts.UpdateBroadcastAsync("test_id", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -1251,7 +1098,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("PUT", captured!.Method);
-        Assert.Contains("/2/sources/", captured.Path);
+        Assert.Contains("/2/broadcasts/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -1266,7 +1113,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_DeleteSource()
+    public async Task Contract_DeleteBroadcast()
     {
         
         var mockJson = "{\"data\":{\"deleted\":true}}";
@@ -1290,7 +1137,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        var result = await _client.Broadcasts.DeleteSourceAsync("test_id");
+        var result = await _client.Broadcasts.DeleteBroadcastAsync("test_id");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -1300,6 +1147,49 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/broadcasts/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_GetSourceStreamKey()
+    {
+        
+        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"stream_key\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.GetSourceStreamKeyAsync("test_id");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
         Assert.Contains("/2/sources/", captured.Path);
         
         
@@ -1470,6 +1360,54 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
+    public async Task Contract_UnmuteBroadcastChatUser()
+    {
+        
+        var mockJson = "{\"data\":{\"muted\":true}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.UnmuteBroadcastChatUserAsync("test_id", "test_userId");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/broadcasts/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_ListUser()
     {
         
@@ -1588,39 +1526,22 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_GetChatMutedUsers()
+    public async Task Contract_UpdateUserBroadcastState()
     {
         
-        var mockJson = "{\"data\":[{\"end_at_ms\":\"test_value\",\"user_id\":\"1234567890\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":{\"broadcast\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"media_id\":\"1234567890\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"status\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1},\"success\":true,\"tweet_error\":\"test_value\"}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
         
 
         
+        
+        var reqMockJson = "{\"chat_option\":1,\"locale\":\"test_value\",\"should_not_tweet\":true,\"state\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<UpdateUserBroadcastStateRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
 
-        
-        
-        var options = new BroadcastsClient.GetChatMutedUsersOptions();
-        options.Headers["X-Contract-Operation"] = "GetChatMutedUsers";
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
-        options.PaginationToken = "opt_paginationToken";
-        
-        
-        
-        
-        
-        
-        
-        
-        
         
 
         
@@ -1631,9 +1552,19 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         
-        var result = await _client.Broadcasts.GetChatMutedUsersAsync(options);
+        var result = await _client.Broadcasts.UpdateUserBroadcastStateAsync("test_id", "test_broadcastId", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -1642,57 +1573,8 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts/chat/mutes", captured.Path);
-        
-        Assert.Equal("GetChatMutedUsers", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_MuteChatUser()
-    {
-        
-        var mockJson = "{\"data\":{\"muted\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"broadcast_id\":\"test_value\",\"end_at_ms\":\"test_value\",\"host_id\":\"test_value\",\"message_id\":\"test_value\",\"user_id\":\"1234567890\"}";
-        var reqBody = JsonSerializer.Deserialize<MuteChatUserRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.MuteChatUserAsync(reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts/chat/mutes", captured.Path);
+        Assert.Equal("PUT", captured!.Method);
+        Assert.Contains("/2/users/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -1707,31 +1589,40 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_RemoveChatModerator()
+    public async Task Contract_UpdateBroadcastState()
     {
         
-        var mockJson = "{\"data\":{\"moderator_user_ids\":[\"test_value\"]}}";
+        var mockJson = "{\"data\":{\"id\":\"1234567890\",\"state\":\"test_value\"}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
         
 
         
-
         
-
-        
-        
-        
-        
-        
-        
-        
+        var reqMockJson = "{\"chat_option\":1,\"locale\":\"test_value\",\"should_not_tweet\":true,\"state\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<UpdateBroadcastStateRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
         
-        var result = await _client.Broadcasts.RemoveChatModeratorAsync("test_userId");
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.UpdateBroadcastStateAsync("test_id", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -1740,107 +1631,17 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
 
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/broadcasts/chat/moderators/", captured.Path);
+        Assert.Equal("PUT", captured!.Method);
+        Assert.Contains("/2/broadcasts/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
         
         
-    }
-    
-    [Fact]
-    public async Task Contract_GetUserBroadcast()
-    {
+        Assert.NotEmpty(captured.BodyBytes);
         
-        var mockJson = "{\"data\":{\"broadcast\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"media_id\":\"1234567890\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"status\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.GetUserBroadcastAsync("test_id", "test_broadcastId");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/users/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_DeleteUserBroadcast()
-    {
-        
-        var mockJson = "{\"data\":{\"success\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.DeleteUserBroadcastAsync("test_id", "test_broadcastId");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/users/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
@@ -1899,6 +1700,150 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
         using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
         Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_GetSource()
+    {
+        
+        var mockJson = "{\"data\":{\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"is_stream_active\":true,\"name\":\"test_value\",\"region\":\"test_value\",\"rtmp_url\":\"test_value\",\"rtmps_url\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.GetSourceAsync("test_id");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/sources/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_UpdateSource()
+    {
+        
+        var mockJson = "{\"data\":{\"created_at_ms\":\"test_value\",\"id\":\"1234567890\",\"is_stream_active\":true,\"name\":\"test_value\",\"region\":\"test_value\",\"rtmp_url\":\"test_value\",\"rtmps_url\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"name\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<UpdateSourceRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.UpdateSourceAsync("test_id", reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("PUT", captured!.Method);
+        Assert.Contains("/2/sources/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_DeleteSource()
+    {
+        
+        var mockJson = "{\"data\":{\"deleted\":true}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.DeleteSourceAsync("test_id");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/sources/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
         
         
     }
@@ -2005,49 +1950,6 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_GoLiveScheduledBroadcast()
-    {
-        
-        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Broadcasts.GoLiveScheduledBroadcastAsync("test_id");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts/scheduled/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_UnmuteChatUser()
     {
         
@@ -2113,10 +2015,10 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_GetChatModerators()
+    public async Task Contract_GetUserBroadcast()
     {
         
-        var mockJson = "{\"data\":[{\"active_follower_count\":1,\"affiliation\":{},\"confirmed_email\":\"test_value\",\"connection_status\":[\"blocking\"],\"created_at\":\"2025-01-15T12:00:00.000Z\",\"description\":\"test_value\",\"entities\":{},\"id\":\"1234567890\",\"is_identity_verified\":true,\"location\":\"test_value\",\"most_recent_post_id\":\"test_value\",\"name\":\"test_value\",\"org_only\":true,\"parody\":true,\"pinned_post_id\":\"test_value\",\"profile_banner_url\":\"test_value\",\"profile_image_url\":\"test_value\",\"protected\":true,\"public_metrics\":{\"followers_count\":1,\"following_count\":1,\"listed_count\":1,\"post_count\":1},\"receives_your_chat\":\"test_value\",\"receives_your_dm\":true,\"subscriber_count\":1,\"subscribes_to_you\":true,\"subscription\":{\"subscribes_to_you\":true},\"subscription_type\":\"test_value\",\"url\":\"test_value\",\"username\":\"XDevelopers\",\"verified\":true,\"verified_followers_count\":1,\"verified_type\":\"test_value\",\"withheld\":{}}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":{\"broadcast\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":1,\"created_at_ms\":\"test_value\",\"end_ms\":\"test_value\",\"height\":1,\"id\":\"1234567890\",\"image_url\":\"test_value\",\"image_url_medium\":\"test_value\",\"image_url_small\":\"test_value\",\"is_high_latency\":true,\"language\":\"test_value\",\"media_id\":\"1234567890\",\"media_key\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"start_ms\":\"test_value\",\"state\":\"test_value\",\"status\":\"test_value\",\"total_watched\":\"test_value\",\"total_watching\":\"test_value\",\"tweet_id\":\"1234567890\",\"twitter_user_id\":\"test_value\",\"updated_at_ms\":\"test_value\",\"width\":1}}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -2125,25 +2027,13 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        
-        var options = new BroadcastsClient.GetChatModeratorsOptions();
-        options.Headers["X-Contract-Operation"] = "GetChatModerators";
-        
-        
-        
-        options.UserFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        options.Expansions = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-        
-        
 
+        
+        
+        
+        
+        
+        
         
         
         
@@ -2154,7 +2044,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        var result = await _client.Broadcasts.GetChatModeratorsAsync(options);
+        var result = await _client.Broadcasts.GetUserBroadcastAsync("test_id", "test_broadcastId");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -2164,9 +2054,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/broadcasts/chat/moderators", captured.Path);
-        
-        Assert.Equal("GetChatModerators", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Contains("/2/users/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -2175,19 +2063,131 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_AddChatModerator()
+    public async Task Contract_DeleteUserBroadcast()
     {
         
-        var mockJson = "{\"data\":{\"moderator_user_ids\":[\"test_value\"]}}";
+        var mockJson = "{\"data\":{\"success\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
         
 
         
+
         
-        var reqMockJson = "{\"user_id\":\"1234567890\"}";
-        var reqBody = JsonSerializer.Deserialize<AddChatModeratorRequest>(reqMockJson, _client.JsonOptions)!;
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.DeleteUserBroadcastAsync("test_id", "test_broadcastId");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/users/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_ListScheduled()
+    {
+        
+        var mockJson = "{\"data\":[{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}]}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new BroadcastsClient.ListScheduledOptions();
+        options.Headers["X-Contract-Operation"] = "ListScheduled";
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
+        options.OldestStartTime = "opt_oldestStartTime";
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Broadcasts.ListScheduledAsync(options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/broadcasts/scheduled", captured.Path);
+        
+        Assert.Equal("ListScheduled", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_CreateScheduledBroadcast()
+    {
+        
+        var mockJson = "{\"data\":{\"available_for_replay\":true,\"broadcast_id\":\"test_value\",\"chat_option\":\"test_value\",\"description\":\"test_value\",\"locale\":\"test_value\",\"manual_publish\":true,\"recurring_schedule_id\":\"test_value\",\"scheduled_broadcast_id\":\"test_value\",\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"state\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            201,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"available_for_replay\":true,\"chat_option\":\"test_value\",\"description\":\"test_value\",\"is_locked\":true,\"locale\":\"test_value\",\"manual_publish\":true,\"recurrence\":{\"frequency\":\"Daily\",\"repeats\":\"test_value\"},\"scheduled_end_ms\":\"test_value\",\"scheduled_start_ms\":\"test_value\",\"source_id\":\"test_value\",\"telecast_id\":\"test_value\",\"thumbnail_media_id\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<CreateScheduledBroadcastRequest>(reqMockJson, _client.JsonOptions)!;
         
         
 
@@ -2203,7 +2203,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         
 
         
-        var result = await _client.Broadcasts.AddChatModeratorAsync(reqBody);
+        var result = await _client.Broadcasts.CreateScheduledBroadcastAsync(reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -2213,7 +2213,7 @@ public class BroadcastsContractsTests : IClassFixture<BroadcastsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/broadcasts/chat/moderators", captured.Path);
+        Assert.Contains("/2/broadcasts/scheduled", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
