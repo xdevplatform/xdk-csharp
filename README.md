@@ -9,7 +9,7 @@ Official C# / .NET SDK for the X API v2 (.NET 8+ with zero external runtime depe
 ## Installation
 
 ```bash
-dotnet add package XDevPlatform.Xdk --version 0.5.2
+dotnet add package XDevPlatform.Xdk --version 0.5.3
 ```
 
 ### .NET Framework 4.7.2+ notes

@@ -559,6 +559,10 @@ public partial class AddConversationKeysActionSignaturesMessageEventSignature
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SigningPublicKey { get; set; }
 
+    [JsonPropertyName("third_party_app_signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature? ThirdPartyAppSignature { get; set; }
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
@@ -586,6 +590,46 @@ public partial class AddConversationKeysActionSignaturesMessageEventSignatureMes
     [JsonPropertyName("signing_public_key")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SigningPublicKey { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature
+/// </summary>
+public partial class AddConversationKeysActionSignaturesMessageEventSignatureThirdPartyAppSignature
+{
+    /// <summary>Optional client application ID of the connected app; when provided, it must match the calling app.</summary>
+
+    [JsonPropertyName("client_application_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ClientApplicationId { get; set; }
+
+    /// <summary>Optional user ID of the account that owns the connected app; when provided, it must match the app owner.</summary>
+
+    [JsonPropertyName("owner_user_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? OwnerUserId { get; set; }
+
+    /// <summary>The version of the connected app's public key used for signing.</summary>
+
+    [JsonPropertyName("public_key_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PublicKeyVersion { get; set; }
+
+    /// <summary>Base64-encoded signature produced by the connected app.</summary>
+
+    [JsonPropertyName("signature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Signature { get; set; }
+
+    /// <summary>The version of the signature algorithm.</summary>
+
+    [JsonPropertyName("signature_version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SignatureVersion { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
