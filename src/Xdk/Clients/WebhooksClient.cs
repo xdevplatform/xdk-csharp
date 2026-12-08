@@ -54,10 +54,6 @@ public sealed class WebhooksClient
 
 
 
-
-
-
-
     public sealed class GetOptions
     {
         
@@ -97,96 +93,6 @@ public sealed class WebhooksClient
 
 
 
-
-
-
-
-
-
-    
-    public Task<CreateWebhooksStreamLinkResponse> CreateStreamLinkAsync(string webhookId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/tweets/search/webhooks/{webhook_id}";
-        
-        
-        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateWebhooksStreamLinkResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteWebhooksStreamLinkResponse> DeleteStreamLinkAsync(string webhookId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/tweets/search/webhooks/{webhook_id}";
-        
-        
-        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteWebhooksStreamLinkResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
 
 
 
@@ -241,10 +147,14 @@ public sealed class WebhooksClient
 
 
     
-    public Task<GetWebhooksStreamLinksResponse> GetStreamLinksAsync(CancellationToken cancellationToken = default)
+    public Task<ValidateWebhooksResponse> ValidateAsync(string webhookId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/tweets/search/webhooks";
+        var path = "/2/webhooks/{webhook_id}";
+        
+        
+        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -253,13 +163,60 @@ public sealed class WebhooksClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetWebhooksStreamLinksResponse>(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<ValidateWebhooksResponse>(
+            new HttpMethod("PUT"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteWebhooksResponse> DeleteAsync(string webhookId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/webhooks/{webhook_id}";
+        
+        
+        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteWebhooksResponse>(
+            new HttpMethod("DELETE"),
             path,
             queryParams,
             extraHeaders,
@@ -378,14 +335,10 @@ public sealed class WebhooksClient
 
 
     
-    public Task<ValidateWebhooksResponse> ValidateAsync(string webhookId, CancellationToken cancellationToken = default)
+    public Task<GetWebhooksStreamLinksResponse> GetStreamLinksAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/webhooks/{webhook_id}";
-        
-        
-        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
-        
+        var path = "/2/tweets/search/webhooks";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -394,13 +347,13 @@ public sealed class WebhooksClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ValidateWebhooksResponse>(
-            new HttpMethod("PUT"),
+        return _client.SendJsonAsync<GetWebhooksStreamLinksResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -425,10 +378,10 @@ public sealed class WebhooksClient
 
 
     
-    public Task<DeleteWebhooksResponse> DeleteAsync(string webhookId, CancellationToken cancellationToken = default)
+    public Task<CreateWebhooksStreamLinkResponse> CreateStreamLinkAsync(string webhookId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/webhooks/{webhook_id}";
+        var path = "/2/tweets/search/webhooks/{webhook_id}";
         
         
         path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
@@ -441,12 +394,59 @@ public sealed class WebhooksClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteWebhooksResponse>(
+        return _client.SendJsonAsync<CreateWebhooksStreamLinkResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteWebhooksStreamLinkResponse> DeleteStreamLinkAsync(string webhookId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/tweets/search/webhooks/{webhook_id}";
+        
+        
+        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteWebhooksStreamLinkResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,

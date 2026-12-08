@@ -29,23 +29,18 @@ public class WebhooksStructureTests
 
         
         Assert.True(
-            methodNames.Contains("CreateStreamLinkAsync") || methodNames.Contains("CreateStreamLinkStream"),
-            "Expected CreateStreamLinkAsync or CreateStreamLinkStream on WebhooksClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteStreamLinkAsync") || methodNames.Contains("DeleteStreamLinkStream"),
-            "Expected DeleteStreamLinkAsync or DeleteStreamLinkStream on WebhooksClient");
-        
-        
-        Assert.True(
             methodNames.Contains("CreateWebhookReplayJobAsync") || methodNames.Contains("CreateWebhookReplayJobStream"),
             "Expected CreateWebhookReplayJobAsync or CreateWebhookReplayJobStream on WebhooksClient");
         
         
         Assert.True(
-            methodNames.Contains("GetStreamLinksAsync") || methodNames.Contains("GetStreamLinksStream"),
-            "Expected GetStreamLinksAsync or GetStreamLinksStream on WebhooksClient");
+            methodNames.Contains("ValidateAsync") || methodNames.Contains("ValidateStream"),
+            "Expected ValidateAsync or ValidateStream on WebhooksClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
+            "Expected DeleteAsync or DeleteStream on WebhooksClient");
         
         
         Assert.True(
@@ -59,13 +54,18 @@ public class WebhooksStructureTests
         
         
         Assert.True(
-            methodNames.Contains("ValidateAsync") || methodNames.Contains("ValidateStream"),
-            "Expected ValidateAsync or ValidateStream on WebhooksClient");
+            methodNames.Contains("GetStreamLinksAsync") || methodNames.Contains("GetStreamLinksStream"),
+            "Expected GetStreamLinksAsync or GetStreamLinksStream on WebhooksClient");
         
         
         Assert.True(
-            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
-            "Expected DeleteAsync or DeleteStream on WebhooksClient");
+            methodNames.Contains("CreateStreamLinkAsync") || methodNames.Contains("CreateStreamLinkStream"),
+            "Expected CreateStreamLinkAsync or CreateStreamLinkStream on WebhooksClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteStreamLinkAsync") || methodNames.Contains("DeleteStreamLinkStream"),
+            "Expected DeleteStreamLinkAsync or DeleteStreamLinkStream on WebhooksClient");
         
         
     }

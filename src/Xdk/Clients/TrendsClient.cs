@@ -42,24 +42,20 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetByWoeidOptions
+    public sealed class GetPersonalizedOptions
     {
         
         
-        public int? MaxTrends { get; set; }
-        
-        
-        
-        public List<string>? TrendFields { get; set; }
+        public List<string>? PersonalizedTrendFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetByWoeidOptions Clone()
+        public GetPersonalizedOptions Clone()
         {
-            var copy = (GetByWoeidOptions)MemberwiseClone();
+            var copy = (GetPersonalizedOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -96,20 +92,24 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetPersonalizedOptions
+    public sealed class GetByWoeidOptions
     {
         
         
-        public List<string>? PersonalizedTrendFields { get; set; }
+        public int? MaxTrends { get; set; }
+        
+        
+        
+        public List<string>? TrendFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetPersonalizedOptions Clone()
+        public GetByWoeidOptions Clone()
         {
-            var copy = (GetPersonalizedOptions)MemberwiseClone();
+            var copy = (GetByWoeidOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -130,29 +130,19 @@ public sealed class TrendsClient
 
 
     
-    public Task<GetTrendsByWoeidResponse> GetByWoeidAsync(int woeid, GetByWoeidOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetByWoeidOptions();
+        var opts = options ?? new GetPersonalizedOptions();
         
-        var path = "/2/trends/by/woeid/{woeid}";
-        
-        
-        path = path.Replace("{woeid}", XClient.EncodePathSegment(woeid));
-        
+        var path = "/2/users/personalized_trends";
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "max_trends", opts.MaxTrends);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "trend.fields", opts.TrendFields);
+        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
         
         
         
@@ -160,12 +150,12 @@ public sealed class TrendsClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetTrendsByWoeidResponse>(
+        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -242,19 +232,29 @@ public sealed class TrendsClient
 
 
     
-    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetTrendsByWoeidResponse> GetByWoeidAsync(int woeid, GetByWoeidOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetPersonalizedOptions();
+        var opts = options ?? new GetByWoeidOptions();
         
-        var path = "/2/users/personalized_trends";
+        var path = "/2/trends/by/woeid/{woeid}";
+        
+        
+        path = path.Replace("{woeid}", XClient.EncodePathSegment(woeid));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
+        XClient.AddQueryParam(queryParams, "max_trends", opts.MaxTrends);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "trend.fields", opts.TrendFields);
         
         
         
@@ -262,12 +262,12 @@ public sealed class TrendsClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
+        return _client.SendJsonAsync<GetTrendsByWoeidResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

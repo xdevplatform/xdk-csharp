@@ -36,13 +36,6 @@ public class ListsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetFollowersAsync") || methodNames.Contains("GetFollowersStream"),
-            "Expected GetFollowersAsync or GetFollowersStream on ListsClient");
-        
-        Assert.Contains("GetFollowersPages", methodNames);
-        
-        
-        Assert.True(
             methodNames.Contains("GetMembersAsync") || methodNames.Contains("GetMembersStream"),
             "Expected GetMembersAsync or GetMembersStream on ListsClient");
         
@@ -55,13 +48,10 @@ public class ListsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on ListsClient");
+            methodNames.Contains("GetFollowersAsync") || methodNames.Contains("GetFollowersStream"),
+            "Expected GetFollowersAsync or GetFollowersStream on ListsClient");
         
-        
-        Assert.True(
-            methodNames.Contains("RemoveMemberByUserIdAsync") || methodNames.Contains("RemoveMemberByUserIdStream"),
-            "Expected RemoveMemberByUserIdAsync or RemoveMemberByUserIdStream on ListsClient");
+        Assert.Contains("GetFollowersPages", methodNames);
         
         
         Assert.True(
@@ -77,6 +67,16 @@ public class ListsStructureTests
         Assert.True(
             methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
             "Expected DeleteAsync or DeleteStream on ListsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("RemoveMemberByUserIdAsync") || methodNames.Contains("RemoveMemberByUserIdStream"),
+            "Expected RemoveMemberByUserIdAsync or RemoveMemberByUserIdStream on ListsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on ListsClient");
         
         
     }

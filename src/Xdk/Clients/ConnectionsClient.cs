@@ -42,6 +42,10 @@ public sealed class ConnectionsClient
 
 
 
+
+
+
+
     public sealed class GetConnectionHistoryOptions
     {
         
@@ -93,6 +97,45 @@ public sealed class ConnectionsClient
 
 
 
+
+
+
+
+
+
+    
+    public Task<DeleteAllConnectionsResponse> DeleteAllAsync(CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/connections/all";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteAllConnectionsResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
 
 
 
@@ -215,49 +258,6 @@ public sealed class ConnectionsClient
 
         
         return _client.SendJsonAsync<DeleteConnectionsByUuidsResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteAllConnectionsResponse> DeleteAllAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/connections/all";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteAllConnectionsResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,

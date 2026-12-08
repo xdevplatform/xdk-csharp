@@ -55,10 +55,10 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
 
     
     [Fact]
-    public async Task Contract_GetByWoeid()
+    public async Task Contract_GetPersonalized()
     {
         
-        var mockJson = "{\"data\":[{\"trend_name\":\"test_value\",\"tweet_count\":1}],\"meta\":{\"location\":{}}}";
+        var mockJson = "{\"data\":[{\"category\":\"test_value\",\"post_count\":\"test_value\",\"trend_name\":\"test_value\",\"trending_since\":\"test_value\"}]}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -68,17 +68,12 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
 
         
         
-        var options = new TrendsClient.GetByWoeidOptions();
-        options.Headers["X-Contract-Operation"] = "GetByWoeid";
+        var options = new TrendsClient.GetPersonalizedOptions();
+        options.Headers["X-Contract-Operation"] = "GetPersonalized";
         
         
         
-        options.MaxTrends = 10;
-        
-        
-        
-        
-        options.TrendFields = new List<string> { "id", "created_at" };
+        options.PersonalizedTrendFields = new List<string> { "id", "created_at" };
         
         
         
@@ -92,14 +87,9 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Trends.GetByWoeidAsync(1, options);
+        var result = await _client.Trends.GetPersonalizedAsync(options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -109,9 +99,9 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/trends/by/woeid/", captured.Path);
+        Assert.Contains("/2/users/personalized_trends", captured.Path);
         
-        Assert.Equal("GetByWoeid", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("GetPersonalized", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -175,10 +165,10 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_GetPersonalized()
+    public async Task Contract_GetByWoeid()
     {
         
-        var mockJson = "{\"data\":[{\"category\":\"test_value\",\"post_count\":\"test_value\",\"trend_name\":\"test_value\",\"trending_since\":\"test_value\"}]}";
+        var mockJson = "{\"data\":[{\"trend_name\":\"test_value\",\"tweet_count\":1}],\"meta\":{\"location\":{}}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -188,28 +178,38 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
 
         
         
-        var options = new TrendsClient.GetPersonalizedOptions();
-        options.Headers["X-Contract-Operation"] = "GetPersonalized";
+        var options = new TrendsClient.GetByWoeidOptions();
+        options.Headers["X-Contract-Operation"] = "GetByWoeid";
         
         
         
-        options.PersonalizedTrendFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-
+        options.MaxTrends = 10;
         
         
         
         
+        options.TrendFields = new List<string> { "id", "created_at" };
         
         
         
         
 
         
-        var result = await _client.Trends.GetPersonalizedAsync(options);
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Trends.GetByWoeidAsync(1, options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -219,9 +219,9 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/users/personalized_trends", captured.Path);
+        Assert.Contains("/2/trends/by/woeid/", captured.Path);
         
-        Assert.Equal("GetPersonalized", captured.FirstHeader("X-Contract-Operation"));
+        Assert.Equal("GetByWoeid", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));

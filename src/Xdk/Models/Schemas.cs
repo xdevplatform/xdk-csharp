@@ -13805,6 +13805,10 @@ public partial class GetUsersBookmarkFoldersResponse
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<JsonElement>? Errors { get; set; }
 
+    [JsonPropertyName("meta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GetUsersBookmarkFoldersResponseMeta? Meta { get; set; }
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
@@ -13846,6 +13850,10 @@ public partial class GetUsersBookmarksByFolderIdResponse
     [JsonPropertyName("errors")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<JsonElement>? Errors { get; set; }
+
+    [JsonPropertyName("meta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GetUsersBookmarksByFolderIdResponseMeta? Meta { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -26539,6 +26547,28 @@ public partial class GetUsersBlockingResponseMeta
 
 
 /// <summary>
+/// Model for GetUsersBookmarkFoldersResponseMeta
+/// </summary>
+public partial class GetUsersBookmarkFoldersResponseMeta
+{
+    /// <summary>Pagination token for the next page of results.</summary>
+
+    [JsonPropertyName("next_token")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? NextToken { get; set; }
+
+    /// <summary>Number of items in the data array.</summary>
+
+    [JsonPropertyName("result_count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ResultCount { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for GetUsersBookmarksByFolderIdResponseDataItem
 /// </summary>
 public partial class GetUsersBookmarksByFolderIdResponseDataItem
@@ -26548,6 +26578,28 @@ public partial class GetUsersBookmarksByFolderIdResponseDataItem
     [JsonPropertyName("id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Id { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for GetUsersBookmarksByFolderIdResponseMeta
+/// </summary>
+public partial class GetUsersBookmarksByFolderIdResponseMeta
+{
+    /// <summary>Pagination token for the next page of results.</summary>
+
+    [JsonPropertyName("next_token")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? NextToken { get; set; }
+
+    /// <summary>Number of items in the data array.</summary>
+
+    [JsonPropertyName("result_count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ResultCount { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }

@@ -64,7 +64,7 @@ public class BroadcastsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_GetBroadcastChat()
+    public async Task Paginate_ListScheduled()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -93,13 +93,8 @@ public class BroadcastsPaginationTests
 
         
         
-        
-        
-        
-        
-        
 
-        var paginator = client.Broadcasts.GetBroadcastChatPages("test_id");
+        var paginator = client.Broadcasts.ListScheduledPages();
         var pages = 0;
         await foreach (var page in paginator)
         {
@@ -165,7 +160,7 @@ public class BroadcastsPaginationTests
     }
     
     [Fact]
-    public async Task Paginate_ListScheduled()
+    public async Task Paginate_GetBroadcastChat()
     {
         var itemJson = "{\"id\": \"1\", \"name\": \"Item 1\"}";
         var page1 = "{\"data\":[" + itemJson + "," + itemJson + "],\"meta\":{\"next_token\":\"tok_2\",\"result_count\":2}}";
@@ -194,8 +189,13 @@ public class BroadcastsPaginationTests
 
         
         
+        
+        
+        
+        
+        
 
-        var paginator = client.Broadcasts.ListScheduledPages();
+        var paginator = client.Broadcasts.GetBroadcastChatPages("test_id");
         var pages = 0;
         await foreach (var page in paginator)
         {
