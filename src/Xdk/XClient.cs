@@ -26,8 +26,8 @@ namespace Xdk;
 /// </summary>
 public sealed class XClient : IDisposable
 {
-    public const string Version = "0.6.1";
-    public const string UserAgent = "xdk-csharp/0.6.1";
+    public const string Version = "0.7.0";
+    public const string UserAgent = "xdk-csharp/0.7.0";
 
     private static readonly HashSet<int> RetryableStatusCodes = new() { 429, 500, 502, 503, 504 };
 
@@ -47,53 +47,53 @@ public sealed class XClient : IDisposable
     public JsonSerializerOptions JsonOptions { get; }
 
 
-    public CommunityNotesClient CommunityNotes { get; }
-
-    public BotsClient Bots { get; }
-
-    public DirectMessagesClient DirectMessages { get; }
-
-    public MediaClient Media { get; }
-
-    public AccountActivityClient AccountActivity { get; }
-
-    public UsersClient Users { get; }
-
-    public ActivityClient Activity { get; }
+    public PostsClient Posts { get; }
 
     public GeneralClient General { get; }
 
-    public PostsClient Posts { get; }
-
-    public StreamClient Stream { get; }
-
-    public WebhooksClient Webhooks { get; }
-
-    public ListsClient Lists { get; }
-
-    public CallsClient Calls { get; }
-
-    public AccountClient Account { get; }
-
-    public NewsClient News { get; }
-
-    public UsageClient Usage { get; }
-
-    public ConnectionsClient Connections { get; }
+    public ComplianceClient Compliance { get; }
 
     public CommunitiesClient Communities { get; }
 
-    public ArticlesClient Articles { get; }
+    public UsageClient Usage { get; }
+
+    public DirectMessagesClient DirectMessages { get; }
+
+    public NewsClient News { get; }
 
     public BroadcastsClient Broadcasts { get; }
 
-    public SpacesClient Spaces { get; }
+    public ActivityClient Activity { get; }
 
     public ChatClient Chat { get; }
 
-    public ComplianceClient Compliance { get; }
+    public UsersClient Users { get; }
 
     public TrendsClient Trends { get; }
+
+    public MediaClient Media { get; }
+
+    public WebhooksClient Webhooks { get; }
+
+    public StreamClient Stream { get; }
+
+    public AccountClient Account { get; }
+
+    public ConnectionsClient Connections { get; }
+
+    public ArticlesClient Articles { get; }
+
+    public ListsClient Lists { get; }
+
+    public SpacesClient Spaces { get; }
+
+    public CommunityNotesClient CommunityNotes { get; }
+
+    public AccountActivityClient AccountActivity { get; }
+
+    public BotsClient Bots { get; }
+
+    public CallsClient Calls { get; }
 
 
     public XClient(XClientOptions? options = null)
@@ -146,53 +146,53 @@ public sealed class XClient : IDisposable
         };
 
 
-        CommunityNotes = new CommunityNotesClient(this);
-
-        Bots = new BotsClient(this);
-
-        DirectMessages = new DirectMessagesClient(this);
-
-        Media = new MediaClient(this);
-
-        AccountActivity = new AccountActivityClient(this);
-
-        Users = new UsersClient(this);
-
-        Activity = new ActivityClient(this);
+        Posts = new PostsClient(this);
 
         General = new GeneralClient(this);
 
-        Posts = new PostsClient(this);
-
-        Stream = new StreamClient(this);
-
-        Webhooks = new WebhooksClient(this);
-
-        Lists = new ListsClient(this);
-
-        Calls = new CallsClient(this);
-
-        Account = new AccountClient(this);
-
-        News = new NewsClient(this);
-
-        Usage = new UsageClient(this);
-
-        Connections = new ConnectionsClient(this);
+        Compliance = new ComplianceClient(this);
 
         Communities = new CommunitiesClient(this);
 
-        Articles = new ArticlesClient(this);
+        Usage = new UsageClient(this);
+
+        DirectMessages = new DirectMessagesClient(this);
+
+        News = new NewsClient(this);
 
         Broadcasts = new BroadcastsClient(this);
 
-        Spaces = new SpacesClient(this);
+        Activity = new ActivityClient(this);
 
         Chat = new ChatClient(this);
 
-        Compliance = new ComplianceClient(this);
+        Users = new UsersClient(this);
 
         Trends = new TrendsClient(this);
+
+        Media = new MediaClient(this);
+
+        Webhooks = new WebhooksClient(this);
+
+        Stream = new StreamClient(this);
+
+        Account = new AccountClient(this);
+
+        Connections = new ConnectionsClient(this);
+
+        Articles = new ArticlesClient(this);
+
+        Lists = new ListsClient(this);
+
+        Spaces = new SpacesClient(this);
+
+        CommunityNotes = new CommunityNotesClient(this);
+
+        AccountActivity = new AccountActivityClient(this);
+
+        Bots = new BotsClient(this);
+
+        Calls = new CallsClient(this);
 
     }
 

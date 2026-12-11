@@ -34,8 +34,13 @@ public class AccountActivityStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetSubscriptionCountAsync") || methodNames.Contains("GetSubscriptionCountStream"),
-            "Expected GetSubscriptionCountAsync or GetSubscriptionCountStream on AccountActivityClient");
+            methodNames.Contains("ValidateSubscriptionAsync") || methodNames.Contains("ValidateSubscriptionStream"),
+            "Expected ValidateSubscriptionAsync or ValidateSubscriptionStream on AccountActivityClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateSubscriptionAsync") || methodNames.Contains("CreateSubscriptionStream"),
+            "Expected CreateSubscriptionAsync or CreateSubscriptionStream on AccountActivityClient");
         
         
         Assert.True(
@@ -44,13 +49,8 @@ public class AccountActivityStructureTests
         
         
         Assert.True(
-            methodNames.Contains("ValidateSubscriptionAsync") || methodNames.Contains("ValidateSubscriptionStream"),
-            "Expected ValidateSubscriptionAsync or ValidateSubscriptionStream on AccountActivityClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateSubscriptionAsync") || methodNames.Contains("CreateSubscriptionStream"),
-            "Expected CreateSubscriptionAsync or CreateSubscriptionStream on AccountActivityClient");
+            methodNames.Contains("GetSubscriptionCountAsync") || methodNames.Contains("GetSubscriptionCountStream"),
+            "Expected GetSubscriptionCountAsync or GetSubscriptionCountStream on AccountActivityClient");
         
         
     }

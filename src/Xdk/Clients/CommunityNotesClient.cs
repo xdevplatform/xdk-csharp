@@ -46,6 +46,47 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
+
+
+
+
+    public sealed class SearchWrittenOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? NoteFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public SearchWrittenOptions Clone()
+        {
+            var copy = (SearchWrittenOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
     public sealed class SearchEligiblePostsOptions
     {
         
@@ -103,32 +144,51 @@ public sealed class CommunityNotesClient
 
 
 
-    public sealed class SearchWrittenOptions
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetCommunityNotesQuotaResponse> GetQuotaAsync(CancellationToken cancellationToken = default)
     {
         
+        var path = "/2/notes/quota";
         
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? NoteFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
 
-        public SearchWrittenOptions Clone()
-        {
-            var copy = (SearchWrittenOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetCommunityNotesQuotaResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
     }
+    
+
+    
+    
 
 
 
@@ -139,9 +199,39 @@ public sealed class CommunityNotesClient
 
 
 
+    
+    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes";
+        
 
+        var queryParams = new Dictionary<string, string>();
+        
 
+        var extraHeaders = new Dictionary<string, string>();
+        
 
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
 
 
 
@@ -188,6 +278,93 @@ public sealed class CommunityNotesClient
     
 
     
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<SearchCommunityNotesWrittenResponse> SearchWrittenAsync(bool testMode, SearchWrittenOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new SearchWrittenOptions();
+        
+        var path = "/2/notes/search/notes_written";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "test_mode", testMode);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "note.fields", opts.NoteFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<SearchCommunityNotesWrittenResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<SearchCommunityNotesWrittenResponse> SearchWrittenPages(bool testMode, SearchWrittenOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new SearchWrittenOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<SearchCommunityNotesWrittenResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return SearchWrittenAsync(testMode, pageOpts, ct);
+            },
+            initialToken);
+    }
     
 
 
@@ -311,136 +488,6 @@ public sealed class CommunityNotesClient
             },
             initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<SearchCommunityNotesWrittenResponse> SearchWrittenAsync(bool testMode, SearchWrittenOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new SearchWrittenOptions();
-        
-        var path = "/2/notes/search/notes_written";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "test_mode", testMode);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "note.fields", opts.NoteFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<SearchCommunityNotesWrittenResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<SearchCommunityNotesWrittenResponse> SearchWrittenPages(bool testMode, SearchWrittenOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new SearchWrittenOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<SearchCommunityNotesWrittenResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return SearchWrittenAsync(testMode, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
     
 
 
