@@ -42,6 +42,46 @@ public sealed class BroadcastsClient
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public sealed class GetChatModeratorsOptions
     {
         
@@ -79,87 +119,6 @@ public sealed class BroadcastsClient
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class DeleteScheduledBroadcastOptions
-    {
-        
-        
-        public bool? RollForward { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public DeleteScheduledBroadcastOptions Clone()
-        {
-            var copy = (DeleteScheduledBroadcastOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     public sealed class UnmuteChatUserOptions
     {
         
@@ -178,129 +137,6 @@ public sealed class BroadcastsClient
         public UnmuteChatUserOptions Clone()
         {
             var copy = (UnmuteChatUserOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class ListUserOptions
-    {
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public ListUserOptions Clone()
-        {
-            var copy = (ListUserOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetChatMutedUsersOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? BroadcastChatMuteFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetChatMutedUsersOptions Clone()
-        {
-            var copy = (GetChatMutedUsersOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetBroadcastChatOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? BroadcastChatMessageFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetBroadcastChatOptions Clone()
-        {
-            var copy = (GetBroadcastChatOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -365,36 +201,64 @@ public sealed class BroadcastsClient
 
 
 
-    public sealed class GetBroadcastOptions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetBroadcastChatOptions
     {
         
         
-        public List<string>? BroadcastFields { get; set; }
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? BroadcastChatMessageFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetBroadcastOptions Clone()
+        public GetBroadcastChatOptions Clone()
         {
-            var copy = (GetBroadcastOptions)MemberwiseClone();
+            var copy = (GetBroadcastChatOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -447,83 +311,24 @@ public sealed class BroadcastsClient
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatModeratorsResponse> GetChatModeratorsAsync(GetChatModeratorsOptions? options = null, CancellationToken cancellationToken = default)
+    public sealed class GetBroadcastOptions
     {
         
-        var opts = options ?? new GetChatModeratorsOptions();
         
-        var path = "/2/broadcasts/chat/moderators";
+        public List<string>? BroadcastFields { get; set; }
         
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetChatModeratorsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetBroadcastOptions Clone()
+        {
+            var copy = (GetBroadcastOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -534,39 +339,49 @@ public sealed class BroadcastsClient
 
 
 
-    
-    public Task<AddChatModeratorResponse> AddChatModeratorAsync(AddChatModeratorRequest body, CancellationToken cancellationToken = default)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class DeleteScheduledBroadcastOptions
     {
         
-        var path = "/2/broadcasts/chat/moderators";
         
+        public bool? RollForward { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<AddChatModeratorResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public DeleteScheduledBroadcastOptions Clone()
+        {
+            var copy = (DeleteScheduledBroadcastOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -574,46 +389,40 @@ public sealed class BroadcastsClient
 
 
 
-
-
-
-    
-    public Task<MuteBroadcastChatUserResponse> MuteBroadcastChatUserAsync(string id, MuteBroadcastChatUserRequest body, CancellationToken cancellationToken = default)
+    public sealed class GetChatMutedUsersOptions
     {
         
-        var path = "/2/broadcasts/{id}/chat/mutes";
+        
+        public int? MaxResults { get; set; }
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        public string? PaginationToken { get; set; }
         
         
+        
+        public List<string>? BroadcastChatMuteFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<MuteBroadcastChatUserResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetChatMutedUsersOptions Clone()
+        {
+            var copy = (GetChatMutedUsersOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -624,58 +433,49 @@ public sealed class BroadcastsClient
 
 
 
-    
-    public Task<RemoveChatModeratorResponse> RemoveChatModeratorAsync(string userId, CancellationToken cancellationToken = default)
+
+    public sealed class ListUserOptions
     {
         
-        var path = "/2/broadcasts/chat/moderators/{user_id}";
+        
+        public string? PaginationToken { get; set; }
         
         
-        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
         
         
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<RemoveChatModeratorResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public ListUserOptions Clone()
+        {
+            var copy = (ListUserOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUserBroadcastResponse> GetUserBroadcastAsync(string id, string broadcastId, CancellationToken cancellationToken = default)
+    public Task<UpdateUserBroadcastStateResponse> UpdateUserBroadcastStateAsync(string id, string broadcastId, UpdateUserBroadcastStateRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        var path = "/2/users/{id}/broadcasts/{broadcast_id}/state";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -693,203 +493,11 @@ public sealed class BroadcastsClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUserBroadcastResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteUserBroadcastResponse> DeleteUserBroadcastAsync(string id, string broadcastId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/broadcasts/{broadcast_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{broadcast_id}", XClient.EncodePathSegment(broadcastId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteUserBroadcastResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GoLiveScheduledBroadcastResponse> GoLiveScheduledBroadcastAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/scheduled/{id}/live";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GoLiveScheduledBroadcastResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetSourceResponse> GetSourceAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/sources/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetSourceResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UpdateSourceResponse> UpdateSourceAsync(string id, UpdateSourceRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/sources/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UpdateSourceResponse>(
+        return _client.SendJsonAsync<UpdateUserBroadcastStateResponse>(
             new HttpMethod("PUT"),
             path,
             queryParams,
@@ -915,10 +523,112 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<DeleteSourceResponse> DeleteSourceAsync(string id, CancellationToken cancellationToken = default)
+    public Task<UnmuteBroadcastChatUserResponse> UnmuteBroadcastChatUserAsync(string id, string userId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/sources/{id}";
+        var path = "/2/broadcasts/{id}/chat/mutes/{user_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnmuteBroadcastChatUserResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteBroadcastChatMessageResponse> DeleteBroadcastChatMessageAsync(string id, string messageId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/{id}/chat/{message_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{message_id}", XClient.EncodePathSegment(messageId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteBroadcastChatMessageResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetSourceStreamKeyResponse> GetSourceStreamKeyAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/sources/{id}/stream_key";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -936,8 +646,98 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteSourceResponse>(
-            new HttpMethod("DELETE"),
+        return _client.SendJsonAsync<GetSourceStreamKeyResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<ListLiveCategoriesResponse> ListLiveCategoriesAsync(CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/categories";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ListLiveCategoriesResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UpdateBroadcastStateResponse> UpdateBroadcastStateAsync(string id, UpdateBroadcastStateRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/{id}/state";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UpdateBroadcastStateResponse>(
+            new HttpMethod("PUT"),
             path,
             queryParams,
             extraHeaders,
@@ -981,155 +781,6 @@ public sealed class BroadcastsClient
         
         return _client.SendJsonAsync<GetRegionResponse>(
             new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetScheduledBroadcastResponse> GetScheduledBroadcastAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/scheduled/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetScheduledBroadcastResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UpdateScheduledBroadcastResponse> UpdateScheduledBroadcastAsync(string id, UpdateScheduledBroadcastRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/scheduled/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UpdateScheduledBroadcastResponse>(
-            new HttpMethod("PUT"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteScheduledBroadcastResponse> DeleteScheduledBroadcastAsync(string id, DeleteScheduledBroadcastOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new DeleteScheduledBroadcastOptions();
-        
-        var path = "/2/broadcasts/scheduled/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "roll_forward", opts.RollForward);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteScheduledBroadcastResponse>(
-            new HttpMethod("DELETE"),
             path,
             queryParams,
             extraHeaders,
@@ -1307,6 +958,112 @@ public sealed class BroadcastsClient
 
 
     
+    public Task<GetChatModeratorsResponse> GetChatModeratorsAsync(GetChatModeratorsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetChatModeratorsOptions();
+        
+        var path = "/2/broadcasts/chat/moderators";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetChatModeratorsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<AddChatModeratorResponse> AddChatModeratorAsync(AddChatModeratorRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/chat/moderators";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<AddChatModeratorResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
     public Task<UnmuteChatUserResponse> UnmuteChatUserAsync(string userId, UnmuteChatUserOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -1368,83 +1125,10 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<ListUserBroadcastsResponse> ListUserAsync(string id, ListUserOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<MuteBroadcastChatUserResponse> MuteBroadcastChatUserAsync(string id, MuteBroadcastChatUserRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new ListUserOptions();
-        
-        var path = "/2/users/{id}/broadcasts";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<ListUserBroadcastsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<ListUserBroadcastsResponse> ListUserPages(string id, ListUserOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new ListUserOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<ListUserBroadcastsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return ListUserAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateUserBroadcastResponse> CreateUserBroadcastAsync(string id, CreateUserBroadcastRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/broadcasts";
+        var path = "/2/broadcasts/{id}/chat/mutes";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1462,7 +1146,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateUserBroadcastResponse>(
+        return _client.SendJsonAsync<MuteBroadcastChatUserResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1488,10 +1172,187 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<GetSourceStreamKeyResponse> GetSourceStreamKeyAsync(string id, CancellationToken cancellationToken = default)
+    public Task<ListScheduledBroadcastsResponse> ListScheduledAsync(ListScheduledOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/sources/{id}/stream_key";
+        var opts = options ?? new ListScheduledOptions();
+        
+        var path = "/2/broadcasts/scheduled";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "oldest_start_time", opts.OldestStartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "newest_start_time", opts.NewestStartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ListScheduledBroadcastsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<ListScheduledBroadcastsResponse> ListScheduledPages(ListScheduledOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new ListScheduledOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<ListScheduledBroadcastsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return ListScheduledAsync(pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateScheduledBroadcastResponse> CreateScheduledBroadcastAsync(CreateScheduledBroadcastRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/scheduled";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateScheduledBroadcastResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<RemoveChatModeratorResponse> RemoveChatModeratorAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/chat/moderators/{user_id}";
+        
+        
+        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RemoveChatModeratorResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<ListUserSourcesResponse> ListUserSourcesAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/sources";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1509,7 +1370,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetSourceStreamKeyResponse>(
+        return _client.SendJsonAsync<ListUserSourcesResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1535,10 +1396,57 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<UpdateUserBroadcastStateResponse> UpdateUserBroadcastStateAsync(string id, string broadcastId, UpdateUserBroadcastStateRequest body, CancellationToken cancellationToken = default)
+    public Task<CreateUserSourceResponse> CreateUserSourceAsync(string id, CreateUserSourceRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/broadcasts/{broadcast_id}/state";
+        var path = "/2/users/{id}/sources";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateUserSourceResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUserBroadcastResponse> GetUserBroadcastAsync(string id, string broadcastId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/broadcasts/{broadcast_id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1556,86 +1464,11 @@ public sealed class BroadcastsClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UpdateUserBroadcastStateResponse>(
-            new HttpMethod("PUT"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetChatMutedUsersResponse> GetChatMutedUsersAsync(GetChatMutedUsersOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetChatMutedUsersOptions();
-        
-        var path = "/2/broadcasts/chat/mutes";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "broadcast_chat_mute.fields", opts.BroadcastChatMuteFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetChatMutedUsersResponse>(
+        return _client.SendJsonAsync<GetUserBroadcastResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1650,25 +1483,58 @@ public sealed class BroadcastsClient
 
     
     
-    
-    
-    
 
-    public Paginator<GetChatMutedUsersResponse> GetChatMutedUsersPages(GetChatMutedUsersOptions? options = null)
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteUserBroadcastResponse> DeleteUserBroadcastAsync(string id, string broadcastId, CancellationToken cancellationToken = default)
     {
-        var baseOpts = options?.Clone() ?? new GetChatMutedUsersOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetChatMutedUsersResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetChatMutedUsersAsync(pageOpts, ct);
-            },
-            initialToken);
+        
+        var path = "/2/users/{id}/broadcasts/{broadcast_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{broadcast_id}", XClient.EncodePathSegment(broadcastId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteUserBroadcastResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
     }
     
 
+    
+    
+
 
 
 
@@ -1679,10 +1545,53 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<MuteChatUserResponse> MuteChatUserAsync(MuteChatUserRequest body, CancellationToken cancellationToken = default)
+    public Task<ListSourcesResponse> ListSourcesAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/broadcasts/chat/mutes";
+        var path = "/2/sources";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ListSourcesResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateSourceResponse> CreateSourceAsync(CreateSourceRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/sources";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1696,7 +1605,54 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<MuteChatUserResponse>(
+        return _client.SendJsonAsync<CreateSourceResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GoLiveScheduledBroadcastResponse> GoLiveScheduledBroadcastAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/scheduled/{id}/live";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GoLiveScheduledBroadcastResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1866,15 +1822,21 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<ListScheduledBroadcastsResponse> ListScheduledAsync(ListScheduledOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<ListBroadcastsResponse> ListAsync(ListOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new ListScheduledOptions();
+        var opts = options ?? new ListOptions();
         
-        var path = "/2/broadcasts/scheduled";
+        var path = "/2/broadcasts";
         
 
         var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "ids", opts.Ids);
+        
+        
         
         
         
@@ -1884,19 +1846,13 @@ public sealed class BroadcastsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "oldest_start_time", opts.OldestStartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "newest_start_time", opts.NewestStartTime);
-        
-        
-        
-        
-        
         XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "broadcast.fields", opts.BroadcastFields);
         
         
         
@@ -1909,7 +1865,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ListScheduledBroadcastsResponse>(
+        return _client.SendJsonAsync<ListBroadcastsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1928,16 +1884,16 @@ public sealed class BroadcastsClient
     
     
 
-    public Paginator<ListScheduledBroadcastsResponse> ListScheduledPages(ListScheduledOptions? options = null)
+    public Paginator<ListBroadcastsResponse> ListPages(ListOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new ListScheduledOptions();
+        var baseOpts = options?.Clone() ?? new ListOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<ListScheduledBroadcastsResponse>(
+        return new Paginator<ListBroadcastsResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return ListScheduledAsync(pageOpts, ct);
+                return ListAsync(pageOpts, ct);
             },
             initialToken);
     }
@@ -1953,10 +1909,10 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<CreateScheduledBroadcastResponse> CreateScheduledBroadcastAsync(CreateScheduledBroadcastRequest body, CancellationToken cancellationToken = default)
+    public Task<CreateBroadcastResponse> CreateBroadcastAsync(CreateBroadcastRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/broadcasts/scheduled";
+        var path = "/2/broadcasts";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -1970,98 +1926,8 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateScheduledBroadcastResponse>(
+        return _client.SendJsonAsync<CreateBroadcastResponse>(
             new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UpdateBroadcastStateResponse> UpdateBroadcastStateAsync(string id, UpdateBroadcastStateRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/{id}/state";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UpdateBroadcastStateResponse>(
-            new HttpMethod("PUT"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<ListLiveCategoriesResponse> ListLiveCategoriesAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/categories";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<ListLiveCategoriesResponse>(
-            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -2235,10 +2101,10 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<ListUserSourcesResponse> ListUserSourcesAsync(string id, CancellationToken cancellationToken = default)
+    public Task<GetSourceResponse> GetSourceAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/sources";
+        var path = "/2/sources/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -2256,7 +2122,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ListUserSourcesResponse>(
+        return _client.SendJsonAsync<GetSourceResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2282,10 +2148,10 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<CreateUserSourceResponse> CreateUserSourceAsync(string id, CreateUserSourceRequest body, CancellationToken cancellationToken = default)
+    public Task<UpdateSourceResponse> UpdateSourceAsync(string id, UpdateSourceRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/sources";
+        var path = "/2/sources/{id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -2303,8 +2169,8 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateUserSourceResponse>(
-            new HttpMethod("POST"),
+        return _client.SendJsonAsync<UpdateSourceResponse>(
+            new HttpMethod("PUT"),
             path,
             queryParams,
             extraHeaders,
@@ -2329,21 +2195,211 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<ListBroadcastsResponse> ListAsync(ListOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<DeleteSourceResponse> DeleteSourceAsync(string id, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new ListOptions();
+        var path = "/2/sources/{id}";
         
-        var path = "/2/broadcasts";
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteSourceResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetScheduledBroadcastResponse> GetScheduledBroadcastAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/scheduled/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetScheduledBroadcastResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UpdateScheduledBroadcastResponse> UpdateScheduledBroadcastAsync(string id, UpdateScheduledBroadcastRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/broadcasts/scheduled/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UpdateScheduledBroadcastResponse>(
+            new HttpMethod("PUT"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<DeleteScheduledBroadcastResponse> DeleteScheduledBroadcastAsync(string id, DeleteScheduledBroadcastOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new DeleteScheduledBroadcastOptions();
+        
+        var path = "/2/broadcasts/scheduled/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "ids", opts.Ids);
+        XClient.AddQueryParam(queryParams, "roll_forward", opts.RollForward);
         
         
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteScheduledBroadcastResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetChatMutedUsersResponse> GetChatMutedUsersAsync(GetChatMutedUsersOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetChatMutedUsersOptions();
+        
+        var path = "/2/broadcasts/chat/mutes";
+        
+
+        var queryParams = new Dictionary<string, string>();
         
         
         
@@ -2359,7 +2415,19 @@ public sealed class BroadcastsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "broadcast.fields", opts.BroadcastFields);
+        XClient.AddQueryParam(queryParams, "broadcast_chat_mute.fields", opts.BroadcastChatMuteFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
         
         
         
@@ -2372,7 +2440,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ListBroadcastsResponse>(
+        return _client.SendJsonAsync<GetChatMutedUsersResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2391,16 +2459,16 @@ public sealed class BroadcastsClient
     
     
 
-    public Paginator<ListBroadcastsResponse> ListPages(ListOptions? options = null)
+    public Paginator<GetChatMutedUsersResponse> GetChatMutedUsersPages(GetChatMutedUsersOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new ListOptions();
+        var baseOpts = options?.Clone() ?? new GetChatMutedUsersOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<ListBroadcastsResponse>(
+        return new Paginator<GetChatMutedUsersResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return ListAsync(pageOpts, ct);
+                return GetChatMutedUsersAsync(pageOpts, ct);
             },
             initialToken);
     }
@@ -2416,10 +2484,10 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<CreateBroadcastResponse> CreateBroadcastAsync(CreateBroadcastRequest body, CancellationToken cancellationToken = default)
+    public Task<MuteChatUserResponse> MuteChatUserAsync(MuteChatUserRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/broadcasts";
+        var path = "/2/broadcasts/chat/mutes";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -2433,7 +2501,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateBroadcastResponse>(
+        return _client.SendJsonAsync<MuteChatUserResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -2459,24 +2527,28 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<DeleteBroadcastChatMessageResponse> DeleteBroadcastChatMessageAsync(string id, string messageId, CancellationToken cancellationToken = default)
+    public Task<ListUserBroadcastsResponse> ListUserAsync(string id, ListUserOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/broadcasts/{id}/chat/{message_id}";
+        var opts = options ?? new ListUserOptions();
+        
+        var path = "/2/users/{id}/broadcasts";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
         
-        
-        path = path.Replace("{message_id}", XClient.EncodePathSegment(messageId));
-        
-        
 
         var queryParams = new Dictionary<string, string>();
         
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
 
-        var extraHeaders = new Dictionary<string, string>();
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
@@ -2484,101 +2556,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteBroadcastChatMessageResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UnmuteBroadcastChatUserResponse> UnmuteBroadcastChatUserAsync(string id, string userId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/broadcasts/{id}/chat/mutes/{user_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UnmuteBroadcastChatUserResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<ListSourcesResponse> ListSourcesAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/sources";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<ListSourcesResponse>(
+        return _client.SendJsonAsync<ListUserBroadcastsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2593,6 +2571,24 @@ public sealed class BroadcastsClient
 
     
     
+    
+    
+    
+
+    public Paginator<ListUserBroadcastsResponse> ListUserPages(string id, ListUserOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new ListUserOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<ListUserBroadcastsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return ListUserAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
 
 
 
@@ -2604,10 +2600,14 @@ public sealed class BroadcastsClient
 
 
     
-    public Task<CreateSourceResponse> CreateSourceAsync(CreateSourceRequest body, CancellationToken cancellationToken = default)
+    public Task<CreateUserBroadcastResponse> CreateUserBroadcastAsync(string id, CreateUserBroadcastRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/sources";
+        var path = "/2/users/{id}/broadcasts";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -2621,7 +2621,7 @@ public sealed class BroadcastsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateSourceResponse>(
+        return _client.SendJsonAsync<CreateUserBroadcastResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,

@@ -42,14 +42,6 @@ public sealed class ListsClient
 
 
 
-
-
-
-
-
-
-
-
     public sealed class GetMembersOptions
     {
         
@@ -84,88 +76,6 @@ public sealed class ListsClient
             return copy;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetFollowersOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetFollowersOptions Clone()
-        {
-            var copy = (GetFollowersOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetByIdOptions
-    {
-        
-        
-        public List<string>? ListFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetByIdOptions Clone()
-        {
-            var copy = (GetByIdOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
 
 
 
@@ -234,43 +144,32 @@ public sealed class ListsClient
 
 
 
-
-
-
-
-    
-    public Task<CreateListsResponse> CreateAsync(CreateListsRequest body, CancellationToken cancellationToken = default)
+    public sealed class GetByIdOptions
     {
         
-        var path = "/2/lists";
         
+        public List<string>? ListFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateListsResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetByIdOptions Clone()
+        {
+            var copy = (GetByIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -281,47 +180,54 @@ public sealed class ListsClient
 
 
 
-    
-    public Task<RemoveListsMemberByUserIdResponse> RemoveMemberByUserIdAsync(string id, string userId, CancellationToken cancellationToken = default)
+
+
+
+
+
+
+
+
+
+    public sealed class GetFollowersOptions
     {
         
-        var path = "/2/lists/{id}/members/{user_id}";
         
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        public int? MaxResults { get; set; }
         
         
         
-        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
+        public string? PaginationToken { get; set; }
         
         
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<RemoveListsMemberByUserIdResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetFollowersOptions Clone()
+        {
+            var copy = (GetFollowersOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
 
-    
-    
+
+
+
+
 
 
 
@@ -477,12 +383,12 @@ public sealed class ListsClient
 
 
     
-    public Task<GetListsFollowersResponse> GetFollowersAsync(string id, GetFollowersOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetListsPostsResponse> GetPostsAsync(string id, GetPostsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetFollowersOptions();
+        var opts = options ?? new GetPostsOptions();
         
-        var path = "/2/lists/{id}/followers";
+        var path = "/2/lists/{id}/tweets";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -505,7 +411,7 @@ public sealed class ListsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
         
         
         
@@ -517,7 +423,25 @@ public sealed class ListsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
         
         
         
@@ -530,7 +454,7 @@ public sealed class ListsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetListsFollowersResponse>(
+        return _client.SendJsonAsync<GetListsPostsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -549,19 +473,70 @@ public sealed class ListsClient
     
     
 
-    public Paginator<GetListsFollowersResponse> GetFollowersPages(string id, GetFollowersOptions? options = null)
+    public Paginator<GetListsPostsResponse> GetPostsPages(string id, GetPostsOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetFollowersOptions();
+        var baseOpts = options?.Clone() ?? new GetPostsOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetListsFollowersResponse>(
+        return new Paginator<GetListsPostsResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetFollowersAsync(id, pageOpts, ct);
+                return GetPostsAsync(id, pageOpts, ct);
             },
             initialToken);
     }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<RemoveListsMemberByUserIdResponse> RemoveMemberByUserIdAsync(string id, string userId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/lists/{id}/members/{user_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{user_id}", XClient.EncodePathSegment(userId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RemoveListsMemberByUserIdResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
     
 
 
@@ -735,12 +710,55 @@ public sealed class ListsClient
 
 
     
-    public Task<GetListsPostsResponse> GetPostsAsync(string id, GetPostsOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<CreateListsResponse> CreateAsync(CreateListsRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetPostsOptions();
+        var path = "/2/lists";
         
-        var path = "/2/lists/{id}/tweets";
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateListsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetListsFollowersResponse> GetFollowersAsync(string id, GetFollowersOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetFollowersOptions();
+        
+        var path = "/2/lists/{id}/followers";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -763,7 +781,7 @@ public sealed class ListsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
         
         
         
@@ -775,25 +793,7 @@ public sealed class ListsClient
         
         
         
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
         
         
         
@@ -806,7 +806,7 @@ public sealed class ListsClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetListsPostsResponse>(
+        return _client.SendJsonAsync<GetListsFollowersResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -825,16 +825,16 @@ public sealed class ListsClient
     
     
 
-    public Paginator<GetListsPostsResponse> GetPostsPages(string id, GetPostsOptions? options = null)
+    public Paginator<GetListsFollowersResponse> GetFollowersPages(string id, GetFollowersOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetPostsOptions();
+        var baseOpts = options?.Clone() ?? new GetFollowersOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetListsPostsResponse>(
+        return new Paginator<GetListsFollowersResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetPostsAsync(id, pageOpts, ct);
+                return GetFollowersAsync(id, pageOpts, ct);
             },
             initialToken);
     }

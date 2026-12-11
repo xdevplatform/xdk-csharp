@@ -42,6 +42,35 @@ public sealed class TrendsClient
 
 
 
+    public sealed class GetByWoeidOptions
+    {
+        
+        
+        public int? MaxTrends { get; set; }
+        
+        
+        
+        public List<string>? TrendFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetByWoeidOptions Clone()
+        {
+            var copy = (GetByWoeidOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
     public sealed class GetPersonalizedOptions
     {
         
@@ -92,33 +121,65 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetByWoeidOptions
+
+
+
+
+
+
+
+
+    
+    public Task<GetTrendsByWoeidResponse> GetByWoeidAsync(int woeid, GetByWoeidOptions? options = null, CancellationToken cancellationToken = default)
     {
         
+        var opts = options ?? new GetByWoeidOptions();
         
-        public int? MaxTrends { get; set; }
-        
-        
-        
-        public List<string>? TrendFields { get; set; }
+        var path = "/2/trends/by/woeid/{woeid}";
         
         
+        path = path.Replace("{woeid}", XClient.EncodePathSegment(woeid));
         
         
-        public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetByWoeidOptions Clone()
-        {
-            var copy = (GetByWoeidOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_trends", opts.MaxTrends);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "trend.fields", opts.TrendFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetTrendsByWoeidResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
     }
+    
 
-
-
-
-
+    
+    
 
 
 
@@ -207,67 +268,6 @@ public sealed class TrendsClient
 
         
         return _client.SendJsonAsync<GetTrendsLocationsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetTrendsByWoeidResponse> GetByWoeidAsync(int woeid, GetByWoeidOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetByWoeidOptions();
-        
-        var path = "/2/trends/by/woeid/{woeid}";
-        
-        
-        path = path.Replace("{woeid}", XClient.EncodePathSegment(woeid));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_trends", opts.MaxTrends);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "trend.fields", opts.TrendFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetTrendsByWoeidResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

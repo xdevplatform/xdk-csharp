@@ -6515,6 +6515,12 @@ public partial class CreateScheduledBroadcastRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsLocked { get; set; }
 
+    /// <summary>The live category the host picked, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
+
     /// <summary>Locale.</summary>
 
     [JsonPropertyName("locale")]
@@ -6618,6 +6624,12 @@ public partial class CreateScheduledBroadcastResponseData
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Description { get; set; }
+
+    /// <summary>Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
 
     /// <summary>Optional locale.</summary>
 
@@ -13537,6 +13549,12 @@ public partial class GetScheduledBroadcastResponseData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Description { get; set; }
 
+    /// <summary>Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
+
     /// <summary>Optional locale.</summary>
 
     [JsonPropertyName("locale")]
@@ -15159,6 +15177,12 @@ public partial class GoLiveScheduledBroadcastResponseData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Description { get; set; }
 
+    /// <summary>Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
+
     /// <summary>Optional locale.</summary>
 
     [JsonPropertyName("locale")]
@@ -15972,6 +15996,12 @@ public partial class ListScheduledBroadcastsResponseData
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Description { get; set; }
+
+    /// <summary>Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
 
     /// <summary>Optional locale.</summary>
 
@@ -24947,6 +24977,12 @@ public partial class UpdateScheduledBroadcastRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? IsLocked { get; set; }
 
+    /// <summary>New live category, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. An empty string removes the broadcast's category.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
+
     /// <summary>Locale.</summary>
 
     [JsonPropertyName("locale")]
@@ -25052,6 +25088,12 @@ public partial class UpdateScheduledBroadcastResponseData
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Description { get; set; }
+
+    /// <summary>Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one.</summary>
+
+    [JsonPropertyName("live_category_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LiveCategoryId { get; set; }
 
     /// <summary>Optional locale.</summary>
 

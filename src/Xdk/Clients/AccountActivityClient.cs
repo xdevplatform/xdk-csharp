@@ -122,14 +122,10 @@ public sealed class AccountActivityClient
 
 
     
-    public Task<ValidateAccountActivitySubscriptionResponse> ValidateSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default)
+    public Task<GetAccountActivitySubscriptionCountResponse> GetSubscriptionCountAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all";
-        
-        
-        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
-        
+        var path = "/2/account_activity/subscriptions/count";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -138,60 +134,13 @@ public sealed class AccountActivityClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ValidateAccountActivitySubscriptionResponse>(
+        return _client.SendJsonAsync<GetAccountActivitySubscriptionCountResponse>(
             new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateAccountActivitySubscriptionResponse> CreateSubscriptionAsync(string webhookId, CreateAccountActivitySubscriptionRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all";
-        
-        
-        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateAccountActivitySubscriptionResponse>(
-            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -263,10 +212,14 @@ public sealed class AccountActivityClient
 
 
     
-    public Task<GetAccountActivitySubscriptionCountResponse> GetSubscriptionCountAsync(CancellationToken cancellationToken = default)
+    public Task<ValidateAccountActivitySubscriptionResponse> ValidateSubscriptionAsync(string webhookId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/account_activity/subscriptions/count";
+        var path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all";
+        
+        
+        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -275,13 +228,60 @@ public sealed class AccountActivityClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetAccountActivitySubscriptionCountResponse>(
+        return _client.SendJsonAsync<ValidateAccountActivitySubscriptionResponse>(
             new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateAccountActivitySubscriptionResponse> CreateSubscriptionAsync(string webhookId, CreateAccountActivitySubscriptionRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/account_activity/webhooks/{webhook_id}/subscriptions/all";
+        
+        
+        path = path.Replace("{webhook_id}", XClient.EncodePathSegment(webhookId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateAccountActivitySubscriptionResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,

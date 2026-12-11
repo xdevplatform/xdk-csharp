@@ -55,6 +55,71 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
 
     
     [Fact]
+    public async Task Contract_GetByWoeid()
+    {
+        
+        var mockJson = "{\"data\":[{\"trend_name\":\"test_value\",\"tweet_count\":1}],\"meta\":{\"location\":{}}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new TrendsClient.GetByWoeidOptions();
+        options.Headers["X-Contract-Operation"] = "GetByWoeid";
+        
+        
+        
+        options.MaxTrends = 10;
+        
+        
+        
+        
+        options.TrendFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Trends.GetByWoeidAsync(1, options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/trends/by/woeid/", captured.Path);
+        
+        Assert.Equal("GetByWoeid", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_GetPersonalized()
     {
         
@@ -157,71 +222,6 @@ public class TrendsContractsTests : IClassFixture<TrendsLoopbackFixture>
         Assert.Contains("/2/trends/locations", captured.Path);
         
         Assert.Equal("GetLocations", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_GetByWoeid()
-    {
-        
-        var mockJson = "{\"data\":[{\"trend_name\":\"test_value\",\"tweet_count\":1}],\"meta\":{\"location\":{}}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new TrendsClient.GetByWoeidOptions();
-        options.Headers["X-Contract-Operation"] = "GetByWoeid";
-        
-        
-        
-        options.MaxTrends = 10;
-        
-        
-        
-        
-        options.TrendFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Trends.GetByWoeidAsync(1, options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/trends/by/woeid/", captured.Path);
-        
-        Assert.Equal("GetByWoeid", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
