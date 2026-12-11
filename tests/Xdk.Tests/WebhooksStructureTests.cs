@@ -39,11 +39,6 @@ public class WebhooksStructureTests
         
         
         Assert.True(
-            methodNames.Contains("CreateWebhookReplayJobAsync") || methodNames.Contains("CreateWebhookReplayJobStream"),
-            "Expected CreateWebhookReplayJobAsync or CreateWebhookReplayJobStream on WebhooksClient");
-        
-        
-        Assert.True(
             methodNames.Contains("ValidateAsync") || methodNames.Contains("ValidateStream"),
             "Expected ValidateAsync or ValidateStream on WebhooksClient");
         
@@ -66,6 +61,11 @@ public class WebhooksStructureTests
         Assert.True(
             methodNames.Contains("DeleteStreamLinkAsync") || methodNames.Contains("DeleteStreamLinkStream"),
             "Expected DeleteStreamLinkAsync or DeleteStreamLinkStream on WebhooksClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateWebhookReplayJobAsync") || methodNames.Contains("CreateWebhookReplayJobStream"),
+            "Expected CreateWebhookReplayJobAsync or CreateWebhookReplayJobStream on WebhooksClient");
         
         
     }

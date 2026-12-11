@@ -198,49 +198,6 @@ public sealed class WebhooksClient
 
 
     
-    public Task<CreateWebhookReplayJobResponse> CreateWebhookReplayJobAsync(CreateWebhookReplayJobRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/webhooks/replay";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateWebhookReplayJobResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<ValidateWebhooksResponse> ValidateAsync(string webhookId, CancellationToken cancellationToken = default)
     {
         
@@ -448,6 +405,49 @@ public sealed class WebhooksClient
         
         return _client.SendJsonAsync<DeleteWebhooksStreamLinkResponse>(
             new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateWebhookReplayJobResponse> CreateWebhookReplayJobAsync(CreateWebhookReplayJobRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/webhooks/replay";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateWebhookReplayJobResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
