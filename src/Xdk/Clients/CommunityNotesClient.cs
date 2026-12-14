@@ -46,10 +46,6 @@ public sealed class CommunityNotesClient
 
 
 
-
-
-
-
     public sealed class SearchEligiblePostsOptions
     {
         
@@ -107,6 +103,18 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
     public sealed class SearchWrittenOptions
     {
         
@@ -148,66 +156,11 @@ public sealed class CommunityNotesClient
 
 
 
-
-
-
-
-
-
-
-
     
-    public Task<EvaluateCommunityNotesResponse> EvaluateAsync(EvaluateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    public Task<GetCommunityNotesQuotaResponse> GetQuotaAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/notes/evaluate";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<EvaluateCommunityNotesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteCommunityNotesResponse> DeleteAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/notes/quota";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -221,8 +174,8 @@ public sealed class CommunityNotesClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<DeleteCommunityNotesResponse>(
-            new HttpMethod("DELETE"),
+        return _client.SendJsonAsync<GetCommunityNotesQuotaResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -370,6 +323,139 @@ public sealed class CommunityNotesClient
 
 
     
+    public Task<DeleteCommunityNotesResponse> DeleteAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteCommunityNotesResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<EvaluateCommunityNotesResponse> EvaluateAsync(EvaluateCommunityNotesRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes/evaluate";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<EvaluateCommunityNotesResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
     public Task<SearchCommunityNotesWrittenResponse> SearchWrittenAsync(bool testMode, SearchWrittenOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -445,92 +531,6 @@ public sealed class CommunityNotesClient
             },
             initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetCommunityNotesQuotaResponse> GetQuotaAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes/quota";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetCommunityNotesQuotaResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<CreateCommunityNotesResponse> CreateAsync(CreateCommunityNotesRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<CreateCommunityNotesResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
     
 
 }

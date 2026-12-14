@@ -3795,7 +3795,7 @@ public partial class CreateBotRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? DisplayName { get; set; }
 
-    /// <summary>The bot's handle (X screen name): 5-15 characters, letters, numbers, or underscores.</summary>
+    /// <summary>The bot's handle (X screen name): 5-20 characters, letters, numbers, or underscores.</summary>
 
     [JsonPropertyName("handle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -23085,7 +23085,7 @@ public partial class UpdateBotRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? DmPermission { get; set; }
 
-    /// <summary>New handle (X screen name): 5-15 characters, letters, numbers, or underscores.</summary>
+    /// <summary>New handle (X screen name): 5-20 characters, letters, numbers, or underscores.</summary>
 
     [JsonPropertyName("handle")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

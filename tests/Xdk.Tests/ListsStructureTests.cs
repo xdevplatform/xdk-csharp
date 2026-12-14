@@ -29,20 +29,15 @@ public class ListsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("RemoveMemberByUserIdAsync") || methodNames.Contains("RemoveMemberByUserIdStream"),
-            "Expected RemoveMemberByUserIdAsync or RemoveMemberByUserIdStream on ListsClient");
+            methodNames.Contains("GetMembersAsync") || methodNames.Contains("GetMembersStream"),
+            "Expected GetMembersAsync or GetMembersStream on ListsClient");
+        
+        Assert.Contains("GetMembersPages", methodNames);
         
         
         Assert.True(
-            methodNames.Contains("GetPostsAsync") || methodNames.Contains("GetPostsStream"),
-            "Expected GetPostsAsync or GetPostsStream on ListsClient");
-        
-        Assert.Contains("GetPostsPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on ListsClient");
+            methodNames.Contains("AddMemberAsync") || methodNames.Contains("AddMemberStream"),
+            "Expected AddMemberAsync or AddMemberStream on ListsClient");
         
         
         Assert.True(
@@ -61,15 +56,20 @@ public class ListsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetMembersAsync") || methodNames.Contains("GetMembersStream"),
-            "Expected GetMembersAsync or GetMembersStream on ListsClient");
+            methodNames.Contains("GetPostsAsync") || methodNames.Contains("GetPostsStream"),
+            "Expected GetPostsAsync or GetPostsStream on ListsClient");
         
-        Assert.Contains("GetMembersPages", methodNames);
+        Assert.Contains("GetPostsPages", methodNames);
         
         
         Assert.True(
-            methodNames.Contains("AddMemberAsync") || methodNames.Contains("AddMemberStream"),
-            "Expected AddMemberAsync or AddMemberStream on ListsClient");
+            methodNames.Contains("RemoveMemberByUserIdAsync") || methodNames.Contains("RemoveMemberByUserIdStream"),
+            "Expected RemoveMemberByUserIdAsync or RemoveMemberByUserIdStream on ListsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on ListsClient");
         
         
         Assert.True(
