@@ -55,10 +55,10 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
 
     
     [Fact]
-    public async Task Contract_GetQuota()
+    public async Task Contract_SearchWritten()
     {
         
-        var mockJson = "{\"data\":{\"can_write_notes\":true,\"daily_writing_limit\":1,\"notes_written_in_past_24_hours\":1,\"remaining_quota\":1}}";
+        var mockJson = "{\"data\":[{\"id\":\"1234567890\",\"info\":{\"text\":\"Hello from XDK!\"},\"scoring_status\":{},\"status\":\"test_value\",\"test_result\":{}}],\"meta\":{\"result_count\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -67,14 +67,41 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
         
 
         
+        
+        var options = new CommunityNotesClient.SearchWrittenOptions();
+        options.Headers["X-Contract-Operation"] = "SearchWritten";
+        
+        
+        
+        options.MaxResults = 10;
+        
+        
+        
+        
+        options.PaginationToken = "opt_paginationToken";
+        
+        
+        
+        
+        
+        
 
         
         
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         
-        var result = await _client.CommunityNotes.GetQuotaAsync();
+        var result = await _client.CommunityNotes.SearchWrittenAsync(true, options);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -84,10 +111,65 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/notes/quota", captured.Path);
+        Assert.Contains("/2/notes/search/notes_written", captured.Path);
+        
+        Assert.Equal("SearchWritten", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_Evaluate()
+    {
+        
+        var mockJson = "{\"data\":{\"claim_opinion_score\":1.5}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"note_text\":\"test_value\",\"post_id\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<EvaluateCommunityNotesRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.CommunityNotes.EvaluateAsync(reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/notes/evaluate", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }
@@ -172,49 +254,6 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
     }
     
     [Fact]
-    public async Task Contract_Delete()
-    {
-        
-        var mockJson = "{\"data\":{\"deleted\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.CommunityNotes.DeleteAsync("test_id");
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/notes/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_Create()
     {
         
@@ -268,63 +307,10 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
     }
     
     [Fact]
-    public async Task Contract_Evaluate()
+    public async Task Contract_GetQuota()
     {
         
-        var mockJson = "{\"data\":{\"claim_opinion_score\":1.5}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"note_text\":\"test_value\",\"post_id\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<EvaluateCommunityNotesRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.CommunityNotes.EvaluateAsync(reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/notes/evaluate", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_SearchWritten()
-    {
-        
-        var mockJson = "{\"data\":[{\"id\":\"1234567890\",\"info\":{\"text\":\"Hello from XDK!\"},\"scoring_status\":{},\"status\":\"test_value\",\"test_result\":{}}],\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":{\"can_write_notes\":true,\"daily_writing_limit\":1,\"notes_written_in_past_24_hours\":1,\"remaining_quota\":1}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
@@ -333,41 +319,14 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
         
 
         
-        
-        var options = new CommunityNotesClient.SearchWrittenOptions();
-        options.Headers["X-Contract-Operation"] = "SearchWritten";
-        
-        
-        
-        options.MaxResults = 10;
-        
-        
-        
-        
-        options.PaginationToken = "opt_paginationToken";
-        
-        
+
         
         
         
         
 
         
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.CommunityNotes.SearchWrittenAsync(true, options);
+        var result = await _client.CommunityNotes.GetQuotaAsync();
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -377,9 +336,50 @@ public class CommunityNotesContractsTests : IClassFixture<CommunityNotesLoopback
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/notes/search/notes_written", captured.Path);
+        Assert.Contains("/2/notes/quota", captured.Path);
         
-        Assert.Equal("SearchWritten", captured.FirstHeader("X-Contract-Operation"));
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_Delete()
+    {
+        
+        var mockJson = "{\"data\":{\"deleted\":true}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.CommunityNotes.DeleteAsync("test_id");
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("DELETE", captured!.Method);
+        Assert.Contains("/2/notes/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));

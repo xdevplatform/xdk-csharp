@@ -3399,6 +3399,52 @@ public partial class ChatSettingsAvSettings
 
 
 /// <summary>
+/// Model for ClientForbiddenProblem
+/// </summary>
+public partial class ClientForbiddenProblem
+{
+    [JsonPropertyName("client_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ClientId { get; set; }
+
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("reason")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Reason { get; set; }
+
+    [JsonPropertyName("registration_url")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RegistrationUrl { get; set; }
+
+    [JsonPropertyName("required_enrollment")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RequiredEnrollment { get; set; }
+
+    [JsonPropertyName("required_scope")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RequiredScope { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for Community
 /// </summary>
 public partial class Community
@@ -7483,6 +7529,38 @@ public partial class CreateWebhooksStreamLinkResponseData
 
 
 /// <summary>
+/// Model for CreditsDepletedProblem
+/// </summary>
+public partial class CreditsDepletedProblem
+{
+    /// <summary>Developer Console URL where the account owner can add credits.</summary>
+
+    [JsonPropertyName("billing_url")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? BillingUrl { get; set; }
+
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for DeleteAccountActivitySubscriptionResponse
 /// </summary>
 public partial class DeleteAccountActivitySubscriptionResponse
@@ -11463,6 +11541,68 @@ public partial class FollowUserResponseData
 
 
 /// <summary>
+/// Model for GenericProblem
+/// </summary>
+public partial class GenericProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    /// <summary>Maximum requests allowed in the tripped rate-limit window.</summary>
+
+    [JsonPropertyName("limit")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Limit { get; set; }
+
+    /// <summary>Scope of the tripped rate-limit bucket on 429 Too Many Requests responses.</summary>
+
+    [JsonPropertyName("limit_scope")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LimitScope { get; set; }
+
+    /// <summary>Duration window of the tripped rate limit (for example, 1s, 15m, or 24h).</summary>
+
+    [JsonPropertyName("limit_window")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LimitWindow { get; set; }
+
+    /// <summary>Remaining requests in the tripped rate-limit window.</summary>
+
+    [JsonPropertyName("remaining")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Remaining { get; set; }
+
+    /// <summary>Unix epoch timestamp in seconds when the tripped rate-limit window resets.</summary>
+
+    [JsonPropertyName("reset")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Reset { get; set; }
+
+    /// <summary>Whole seconds to wait before retrying, matching the Retry-After header.</summary>
+
+    [JsonPropertyName("retry_after")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? RetryAfter { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for GetAccountActivitySubscriptionCountResponse
 /// </summary>
 public partial class GetAccountActivitySubscriptionCountResponse
@@ -15305,6 +15445,84 @@ public partial class HidePostsReplyResponseData
 
 
 /// <summary>
+/// Model for IdempotencyConflictProblem
+/// </summary>
+public partial class IdempotencyConflictProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for IdempotencyKeyMismatchProblem
+/// </summary>
+public partial class IdempotencyKeyMismatchProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for IdempotencyResponseUnavailableProblem
+/// </summary>
+public partial class IdempotencyResponseUnavailableProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for InitializeChatGroupResponse
 /// </summary>
 public partial class InitializeChatGroupResponse
@@ -15459,6 +15677,10 @@ public partial class InvalidRequestProblem
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Detail { get; set; }
 
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<InvalidRequestProblemErrorsItem>? Errors { get; set; }
+
     [JsonPropertyName("parameter")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Parameter { get; set; }
@@ -15515,6 +15737,28 @@ public partial class InvalidRuleProblem
 
 
 /// <summary>
+/// Model for JoinCallGuest
+/// </summary>
+public partial class JoinCallGuest
+{
+    /// <summary>Picture shown on the guest's tile: an https://pbs.twimg.com/ URL. Only for apps enabled for guest avatars; others get 403.</summary>
+
+    [JsonPropertyName("avatar_url")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AvatarUrl { get; set; }
+
+    /// <summary>Display name shown for the guest in the call (1 to 50 characters).</summary>
+
+    [JsonPropertyName("display_name")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DisplayName { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for JoinCallMedia
 /// </summary>
 public partial class JoinCallMedia
@@ -15523,11 +15767,23 @@ public partial class JoinCallMedia
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JoinCallMediaAudio? Audio { get; set; }
 
+    [JsonPropertyName("camera_downlink")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JoinCallMediaCameraDownlink? CameraDownlink { get; set; }
+
+    [JsonPropertyName("screen_share")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JoinCallMediaScreenShare? ScreenShare { get; set; }
+
     /// <summary>websocket (default): your agent over the media WebSocket.</summary>
 
     [JsonPropertyName("type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Type { get; set; }
+
+    [JsonPropertyName("video")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JoinCallMediaVideo? Video { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -15551,6 +15807,60 @@ public partial class JoinCallMediaAudio
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public long? SampleRate { get; set; }
 
+    /// <summary>Downlink audio streams on the media WebSocket: mixed (default: one bare binary PCM16 mix of everyone else), per_speaker (each active speaker as an audio.frame event followed by a binary PCM16 frame), or both.</summary>
+
+    [JsonPropertyName("streams")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Streams { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for JoinCallMediaCameraDownlink
+/// </summary>
+public partial class JoinCallMediaCameraDownlink
+{
+    /// <summary>Remote participant camera video encoding: H.264 Annex B access units (downlink).</summary>
+
+    [JsonPropertyName("encoding")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Encoding { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for JoinCallMediaScreenShare
+/// </summary>
+public partial class JoinCallMediaScreenShare
+{
+    /// <summary>Screen share video encoding: H.264 Annex B access units (both directions).</summary>
+
+    [JsonPropertyName("encoding")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Encoding { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for JoinCallMediaVideo
+/// </summary>
+public partial class JoinCallMediaVideo
+{
+    /// <summary>Video encoding your agent sends: H.264 Annex B access units.</summary>
+
+    [JsonPropertyName("encoding")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Encoding { get; set; }
+
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
 }
@@ -15561,6 +15871,10 @@ public partial class JoinCallMediaAudio
 /// </summary>
 public partial class JoinCallRequest
 {
+    [JsonPropertyName("guest")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JoinCallGuest? Guest { get; set; }
+
     [JsonPropertyName("media")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public JoinCallMedia? Media { get; set; }
@@ -15703,6 +16017,22 @@ public partial class JoinCallResponseDataCall
 
 
 /// <summary>
+/// Model for LeaveCallRequest
+/// </summary>
+public partial class LeaveCallRequest
+{
+    /// <summary>Media session id returned by join. Required for OAuth 2.0 Application-Only tokens; optional for user-context tokens.</summary>
+
+    [JsonPropertyName("session_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SessionId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for LeaveCallResponse
 /// </summary>
 public partial class LeaveCallResponse
@@ -15725,7 +16055,7 @@ public partial class LeaveCallResponse
 /// </summary>
 public partial class LeaveCallResponseData
 {
-    /// <summary>Whether the user left the call.</summary>
+    /// <summary>Whether the participant left the call.</summary>
 
     [JsonPropertyName("left")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -17332,6 +17662,38 @@ public partial class MessageRequestNotSupportedProblem
     [JsonPropertyName("detail")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for MissingScopesProblem
+/// </summary>
+public partial class MissingScopesProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    /// <summary>OAuth 2.0 scopes required by this endpoint that are absent from the caller's token.</summary>
+
+    [JsonPropertyName("missing_scopes")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? MissingScopes { get; set; }
 
     [JsonPropertyName("status")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -20531,6 +20893,32 @@ public partial class RespondToScheduledCallResponseData
 
 
 /// <summary>
+/// Model for ResponseTooLargeProblem
+/// </summary>
+public partial class ResponseTooLargeProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for RevokeBotTokenResponse
 /// </summary>
 public partial class RevokeBotTokenResponse
@@ -21453,6 +21841,12 @@ public partial class SendChatMessageResponseData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? EncodedMessageEvent { get; set; }
 
+    /// <summary>Unique identifier (sequence ID) of the created message event.</summary>
+
+    [JsonPropertyName("id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Id { get; set; }
+
     /// <summary>Whether the message was delivered as a message request rather than directly to the recipient's inbox.</summary>
 
     [JsonPropertyName("is_message_request")]
@@ -21578,6 +21972,32 @@ public partial class Space
     [JsonPropertyName("updated_at")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? UpdatedAt { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for SpendCapReachedProblem
+/// </summary>
+public partial class SpendCapReachedProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -22912,6 +23332,44 @@ public partial class UnrepostPostResponseData
     [JsonPropertyName("retweeted")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Retweeted { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UnsupportedAuthenticationProblem
+/// </summary>
+public partial class UnsupportedAuthenticationProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    /// <summary>Authentication type presented by the caller.</summary>
+
+    [JsonPropertyName("provided_auth_type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ProvidedAuthType { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    /// <summary>Authentication types accepted by this endpoint.</summary>
+
+    [JsonPropertyName("supported_auth_types")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<string>? SupportedAuthTypes { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -25855,6 +26313,44 @@ public partial class Usage
 
 
 /// <summary>
+/// Model for UsageCappedProblem
+/// </summary>
+public partial class UsageCappedProblem
+{
+    /// <summary>Monthly usage cap for the current plan.</summary>
+
+    [JsonPropertyName("cap")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Cap { get; set; }
+
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    /// <summary>Billable units consumed in the current billing period.</summary>
+
+    [JsonPropertyName("used")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Used { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Per-client-app daily Post usage entry.
 /// </summary>
 public partial class UsageDailyClientAppUsageItem
@@ -26153,6 +26649,32 @@ public partial class UserComplianceSchema
 
 
 /// <summary>
+/// Model for UserDeactivatedProblem
+/// </summary>
+public partial class UserDeactivatedProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for UserDeleteComplianceSchema
 /// </summary>
 public partial class UserDeleteComplianceSchema
@@ -26354,6 +26876,32 @@ public partial class UserSuspendComplianceSchema
     [JsonPropertyName("user_suspend")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public UserComplianceSchema? UserSuspend { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UserSuspendedProblem
+/// </summary>
+public partial class UserSuspendedProblem
+{
+    [JsonPropertyName("detail")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Detail { get; set; }
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? Status { get; set; }
+
+    [JsonPropertyName("title")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Title { get; set; }
+
+    [JsonPropertyName("type")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Type { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -28310,6 +28858,24 @@ public partial class GetWebhooksResponseMeta
     [JsonPropertyName("result_count")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? ResultCount { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for InvalidRequestProblemErrorsItem
+/// </summary>
+public partial class InvalidRequestProblemErrorsItem
+{
+    [JsonPropertyName("message")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Message { get; set; }
+
+    [JsonPropertyName("parameters")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, List<string>>? Parameters { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }

@@ -29,8 +29,8 @@ public class ConnectionsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("DeleteByEndpointAsync") || methodNames.Contains("DeleteByEndpointStream"),
-            "Expected DeleteByEndpointAsync or DeleteByEndpointStream on ConnectionsClient");
+            methodNames.Contains("DeleteAllAsync") || methodNames.Contains("DeleteAllStream"),
+            "Expected DeleteAllAsync or DeleteAllStream on ConnectionsClient");
         
         
         Assert.True(
@@ -46,8 +46,8 @@ public class ConnectionsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("DeleteAllAsync") || methodNames.Contains("DeleteAllStream"),
-            "Expected DeleteAllAsync or DeleteAllStream on ConnectionsClient");
+            methodNames.Contains("DeleteByEndpointAsync") || methodNames.Contains("DeleteByEndpointStream"),
+            "Expected DeleteByEndpointAsync or DeleteByEndpointStream on ConnectionsClient");
         
         
     }

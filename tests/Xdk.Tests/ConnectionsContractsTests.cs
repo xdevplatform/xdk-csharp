@@ -55,7 +55,7 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
 
     
     [Fact]
-    public async Task Contract_DeleteByEndpoint()
+    public async Task Contract_DeleteAll()
     {
         
         var mockJson = "{\"data\":{\"failed_kills\":1,\"results\":[{\"success\":true,\"uuid\":\"test_value\"}],\"successful_kills\":1}}";
@@ -72,14 +72,9 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
         
         
         
-        
-        
-        
-        
-        
 
         
-        var result = await _client.Connections.DeleteByEndpointAsync("test_endpointId");
+        var result = await _client.Connections.DeleteAllAsync();
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -89,7 +84,7 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/connections/", captured.Path);
+        Assert.Contains("/2/connections/all", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -217,7 +212,7 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
     }
     
     [Fact]
-    public async Task Contract_DeleteAll()
+    public async Task Contract_DeleteByEndpoint()
     {
         
         var mockJson = "{\"data\":{\"failed_kills\":1,\"results\":[{\"success\":true,\"uuid\":\"test_value\"}],\"successful_kills\":1}}";
@@ -234,9 +229,14 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
         
         
         
+        
+        
+        
+        
+        
 
         
-        var result = await _client.Connections.DeleteAllAsync();
+        var result = await _client.Connections.DeleteByEndpointAsync("test_endpointId");
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -246,7 +246,7 @@ public class ConnectionsContractsTests : IClassFixture<ConnectionsLoopbackFixtur
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("DELETE", captured!.Method);
-        Assert.Contains("/2/connections/all", captured.Path);
+        Assert.Contains("/2/connections/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));

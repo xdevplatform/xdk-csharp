@@ -29,8 +29,8 @@ public class SpacesStructureTests
 
         
         Assert.True(
-            methodNames.Contains("GetByIdAsync") || methodNames.Contains("GetByIdStream"),
-            "Expected GetByIdAsync or GetByIdStream on SpacesClient");
+            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
+            "Expected SearchAsync or SearchStream on SpacesClient");
         
         
         Assert.True(
@@ -39,15 +39,8 @@ public class SpacesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetBuyersAsync") || methodNames.Contains("GetBuyersStream"),
-            "Expected GetBuyersAsync or GetBuyersStream on SpacesClient");
-        
-        Assert.Contains("GetBuyersPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
-            "Expected SearchAsync or SearchStream on SpacesClient");
+            methodNames.Contains("GetByIdAsync") || methodNames.Contains("GetByIdStream"),
+            "Expected GetByIdAsync or GetByIdStream on SpacesClient");
         
         
         Assert.True(
@@ -55,6 +48,13 @@ public class SpacesStructureTests
             "Expected GetPostsAsync or GetPostsStream on SpacesClient");
         
         Assert.Contains("GetPostsPages", methodNames);
+        
+        
+        Assert.True(
+            methodNames.Contains("GetBuyersAsync") || methodNames.Contains("GetBuyersStream"),
+            "Expected GetBuyersAsync or GetBuyersStream on SpacesClient");
+        
+        Assert.Contains("GetBuyersPages", methodNames);
         
         
         Assert.True(

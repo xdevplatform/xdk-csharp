@@ -179,7 +179,7 @@ public sealed class XdkCanaryRunner : IDisposable
         sw.Stop();
         var snap = new CanarySnapshot(
             Sdk: "csharp",
-            Version: "0.7.3",
+            Version: "0.8.0",
             Timestamp: DateTimeOffset.UtcNow.ToString("O"),
             Cycle: cycle,
             Healthy: failed == 0,
@@ -235,7 +235,7 @@ public sealed class XdkCanaryRunner : IDisposable
             BaseUrl = server.BaseUrl,
             OAuth1 = new OAuth1("ck", "cs_secret", "oob", "at", "ats_secret"),
         });
-        await client.Posts.CreateAsync(new CreatePostsRequest { Text = "Canary OAuth1" }, ct).ConfigureAwait(false);
+        await client.Posts.CreateAsync(new CreatePostsRequest { Text = "Canary OAuth1" }, cancellationToken: ct).ConfigureAwait(false);
         if (!MockXApiServer.VerifyOAuth1Signature(server.LastRequest!, "cs_secret", "ats_secret"))
         {
             throw new InvalidOperationException("OAuth1 HMAC-SHA1 verification failed");
@@ -410,7 +410,7 @@ public sealed class XdkCanaryRunner : IDisposable
                 var doc = new
                 {
                     sdk = "csharp",
-                    version = "0.7.3",
+                    version = "0.8.0",
                     startedAt = _startedAt.ToString("O"),
                     totalCycles = Interlocked.Read(ref _totalCycles),
                     totalProbeFailures = Interlocked.Read(ref _totalProbeFailures),

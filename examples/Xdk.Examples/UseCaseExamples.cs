@@ -64,7 +64,7 @@ public static class UseCaseExamples
         });
         var created = await oauth1Client.Posts.CreateAsync(
             new CreatePostsRequest { Text = "Posting with OAuth 1.0a from C#!" },
-            ct);
+            cancellationToken: ct);
         Require(created != null, "OAuth1 post creation should succeed");
     }
 
@@ -77,7 +77,7 @@ public static class UseCaseExamples
         {
             Text = "Shipping Java & C# SDKs on X API v2!",
             ReplySettings = "everyone",
-        }, ct);
+        }, cancellationToken: ct);
         Require(created != null, "CreateAsync");
 
         var lookupOpts = new PostsClient.GetByIdOptions
@@ -86,7 +86,7 @@ public static class UseCaseExamples
             Expansions = new List<string> { "author_id" },
             UserFields = new List<string> { "username", "verified" },
         };
-        var post = await client.Posts.GetByIdAsync("1234567890", lookupOpts, ct);
+        var post = await client.Posts.GetByIdAsync("1234567890", lookupOpts, cancellationToken: ct);
         Require(post != null, "GetByIdAsync");
         await client.Posts.GetByIdsAsync(new List<string> { "1234567890", "1234567891" }, cancellationToken: ct);
 
@@ -98,9 +98,9 @@ public static class UseCaseExamples
             Require(page != null, "SearchRecentPages");
             if (++pageCount >= 2) break;
         }
-        await client.Posts.SearchAllAsync("xdk sdk", new PostsClient.SearchAllOptions { MaxResults = 10 }, ct);
+        await client.Posts.SearchAllAsync("xdk sdk", new PostsClient.SearchAllOptions { MaxResults = 10 }, cancellationToken: ct);
 
-        await client.Posts.GetCountsRecentAsync("xdk", new PostsClient.GetCountsRecentOptions { Granularity = "day" }, ct);
+        await client.Posts.GetCountsRecentAsync("xdk", new PostsClient.GetCountsRecentOptions { Granularity = "day" }, cancellationToken: ct);
         await client.Posts.GetCountsAllAsync("xdk", cancellationToken: ct);
         await client.Posts.GetAnalyticsAsync(
             new List<string> { "1234567890" },
@@ -110,8 +110,8 @@ public static class UseCaseExamples
         await client.Posts.GetLikingUsersAsync("1234567890", cancellationToken: ct);
         await client.Posts.GetRepostedByAsync("1234567890", cancellationToken: ct);
         await client.Posts.GetQuotedAsync("1234567890", cancellationToken: ct);
-        await client.Posts.HideReplyAsync("1234567890", new HidePostsReplyRequest { Hidden = true }, ct);
-        await client.Posts.DeleteAsync("1234567890", ct);
+        await client.Posts.HideReplyAsync("1234567890", new HidePostsReplyRequest { Hidden = true }, cancellationToken: ct);
+        await client.Posts.DeleteAsync("1234567890", cancellationToken: ct);
     }
 
     /// <summary>
@@ -122,7 +122,7 @@ public static class UseCaseExamples
         var me = await client.Users.GetMeAsync(new UsersClient.GetMeOptions
         {
             UserFields = new List<string> { "created_at", "description" },
-        }, ct);
+        }, cancellationToken: ct);
         var myId = me.Data?.Id ?? "2244994945";
 
         await client.Users.GetByUsernameAsync("XDevelopers", cancellationToken: ct);
@@ -142,32 +142,32 @@ public static class UseCaseExamples
         await client.Users.GetMentionsAsync(myId, cancellationToken: ct);
         await client.Users.GetTimelineAsync(myId, cancellationToken: ct);
 
-        await client.Users.FollowUserAsync(myId, new FollowUserRequest { TargetUserId = "783214" }, ct);
+        await client.Users.FollowUserAsync(myId, new FollowUserRequest { TargetUserId = "783214" }, cancellationToken: ct);
         await foreach (var fPage in client.Users.GetFollowersPages(myId).WithCancellation(ct))
         {
             Require(fPage != null, "GetFollowersPages");
             break;
         }
         await client.Users.GetFollowingAsync(myId, cancellationToken: ct);
-        await client.Users.LikePostAsync(myId, new LikePostRequest { TweetId = "1234567890" }, ct);
-        await client.Users.UnlikePostAsync(myId, "1234567890", ct);
-        await client.Users.RepostPostAsync(myId, new RepostPostRequest { TweetId = "1234567890" }, ct);
-        await client.Users.UnrepostPostAsync(myId, "1234567890", ct);
-        await client.Users.IdBlockAsync(myId, new UsersIdBlockRequest { TargetUserId = "99999" }, ct);
-        await client.Users.IdUnblockAsync(myId, "99999", ct);
-        await client.Users.MuteUserAsync(myId, new MuteUserRequest { TargetUserId = "99999" }, ct);
-        await client.Users.UnmuteUserAsync(myId, "99999", ct);
-        await client.Users.UnfollowUserAsync(myId, "783214", ct);
+        await client.Users.LikePostAsync(myId, new LikePostRequest { TweetId = "1234567890" }, cancellationToken: ct);
+        await client.Users.UnlikePostAsync(myId, "1234567890", cancellationToken: ct);
+        await client.Users.RepostPostAsync(myId, new RepostPostRequest { TweetId = "1234567890" }, cancellationToken: ct);
+        await client.Users.UnrepostPostAsync(myId, "1234567890", cancellationToken: ct);
+        await client.Users.IdBlockAsync(myId, new UsersIdBlockRequest { TargetUserId = "99999" }, cancellationToken: ct);
+        await client.Users.IdUnblockAsync(myId, "99999", cancellationToken: ct);
+        await client.Users.MuteUserAsync(myId, new MuteUserRequest { TargetUserId = "99999" }, cancellationToken: ct);
+        await client.Users.UnmuteUserAsync(myId, "99999", cancellationToken: ct);
+        await client.Users.UnfollowUserAsync(myId, "783214", cancellationToken: ct);
 
-        await client.Users.CreateBookmarkAsync(myId, new CreateUsersBookmarkRequest { TweetId = "1234567890" }, ct);
+        await client.Users.CreateBookmarkAsync(myId, new CreateUsersBookmarkRequest { TweetId = "1234567890" }, cancellationToken: ct);
         await foreach (var bmPage in client.Users.GetBookmarksPages(myId).WithCancellation(ct))
         {
             Require(bmPage != null, "GetBookmarksPages");
             break;
         }
-        await client.Users.CreateBookmarkFolderAsync(myId, new CreateUsersBookmarkFolderRequest { Name = "SDK Docs" }, ct);
+        await client.Users.CreateBookmarkFolderAsync(myId, new CreateUsersBookmarkFolderRequest { Name = "SDK Docs" }, cancellationToken: ct);
         await client.Users.GetBookmarkFoldersAsync(myId, cancellationToken: ct);
-        await client.Users.DeleteBookmarkAsync(myId, "1234567890", ct);
+        await client.Users.DeleteBookmarkAsync(myId, "1234567890", cancellationToken: ct);
     }
 
     /// <summary>
@@ -233,7 +233,7 @@ public static class UseCaseExamples
         {
             Media = base64Chunk,
             MediaCategory = "tweet_image",
-        }, ct);
+        }, cancellationToken: ct);
 
         // Chunked >2 GiB video upload lifecycle (64-bit TotalBytes!)
         var init = await client.Media.InitializeUploadAsync(new InitializeMediaUploadRequest
@@ -241,23 +241,23 @@ public static class UseCaseExamples
             TotalBytes = 3_221_225_472L, // 3 GiB
             MediaType = "video/mp4",
             MediaCategory = "tweet_video",
-        }, ct);
+        }, cancellationToken: ct);
         var mediaId = init.Data?.Id ?? "1889990001";
 
         await client.Media.AppendUploadAsync(mediaId, new AppendMediaUploadRequest
         {
             SegmentIndex = 0,
             Media = base64Chunk,
-        }, ct);
-        await client.Media.FinalizeUploadAsync(mediaId, ct);
-        await client.Media.GetUploadStatusAsync(mediaId, new MediaClient.GetUploadStatusOptions { Command = "STATUS" }, ct);
+        }, cancellationToken: ct);
+        await client.Media.FinalizeUploadAsync(mediaId, cancellationToken: ct);
+        await client.Media.GetUploadStatusAsync(mediaId, new MediaClient.GetUploadStatusOptions { Command = "STATUS" }, cancellationToken: ct);
 
-        await client.Media.CreateMetadataAsync(new CreateMediaMetadataRequest { Id = mediaId }, ct);
+        await client.Media.CreateMetadataAsync(new CreateMediaMetadataRequest { Id = mediaId }, cancellationToken: ct);
         await client.Media.CreateSubtitlesAsync(new CreateMediaSubtitlesRequest
         {
             Id = mediaId,
             MediaCategory = "tweet_video",
-        }, ct);
+        }, cancellationToken: ct);
         await client.Media.GetByKeysAsync(new List<string> { "3_" + mediaId }, cancellationToken: ct);
         await client.Media.GetAnalyticsAsync(
             new List<string> { "3_" + mediaId },
@@ -275,25 +275,25 @@ public static class UseCaseExamples
         await client.DirectMessages.CreateByParticipantIdAsync(
             "783214",
             new CreateDirectMessagesByParticipantIdRequest { Text = "Hey from XDK C#!" },
-            ct);
+            cancellationToken: ct);
         await client.DirectMessages.CreateConversationAsync(new CreateDirectMessagesConversationRequest
         {
             ConversationType = "Group",
             ParticipantIds = new List<string> { "783214", "2244994945" },
-        }, ct);
+        }, cancellationToken: ct);
         await client.DirectMessages.CreateByConversationIdAsync(
             "conv_1",
             new CreateDirectMessagesByConversationIdRequest { Text = "Welcome to the group DM!" },
-            ct);
+            cancellationToken: ct);
         await foreach (var dmPage in client.DirectMessages.GetEventsPages(
             new DirectMessagesClient.GetEventsOptions { MaxResults = 10 }).WithCancellation(ct))
         {
             Require(dmPage != null, "DM events page");
             break;
         }
-        var dmMedia = await client.DirectMessages.DmConversationsMediaDownloadAsync("dm_1", "m_1", "r_1", ct);
+        var dmMedia = await client.DirectMessages.DmConversationsMediaDownloadAsync("dm_1", "m_1", "r_1", cancellationToken: ct);
         Require(dmMedia.Length > 0, "DM media binary download");
-        await client.DirectMessages.DeleteEventsAsync("ev_1", ct);
+        await client.DirectMessages.DeleteEventsAsync("ev_1", cancellationToken: ct);
 
         // Encrypted XChat & public keys
         await client.Users.GetPublicKeysAsync(new List<string> { "2244994945" }, cancellationToken: ct);
@@ -302,21 +302,21 @@ public static class UseCaseExamples
         {
             EncodedMessageCreateEvent = "base64_encrypted_event",
             MessageId = "msg_001",
-        }, ct);
+        }, cancellationToken: ct);
         await client.Chat.GetConversationEventsAsync("chat_conv_1", cancellationToken: ct);
         await client.Chat.MediaUploadInitializeAsync(new ChatMediaUploadInitializeRequest
         {
             ConversationId = "chat_conv_1",
             TotalBytes = 1_048_576L,
-        }, ct);
+        }, cancellationToken: ct);
         await client.Chat.MediaUploadAppendAsync("upload_1", new ChatMediaUploadAppendRequest
         {
             ConversationId = "chat_conv_1",
             MediaHashKey = "hash_1",
             SegmentIndex = 0,
             Media = "Y2hhdF9tZWRpYQ==",
-        }, ct);
-        var chatBytes = await client.Chat.MediaDownloadAsync("chat_conv_1", "hash_1", ct);
+        }, cancellationToken: ct);
+        var chatBytes = await client.Chat.MediaDownloadAsync("chat_conv_1", "hash_1", cancellationToken: ct);
         Require(chatBytes.Length > 0, "XChat media download");
     }
 
@@ -330,10 +330,10 @@ public static class UseCaseExamples
             Name = "XDK Contributors",
             Description = "Core SDK builders",
             Private = false,
-        }, ct);
+        }, cancellationToken: ct);
         Require(list != null, "Create list");
         await client.Lists.GetByIdAsync("list_1", cancellationToken: ct);
-        await client.Lists.AddMemberAsync("list_1", new AddListsMemberRequest { UserId = "783214" }, ct);
+        await client.Lists.AddMemberAsync("list_1", new AddListsMemberRequest { UserId = "783214" }, cancellationToken: ct);
         await client.Lists.GetMembersAsync("list_1", cancellationToken: ct);
         await foreach (var lp in client.Lists.GetPostsPages(
             "list_1",
@@ -342,13 +342,13 @@ public static class UseCaseExamples
             Require(lp != null, "List posts page");
             break;
         }
-        await client.Lists.UpdateAsync("list_1", new UpdateListsRequest { Description = "Updated" }, ct);
-        await client.Lists.RemoveMemberByUserIdAsync("list_1", "783214", ct);
-        await client.Lists.DeleteAsync("list_1", ct);
+        await client.Lists.UpdateAsync("list_1", new UpdateListsRequest { Description = "Updated" }, cancellationToken: ct);
+        await client.Lists.RemoveMemberByUserIdAsync("list_1", "783214", cancellationToken: ct);
+        await client.Lists.DeleteAsync("list_1", cancellationToken: ct);
 
         await client.Communities.SearchAsync("X Developers", cancellationToken: ct);
         await client.Communities.GetByIdAsync("comm_1", cancellationToken: ct);
-        await client.Spaces.SearchAsync("AI Engineering", new SpacesClient.SearchOptions { State = "live" }, ct);
+        await client.Spaces.SearchAsync("AI Engineering", new SpacesClient.SearchOptions { State = "live" }, cancellationToken: ct);
         await client.Spaces.GetByIdAsync("1YqKDqWLPPlKV", cancellationToken: ct);
         await client.Spaces.GetByCreatorIdsAsync(new List<string> { "2244994945" }, cancellationToken: ct);
         await client.Spaces.GetPostsAsync("1YqKDqWLPPlKV", cancellationToken: ct);
@@ -362,10 +362,10 @@ public static class UseCaseExamples
             ConversationId = "chat_conv_1",
             AudioOnly = true,
             Title = "SDK Standup",
-        }, ct);
+        }, cancellationToken: ct);
         await client.Calls.GetCallAsync("call_1", cancellationToken: ct);
         await client.Calls.ListScheduledAsync(cancellationToken: ct);
-        await client.Calls.LeaveCallAsync("call_1", ct);
+        await client.Calls.LeaveCallAsync("call_1", new LeaveCallRequest(), cancellationToken: ct);
     }
 
     /// <summary>
@@ -373,13 +373,13 @@ public static class UseCaseExamples
     /// </summary>
     public static async Task RunDiscoveryAndNotesExamplesAsync(XClient client, CancellationToken ct = default)
     {
-        await client.Trends.GetByWoeidAsync(1, new TrendsClient.GetByWoeidOptions { MaxTrends = 20 }, ct);
+        await client.Trends.GetByWoeidAsync(1, new TrendsClient.GetByWoeidOptions { MaxTrends = 20 }, cancellationToken: ct);
         await client.Trends.GetPersonalizedAsync(cancellationToken: ct);
 
-        await client.News.SearchAsync("technology", new NewsClient.SearchOptions { MaxResults = 10 }, ct);
+        await client.News.SearchAsync("technology", new NewsClient.SearchOptions { MaxResults = 10 }, cancellationToken: ct);
         await client.News.GetAsync("news_1", cancellationToken: ct);
-        await client.Articles.ArticleCreateDraftAsync(new ArticleCreateDraftRequest { Title = "Building with XDK C#" }, ct);
-        await client.Articles.ArticlePublishAsync("article_1", ct);
+        await client.Articles.ArticleCreateDraftAsync(new ArticleCreateDraftRequest { Title = "Building with XDK C#" }, cancellationToken: ct);
+        await client.Articles.ArticlePublishAsync("article_1", cancellationToken: ct);
 
         await client.CommunityNotes.SearchEligiblePostsAsync(true, cancellationToken: ct);
         await client.CommunityNotes.SearchWrittenAsync(true, cancellationToken: ct);
@@ -387,13 +387,13 @@ public static class UseCaseExamples
         {
             PostId = "1234567890",
             NoteText = "Helpful context with citation https://developer.x.com",
-        }, ct);
+        }, cancellationToken: ct);
         await client.CommunityNotes.CreateAsync(new CreateCommunityNotesRequest
         {
             PostId = "1234567890",
             TestMode = true,
-        }, ct);
-        await client.CommunityNotes.DeleteAsync("note_1", ct);
+        }, cancellationToken: ct);
+        await client.CommunityNotes.DeleteAsync("note_1", cancellationToken: ct);
     }
 
     /// <summary>
@@ -401,49 +401,49 @@ public static class UseCaseExamples
     /// </summary>
     public static async Task RunWebhooksAndAutomationExamplesAsync(XClient client, CancellationToken ct = default)
     {
-        await client.Webhooks.CreateAsync(new CreateWebhooksRequest { Url = "https://webhooks.example.org/x/events" }, ct);
+        await client.Webhooks.CreateAsync(new CreateWebhooksRequest { Url = "https://webhooks.example.org/x/events" }, cancellationToken: ct);
         await client.Webhooks.GetAsync(cancellationToken: ct);
-        await client.Webhooks.ValidateAsync("wh_1", ct);
-        await client.Webhooks.CreateStreamLinkAsync("wh_1", ct);
+        await client.Webhooks.ValidateAsync("wh_1", cancellationToken: ct);
+        await client.Webhooks.CreateStreamLinkAsync("wh_1", cancellationToken: ct);
         await client.Webhooks.GetStreamLinksAsync(ct);
         await client.Webhooks.CreateWebhookReplayJobAsync(new CreateWebhookReplayJobRequest
         {
             WebhookId = "wh_1",
             FromDate = "202501150000",
             ToDate = "202501150100",
-        }, ct);
+        }, cancellationToken: ct);
 
-        await client.AccountActivity.CreateSubscriptionAsync("wh_1", new CreateAccountActivitySubscriptionRequest(), ct);
-        await client.AccountActivity.GetSubscriptionsAsync("wh_1", ct);
+        await client.AccountActivity.CreateSubscriptionAsync("wh_1", new CreateAccountActivitySubscriptionRequest(), cancellationToken: ct);
+        await client.AccountActivity.GetSubscriptionsAsync("wh_1", cancellationToken: ct);
         await client.AccountActivity.GetSubscriptionCountAsync(ct);
-        await client.AccountActivity.ValidateSubscriptionAsync("wh_1", ct);
-        await client.AccountActivity.DeleteSubscriptionAsync("wh_1", "2244994945", ct);
+        await client.AccountActivity.ValidateSubscriptionAsync("wh_1", cancellationToken: ct);
+        await client.AccountActivity.DeleteSubscriptionAsync("wh_1", "2244994945", cancellationToken: ct);
 
         await client.Activity.CreateSubscriptionAsync(new CreateActivitySubscriptionRequest
         {
             EventType = "post.create",
             WebhookId = "wh_1",
             Tag = "acct-sub",
-        }, ct);
+        }, cancellationToken: ct);
         await client.Activity.GetSubscriptionsAsync(cancellationToken: ct);
-        await client.Activity.UpdateSubscriptionAsync("sub_1", new UpdateActivitySubscriptionRequest { Tag = "updated-tag" }, ct);
-        await client.Activity.DeleteSubscriptionAsync("sub_1", ct);
-        await client.Webhooks.DeleteAsync("wh_1", ct);
+        await client.Activity.UpdateSubscriptionAsync("sub_1", new UpdateActivitySubscriptionRequest { Tag = "updated-tag" }, cancellationToken: ct);
+        await client.Activity.DeleteSubscriptionAsync("sub_1", cancellationToken: ct);
+        await client.Webhooks.DeleteAsync("wh_1", cancellationToken: ct);
 
         await client.Bots.CreateBotAsync(new CreateBotRequest
         {
             DisplayName = "XDK Helper Bot",
             Handle = "xdk_helper_bot",
-        }, ct);
+        }, cancellationToken: ct);
         await client.Bots.GetAsync(cancellationToken: ct);
-        await client.Bots.RotateBotTokenAsync("bot_1", new RotateBotTokenRequest(), ct);
-        await client.Bots.RevokeBotTokenAsync("bot_1", ct);
-        await client.Bots.DeleteBotAsync("bot_1", ct);
+        await client.Bots.RotateBotTokenAsync("bot_1", new RotateBotTokenRequest(), cancellationToken: ct);
+        await client.Bots.RevokeBotTokenAsync("bot_1", cancellationToken: ct);
+        await client.Bots.DeleteBotAsync("bot_1", cancellationToken: ct);
 
         await client.Connections.GetConnectionHistoryAsync(cancellationToken: ct);
-        await client.Connections.DeleteByEndpointAsync("posts-stream", ct);
+        await client.Connections.DeleteByEndpointAsync("posts-stream", cancellationToken: ct);
         await client.Account.GetDeveloperAsync(ct);
-        await client.Account.EnsureAsync(new EnsureAccountRequest { Metadata = "{}" }, ct);
+        await client.Account.EnsureAsync(new EnsureAccountRequest { Metadata = "{}" }, cancellationToken: ct);
     }
 
     /// <summary>
@@ -457,7 +457,7 @@ public static class UseCaseExamples
             Name = "nightly-compliance-sync",
             Resumable = true,
         }, cancellationToken: ct);
-        await client.Compliance.GetJobsAsync("tweets", new ComplianceClient.GetJobsOptions { Status = "in_progress" }, ct);
+        await client.Compliance.GetJobsAsync("tweets", new ComplianceClient.GetJobsOptions { Status = "in_progress" }, cancellationToken: ct);
         var idsPayload = Encoding.UTF8.GetBytes("1234567890\n1234567891\n");
         await client.Compliance.UploadJobSubmissionAsync("job_1", "upload_tok", idsPayload, cancellationToken: ct);
         await client.Compliance.GetJobsByIdAsync("job_1", cancellationToken: ct);
@@ -465,7 +465,7 @@ public static class UseCaseExamples
         Require(results.Length > 0, "Compliance binary download");
         await client.Compliance.DeleteJobsByIdAsync("job_1", cancellationToken: ct);
 
-        await client.Usage.GetAsync(new UsageClient.GetOptions { Days = 7 }, ct);
+        await client.Usage.GetAsync(new UsageClient.GetOptions { Days = 7 }, cancellationToken: ct);
         await client.Usage.GetCreditsAsync(ct);
 
         var spec = await client.General.GetOpenApiSpecAsync(ct);

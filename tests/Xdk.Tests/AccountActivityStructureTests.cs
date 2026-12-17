@@ -29,13 +29,8 @@ public class AccountActivityStructureTests
 
         
         Assert.True(
-            methodNames.Contains("ValidateSubscriptionAsync") || methodNames.Contains("ValidateSubscriptionStream"),
-            "Expected ValidateSubscriptionAsync or ValidateSubscriptionStream on AccountActivityClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateSubscriptionAsync") || methodNames.Contains("CreateSubscriptionStream"),
-            "Expected CreateSubscriptionAsync or CreateSubscriptionStream on AccountActivityClient");
+            methodNames.Contains("DeleteSubscriptionAsync") || methodNames.Contains("DeleteSubscriptionStream"),
+            "Expected DeleteSubscriptionAsync or DeleteSubscriptionStream on AccountActivityClient");
         
         
         Assert.True(
@@ -44,13 +39,18 @@ public class AccountActivityStructureTests
         
         
         Assert.True(
-            methodNames.Contains("DeleteSubscriptionAsync") || methodNames.Contains("DeleteSubscriptionStream"),
-            "Expected DeleteSubscriptionAsync or DeleteSubscriptionStream on AccountActivityClient");
+            methodNames.Contains("GetSubscriptionsAsync") || methodNames.Contains("GetSubscriptionsStream"),
+            "Expected GetSubscriptionsAsync or GetSubscriptionsStream on AccountActivityClient");
         
         
         Assert.True(
-            methodNames.Contains("GetSubscriptionsAsync") || methodNames.Contains("GetSubscriptionsStream"),
-            "Expected GetSubscriptionsAsync or GetSubscriptionsStream on AccountActivityClient");
+            methodNames.Contains("ValidateSubscriptionAsync") || methodNames.Contains("ValidateSubscriptionStream"),
+            "Expected ValidateSubscriptionAsync or ValidateSubscriptionStream on AccountActivityClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateSubscriptionAsync") || methodNames.Contains("CreateSubscriptionStream"),
+            "Expected CreateSubscriptionAsync or CreateSubscriptionStream on AccountActivityClient");
         
         
     }
