@@ -39,16 +39,6 @@ public class BotsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
-            "Expected GetAsync or GetStream on BotsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateBotAsync") || methodNames.Contains("CreateBotStream"),
-            "Expected CreateBotAsync or CreateBotStream on BotsClient");
-        
-        
-        Assert.True(
             methodNames.Contains("RotateBotTokenAsync") || methodNames.Contains("RotateBotTokenStream"),
             "Expected RotateBotTokenAsync or RotateBotTokenStream on BotsClient");
         
@@ -56,6 +46,16 @@ public class BotsStructureTests
         Assert.True(
             methodNames.Contains("RevokeBotTokenAsync") || methodNames.Contains("RevokeBotTokenStream"),
             "Expected RevokeBotTokenAsync or RevokeBotTokenStream on BotsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
+            "Expected GetAsync or GetStream on BotsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateBotAsync") || methodNames.Contains("CreateBotStream"),
+            "Expected CreateBotAsync or CreateBotStream on BotsClient");
         
         
     }

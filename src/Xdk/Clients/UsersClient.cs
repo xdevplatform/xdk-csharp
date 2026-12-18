@@ -42,7 +42,73 @@ public sealed class UsersClient
 
 
 
-    public sealed class SearchOptions
+    public sealed class GetByUsernameOptions
+    {
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetByUsernameOptions Clone()
+        {
+            var copy = (GetByUsernameOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetByIdOptions
+    {
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetByIdOptions Clone()
+        {
+            var copy = (GetByIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetBookmarksByFolderIdOptions
     {
         
         
@@ -50,7 +116,44 @@ public sealed class UsersClient
         
         
         
-        public string? NextToken { get; set; }
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetBookmarksByFolderIdOptions Clone()
+        {
+            var copy = (GetBookmarksByFolderIdOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetFollowingOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
         
         
         
@@ -69,9 +172,9 @@ public sealed class UsersClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public SearchOptions Clone()
+        public GetFollowingOptions Clone()
         {
-            var copy = (SearchOptions)MemberwiseClone();
+            var copy = (GetFollowingOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -83,20 +186,221 @@ public sealed class UsersClient
 
 
 
-    public sealed class RepostPostOptions
+
+
+
+
+    public sealed class GetByIdsOptions
     {
         
         
-        public string? IdempotencyKey { get; set; }
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public RepostPostOptions Clone()
+        public GetByIdsOptions Clone()
         {
-            var copy = (RepostPostOptions)MemberwiseClone();
+            var copy = (GetByIdsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetMeFollowersOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetMeFollowersOptions Clone()
+        {
+            var copy = (GetMeFollowersOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetMeOptions
+    {
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetMeOptions Clone()
+        {
+            var copy = (GetMeOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetByUsernamesOptions
+    {
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetByUsernamesOptions Clone()
+        {
+            var copy = (GetByUsernamesOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetAffiliatesOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetAffiliatesOptions Clone()
+        {
+            var copy = (GetAffiliatesOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetBlockingOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetBlockingOptions Clone()
+        {
+            var copy = (GetBlockingOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -181,28 +485,24 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetByIdOptions
+
+
+
+
+    public sealed class RepostPostOptions
     {
         
         
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
+        public string? IdempotencyKey { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetByIdOptions Clone()
+        public RepostPostOptions Clone()
         {
-            var copy = (GetByIdOptions)MemberwiseClone();
+            var copy = (RepostPostOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -214,19 +514,11 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetMeFollowersOptions
+    public sealed class GetPinnedListsOptions
     {
         
         
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
+        public List<string>? ListFields { get; set; }
         
         
         
@@ -234,16 +526,16 @@ public sealed class UsersClient
         
         
         
-        public List<string>? PostFields { get; set; }
+        public List<string>? UserFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetMeFollowersOptions Clone()
+        public GetPinnedListsOptions Clone()
         {
-            var copy = (GetMeFollowersOptions)MemberwiseClone();
+            var copy = (GetPinnedListsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -255,7 +547,11 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetTimelineOptions
+
+
+
+
+    public sealed class GetBookmarksOptions
     {
         
         
@@ -264,26 +560,6 @@ public sealed class UsersClient
         
         
         public string? PaginationToken { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        public string? SinceId { get; set; }
-        
-        
-        
-        public string? UntilId { get; set; }
-        
-        
-        
-        public List<string>? Exclude { get; set; }
         
         
         
@@ -314,9 +590,75 @@ public sealed class UsersClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetTimelineOptions Clone()
+        public GetBookmarksOptions Clone()
         {
-            var copy = (GetTimelineOptions)MemberwiseClone();
+            var copy = (GetBookmarksOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class CreateBookmarkOptions
+    {
+        
+        
+        public string? IdempotencyKey { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public CreateBookmarkOptions Clone()
+        {
+            var copy = (CreateBookmarkOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class SearchOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? NextToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public SearchOptions Clone()
+        {
+            var copy = (SearchOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -353,15 +695,7 @@ public sealed class UsersClient
 
 
 
-
-
-
-
-
-
-
-
-    public sealed class GetBookmarkFoldersOptions
+    public sealed class GetListMembershipsOptions
     {
         
         
@@ -373,20 +707,28 @@ public sealed class UsersClient
         
         
         
+        public List<string>? ListFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetBookmarkFoldersOptions Clone()
+        public GetListMembershipsOptions Clone()
         {
-            var copy = (GetBookmarkFoldersOptions)MemberwiseClone();
+            var copy = (GetListMembershipsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
     }
-
-
-
-
 
 
 
@@ -447,40 +789,7 @@ public sealed class UsersClient
 
 
 
-
-
-
-
-
-
-
-
-    public sealed class GetPublicKeyOptions
-    {
-        
-        
-        public List<string>? PublicKeyFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetPublicKeyOptions Clone()
-        {
-            var copy = (GetPublicKeyOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetBlockingOptions
+    public sealed class GetBookmarkFoldersOptions
     {
         
         
@@ -492,24 +801,12 @@ public sealed class UsersClient
         
         
         
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetBlockingOptions Clone()
+        public GetBookmarkFoldersOptions Clone()
         {
-            var copy = (GetBlockingOptions)MemberwiseClone();
+            var copy = (GetBookmarkFoldersOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -525,7 +822,15 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetListMembershipsOptions
+
+
+
+
+
+
+
+
+    public sealed class GetLikedPostsOptions
     {
         
         
@@ -534,211 +839,6 @@ public sealed class UsersClient
         
         
         public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? ListFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetListMembershipsOptions Clone()
-        {
-            var copy = (GetListMembershipsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetOwnedListsOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? ListFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetOwnedListsOptions Clone()
-        {
-            var copy = (GetOwnedListsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetPinnedListsOptions
-    {
-        
-        
-        public List<string>? ListFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetPinnedListsOptions Clone()
-        {
-            var copy = (GetPinnedListsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetByIdsOptions
-    {
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetByIdsOptions Clone()
-        {
-            var copy = (GetByIdsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetByUsernameOptions
-    {
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetByUsernameOptions Clone()
-        {
-            var copy = (GetByUsernameOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetPostsOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        public string? SinceId { get; set; }
-        
-        
-        
-        public string? UntilId { get; set; }
-        
-        
-        
-        public List<string>? Exclude { get; set; }
         
         
         
@@ -769,9 +869,9 @@ public sealed class UsersClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetPostsOptions Clone()
+        public GetLikedPostsOptions Clone()
         {
-            var copy = (GetPostsOptions)MemberwiseClone();
+            var copy = (GetLikedPostsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -780,6 +880,51 @@ public sealed class UsersClient
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+    public sealed class GetMeFollowingOptions
+    {
+        
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public string? PaginationToken { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? PostFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetMeFollowingOptions Clone()
+        {
+            var copy = (GetMeFollowingOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
 
 
 
@@ -873,7 +1018,7 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetMeFollowingOptions
+    public sealed class GetOwnedListsOptions
     {
         
         
@@ -885,7 +1030,7 @@ public sealed class UsersClient
         
         
         
-        public List<string>? UserFields { get; set; }
+        public List<string>? ListFields { get; set; }
         
         
         
@@ -893,16 +1038,16 @@ public sealed class UsersClient
         
         
         
-        public List<string>? PostFields { get; set; }
+        public List<string>? UserFields { get; set; }
         
         
         
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetMeFollowingOptions Clone()
+        public GetOwnedListsOptions Clone()
         {
-            var copy = (GetMeFollowingOptions)MemberwiseClone();
+            var copy = (GetOwnedListsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -914,7 +1059,11 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetAffiliatesOptions
+
+
+
+
+    public sealed class GetPostsOptions
     {
         
         
@@ -926,11 +1075,23 @@ public sealed class UsersClient
         
         
         
-        public List<string>? UserFields { get; set; }
+        public string? StartTime { get; set; }
         
         
         
-        public List<string>? Expansions { get; set; }
+        public string? EndTime { get; set; }
+        
+        
+        
+        public string? SinceId { get; set; }
+        
+        
+        
+        public string? UntilId { get; set; }
+        
+        
+        
+        public List<string>? Exclude { get; set; }
         
         
         
@@ -938,12 +1099,32 @@ public sealed class UsersClient
         
         
         
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        public List<string>? MediaFields { get; set; }
+        
+        
+        
+        public List<string>? PollFields { get; set; }
+        
+        
+        
+        public List<string>? PlaceFields { get; set; }
+        
+        
+        
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetAffiliatesOptions Clone()
+        public GetPostsOptions Clone()
         {
-            var copy = (GetAffiliatesOptions)MemberwiseClone();
+            var copy = (GetPostsOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -956,84 +1137,6 @@ public sealed class UsersClient
 
 
 
-
-
-
-    public sealed class GetFollowingOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetFollowingOptions Clone()
-        {
-            var copy = (GetFollowingOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetMeOptions
-    {
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetMeOptions Clone()
-        {
-            var copy = (GetMeOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
 
 
 
@@ -1086,100 +1189,6 @@ public sealed class UsersClient
 
 
 
-
-
-
-
-    public sealed class GetByUsernamesOptions
-    {
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetByUsernamesOptions Clone()
-        {
-            var copy = (GetByUsernamesOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class GetLikedPostsOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        public List<string>? PostFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        public List<string>? MediaFields { get; set; }
-        
-        
-        
-        public List<string>? PollFields { get; set; }
-        
-        
-        
-        public List<string>? PlaceFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetLikedPostsOptions Clone()
-        {
-            var copy = (GetLikedPostsOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class GetPublicKeysOptions
     {
         
@@ -1205,7 +1214,32 @@ public sealed class UsersClient
 
 
 
-    public sealed class GetBookmarksOptions
+    public sealed class GetPublicKeyOptions
+    {
+        
+        
+        public List<string>? PublicKeyFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetPublicKeyOptions Clone()
+        {
+            var copy = (GetPublicKeyOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetTimelineOptions
     {
         
         
@@ -1214,6 +1248,26 @@ public sealed class UsersClient
         
         
         public string? PaginationToken { get; set; }
+        
+        
+        
+        public string? StartTime { get; set; }
+        
+        
+        
+        public string? EndTime { get; set; }
+        
+        
+        
+        public string? SinceId { get; set; }
+        
+        
+        
+        public string? UntilId { get; set; }
+        
+        
+        
+        public List<string>? Exclude { get; set; }
         
         
         
@@ -1244,63 +1298,9 @@ public sealed class UsersClient
         
         public Dictionary<string, string> Headers { get; set; } = new();
 
-        public GetBookmarksOptions Clone()
+        public GetTimelineOptions Clone()
         {
-            var copy = (GetBookmarksOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class CreateBookmarkOptions
-    {
-        
-        
-        public string? IdempotencyKey { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public CreateBookmarkOptions Clone()
-        {
-            var copy = (CreateBookmarkOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-    public sealed class GetBookmarksByFolderIdOptions
-    {
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public string? PaginationToken { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetBookmarksByFolderIdOptions Clone()
-        {
-            var copy = (GetBookmarksByFolderIdOptions)MemberwiseClone();
+            var copy = (GetTimelineOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -1321,21 +1321,157 @@ public sealed class UsersClient
 
 
     
-    public Task<SearchUsersResponse> SearchAsync(string query, SearchOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetUsersByUsernameResponse> GetByUsernameAsync(string username, GetByUsernameOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new SearchOptions();
+        var opts = options ?? new GetByUsernameOptions();
         
-        var path = "/2/users/search";
+        var path = "/2/users/by/username/{username}";
+        
+        
+        path = path.Replace("{username}", XClient.EncodePathSegment(username));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "query", query);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
         
         
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersByUsernameResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersByIdResponse> GetByIdAsync(string id, GetByIdOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetByIdOptions();
+        
+        var path = "/2/users/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersByIdResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersBookmarksByFolderIdResponse> GetBookmarksByFolderIdAsync(string id, string folderId, GetBookmarksByFolderIdOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetBookmarksByFolderIdOptions();
+        
+        var path = "/2/users/{id}/bookmarks/folders/{folder_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{folder_id}", XClient.EncodePathSegment(folderId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
         
         
         
@@ -1345,7 +1481,184 @@ public sealed class UsersClient
         
         
         
-        XClient.AddQueryParam(queryParams, "next_token", opts.NextToken);
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersBookmarksByFolderIdResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetUsersBookmarksByFolderIdResponse> GetBookmarksByFolderIdPages(string id, string folderId, GetBookmarksByFolderIdOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetBookmarksByFolderIdOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersBookmarksByFolderIdResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetBookmarksByFolderIdAsync(id, folderId, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<BlockUsersDmsResponse> BlockDmsAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/dm/block";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<BlockUsersDmsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnfollowListResponse> UnfollowListAsync(string id, string listId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/followed_lists/{list_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{list_id}", XClient.EncodePathSegment(listId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnfollowListResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersFollowingResponse> GetFollowingAsync(string id, GetFollowingOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetFollowingOptions();
+        
+        var path = "/2/users/{id}/following";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
         
         
         
@@ -1376,7 +1689,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<SearchUsersResponse>(
+        return _client.SendJsonAsync<GetUsersFollowingResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1395,16 +1708,16 @@ public sealed class UsersClient
     
     
 
-    public Paginator<SearchUsersResponse> SearchPages(string query, SearchOptions? options = null)
+    public Paginator<GetUsersFollowingResponse> GetFollowingPages(string id, GetFollowingOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new SearchOptions();
-        var initialToken = baseOpts.NextToken;
-        return new Paginator<SearchUsersResponse>(
+        var baseOpts = options?.Clone() ?? new GetFollowingOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersFollowingResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
-                pageOpts.NextToken = token;
-                return SearchAsync(query, pageOpts, ct);
+                pageOpts.PaginationToken = token;
+                return GetFollowingAsync(id, pageOpts, ct);
             },
             initialToken);
     }
@@ -1420,12 +1733,10 @@ public sealed class UsersClient
 
 
     
-    public Task<RepostPostResponse> RepostPostAsync(string id, RepostPostRequest body, RepostPostOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<FollowUserResponse> FollowUserAsync(string id, FollowUserRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new RepostPostOptions();
-        
-        var path = "/2/users/{id}/retweets";
+        var path = "/2/users/{id}/following";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1435,16 +1746,7 @@ public sealed class UsersClient
         var queryParams = new Dictionary<string, string>();
         
 
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-        
-        
-        if (opts.IdempotencyKey is not null)
-        {
-            extraHeaders["Idempotency-Key"] = opts.IdempotencyKey!.ToString()!;
-        }
-        
-        
+        var extraHeaders = new Dictionary<string, string>();
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
@@ -1452,7 +1754,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<RepostPostResponse>(
+        return _client.SendJsonAsync<FollowUserResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -1478,17 +1780,501 @@ public sealed class UsersClient
 
 
     
-    public Task<UnfollowUserResponse> UnfollowUserAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
+    public Task<GetUsersByIdsResponse> GetByIdsAsync(List<string> ids, GetByIdsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{source_user_id}/following/{target_user_id}";
+        var opts = options ?? new GetByIdsOptions();
+        
+        var path = "/2/users";
+        
+
+        var queryParams = new Dictionary<string, string>();
         
         
-        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
+        
+        XClient.AddQueryParam(queryParams, "ids", ids);
         
         
         
-        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersByIdsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersMeFollowersResponse> GetMeFollowersAsync(GetMeFollowersOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetMeFollowersOptions();
+        
+        var path = "/2/users/me/followers";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersMeFollowersResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetUsersMeFollowersResponse> GetMeFollowersPages(GetMeFollowersOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetMeFollowersOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersMeFollowersResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetMeFollowersAsync(pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersMeResponse> GetMeAsync(GetMeOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetMeOptions();
+        
+        var path = "/2/users/me";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersMeResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersByUsernamesResponse> GetByUsernamesAsync(List<string> usernames, GetByUsernamesOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetByUsernamesOptions();
+        
+        var path = "/2/users/by";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "usernames", usernames);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersByUsernamesResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersAffiliatesResponse> GetAffiliatesAsync(string id, GetAffiliatesOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetAffiliatesOptions();
+        
+        var path = "/2/users/{id}/affiliates";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersAffiliatesResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetUsersAffiliatesResponse> GetAffiliatesPages(string id, GetAffiliatesOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetAffiliatesOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersAffiliatesResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetAffiliatesAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersBlockingResponse> GetBlockingAsync(string id, GetBlockingOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetBlockingOptions();
+        
+        var path = "/2/users/{id}/blocking";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersBlockingResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetUsersBlockingResponse> GetBlockingPages(string id, GetBlockingOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetBlockingOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersBlockingResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetBlockingAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UsersIdBlockResponse> IdBlockAsync(string id, UsersIdBlockRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/blocking";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
         
 
@@ -1499,12 +2285,12 @@ public sealed class UsersClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
+        object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UnfollowUserResponse>(
-            new HttpMethod("DELETE"),
+        return _client.SendJsonAsync<UsersIdBlockResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
@@ -1668,49 +2454,33 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersByIdResponse> GetByIdAsync(string id, GetByIdOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<UnpinListResponse> UnpinListAsync(string id, string listId, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetByIdOptions();
-        
-        var path = "/2/users/{id}";
+        var path = "/2/users/{id}/pinned_lists/{list_id}";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
         
+        
+        path = path.Replace("{list_id}", XClient.EncodePathSegment(listId));
+        
+        
 
         var queryParams = new Dictionary<string, string>();
         
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
+
+        var extraHeaders = new Dictionary<string, string>();
         
 
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersByIdResponse>(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<UnpinListResponse>(
+            new HttpMethod("DELETE"),
             path,
             queryParams,
             extraHeaders,
@@ -1735,31 +2505,81 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersMeFollowersResponse> GetMeFollowersAsync(GetMeFollowersOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<RepostPostResponse> RepostPostAsync(string id, RepostPostRequest body, RepostPostOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetMeFollowersOptions();
+        var opts = options ?? new RepostPostOptions();
         
-        var path = "/2/users/me/followers";
+        var path = "/2/users/{id}/retweets";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+        
+        
+        if (opts.IdempotencyKey is not null)
+        {
+            extraHeaders["Idempotency-Key"] = opts.IdempotencyKey!.ToString()!;
+        }
+        
+        
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RepostPostResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersPinnedListsResponse> GetPinnedListsAsync(string id, GetPinnedListsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetPinnedListsOptions();
+        
+        var path = "/2/users/{id}/pinned_lists";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
         
         
         
@@ -1771,7 +2591,7 @@ public sealed class UsersClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
         
         
         
@@ -1784,7 +2604,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersMeFollowersResponse>(
+        return _client.SendJsonAsync<GetUsersPinnedListsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1799,25 +2619,54 @@ public sealed class UsersClient
 
     
     
-    
-    
-    
 
-    public Paginator<GetUsersMeFollowersResponse> GetMeFollowersPages(GetMeFollowersOptions? options = null)
+
+
+
+
+
+
+
+
+
+    
+    public Task<PinListResponse> PinListAsync(string id, PinListRequest body, CancellationToken cancellationToken = default)
     {
-        var baseOpts = options?.Clone() ?? new GetMeFollowersOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersMeFollowersResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetMeFollowersAsync(pageOpts, ct);
-            },
-            initialToken);
+        
+        var path = "/2/users/{id}/pinned_lists";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<PinListResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
     }
     
 
+    
+    
+
 
 
 
@@ -1828,12 +2677,12 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersTimelineResponse> GetTimelineAsync(string id, GetTimelineOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetUsersBookmarksResponse> GetBookmarksAsync(string id, GetBookmarksOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetTimelineOptions();
+        var opts = options ?? new GetBookmarksOptions();
         
-        var path = "/2/users/{id}/timelines/reverse_chronological";
+        var path = "/2/users/{id}/bookmarks";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -1851,36 +2700,6 @@ public sealed class UsersClient
         
         
         XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "since_id", opts.SinceId);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "until_id", opts.UntilId);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "exclude", opts.Exclude);
         
         
         
@@ -1929,7 +2748,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersTimelineResponse>(
+        return _client.SendJsonAsync<GetUsersBookmarksResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -1948,16 +2767,173 @@ public sealed class UsersClient
     
     
 
-    public Paginator<GetUsersTimelineResponse> GetTimelinePages(string id, GetTimelineOptions? options = null)
+    public Paginator<GetUsersBookmarksResponse> GetBookmarksPages(string id, GetBookmarksOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetTimelineOptions();
+        var baseOpts = options?.Clone() ?? new GetBookmarksOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersTimelineResponse>(
+        return new Paginator<GetUsersBookmarksResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetTimelineAsync(id, pageOpts, ct);
+                return GetBookmarksAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<JsonElement> CreateBookmarkAsync(string id, CreateUsersBookmarkRequest body, CreateBookmarkOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new CreateBookmarkOptions();
+        
+        var path = "/2/users/{id}/bookmarks";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+        
+        
+        if (opts.IdempotencyKey is not null)
+        {
+            extraHeaders["Idempotency-Key"] = opts.IdempotencyKey!.ToString()!;
+        }
+        
+        
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<JsonElement>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<SearchUsersResponse> SearchAsync(string query, SearchOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new SearchOptions();
+        
+        var path = "/2/users/search";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "query", query);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "next_token", opts.NextToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<SearchUsersResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<SearchUsersResponse> SearchPages(string query, SearchOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new SearchOptions();
+        var initialToken = baseOpts.NextToken;
+        return new Paginator<SearchUsersResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.NextToken = token;
+                return SearchAsync(query, pageOpts, ct);
             },
             initialToken);
     }
@@ -2031,33 +3007,61 @@ public sealed class UsersClient
 
 
     
-    public Task<UnpinListResponse> UnpinListAsync(string id, string listId, CancellationToken cancellationToken = default)
+    public Task<GetUsersListMembershipsResponse> GetListMembershipsAsync(string id, GetListMembershipsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/pinned_lists/{list_id}";
+        var opts = options ?? new GetListMembershipsOptions();
+        
+        var path = "/2/users/{id}/list_memberships";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
         
-        
-        path = path.Replace("{list_id}", XClient.EncodePathSegment(listId));
-        
-        
 
         var queryParams = new Dictionary<string, string>();
         
-
-        var extraHeaders = new Dictionary<string, string>();
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UnpinListResponse>(
-            new HttpMethod("DELETE"),
+        return _client.SendJsonAsync<GetUsersListMembershipsResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -2071,6 +3075,24 @@ public sealed class UsersClient
 
     
     
+    
+    
+    
+
+    public Paginator<GetUsersListMembershipsResponse> GetListMembershipsPages(string id, GetListMembershipsOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetListMembershipsOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersListMembershipsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetListMembershipsAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
 
 
 
@@ -2082,20 +3104,66 @@ public sealed class UsersClient
 
 
     
-    public Task<BlockUsersDmsResponse> BlockDmsAsync(string id, CancellationToken cancellationToken = default)
+    public Task<GetUsersRepostsOfMeResponse> GetRepostsOfMeAsync(GetRepostsOfMeOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/dm/block";
+        var opts = options ?? new GetRepostsOfMeOptions();
         
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/users/reposts_of_me";
         
 
         var queryParams = new Dictionary<string, string>();
         
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
+        
+        
+        
 
-        var extraHeaders = new Dictionary<string, string>();
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
@@ -2103,8 +3171,8 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<BlockUsersDmsResponse>(
-            new HttpMethod("POST"),
+        return _client.SendJsonAsync<GetUsersRepostsOfMeResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -2117,6 +3185,24 @@ public sealed class UsersClient
     
 
     
+    
+    
+    
+    
+
+    public Paginator<GetUsersRepostsOfMeResponse> GetRepostsOfMePages(GetRepostsOfMeOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetRepostsOfMeOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersRepostsOfMeResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetRepostsOfMeAsync(pageOpts, ct);
+            },
+            initialToken);
+    }
     
 
 
@@ -2255,12 +3341,114 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersRepostsOfMeResponse> GetRepostsOfMeAsync(GetRepostsOfMeOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<DeleteUsersBookmarkResponse> DeleteBookmarkAsync(string id, string tweetId, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetRepostsOfMeOptions();
+        var path = "/2/users/{id}/bookmarks/{tweet_id}";
         
-        var path = "/2/users/reposts_of_me";
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{tweet_id}", XClient.EncodePathSegment(tweetId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteUsersBookmarkResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnblockUsersDmsResponse> UnblockDmsAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/dm/unblock";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnblockUsersDmsResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersLikedPostsResponse> GetLikedPostsAsync(string id, GetLikedPostsOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetLikedPostsOptions();
+        
+        var path = "/2/users/{id}/liked_tweets";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
@@ -2322,7 +3510,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersRepostsOfMeResponse>(
+        return _client.SendJsonAsync<GetUsersLikedPostsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2341,19 +3529,70 @@ public sealed class UsersClient
     
     
 
-    public Paginator<GetUsersRepostsOfMeResponse> GetRepostsOfMePages(GetRepostsOfMeOptions? options = null)
+    public Paginator<GetUsersLikedPostsResponse> GetLikedPostsPages(string id, GetLikedPostsOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetRepostsOfMeOptions();
+        var baseOpts = options?.Clone() ?? new GetLikedPostsOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersRepostsOfMeResponse>(
+        return new Paginator<GetUsersLikedPostsResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetRepostsOfMeAsync(pageOpts, ct);
+                return GetLikedPostsAsync(id, pageOpts, ct);
             },
             initialToken);
     }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnlikePostResponse> UnlikePostAsync(string id, string tweetId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{id}/likes/{tweet_id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+        
+        path = path.Replace("{tweet_id}", XClient.EncodePathSegment(tweetId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnlikePostResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
     
 
 
@@ -2417,122 +3656,12 @@ public sealed class UsersClient
 
 
     
-    public Task<UsersIdUnblockResponse> IdUnblockAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
+    public Task<GetUsersMeFollowingResponse> GetMeFollowingAsync(GetMeFollowingOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{source_user_id}/blocking/{target_user_id}";
+        var opts = options ?? new GetMeFollowingOptions();
         
-        
-        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
-        
-        
-        
-        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UsersIdUnblockResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersPublicKeyResponse> GetPublicKeyAsync(string id, GetPublicKeyOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetPublicKeyOptions();
-        
-        var path = "/2/users/{id}/public_keys";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "public_key.fields", opts.PublicKeyFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersPublicKeyResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersBlockingResponse> GetBlockingAsync(string id, GetBlockingOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetBlockingOptions();
-        
-        var path = "/2/users/{id}/blocking";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
+        var path = "/2/users/me/following";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -2576,7 +3705,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersBlockingResponse>(
+        return _client.SendJsonAsync<GetUsersMeFollowingResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -2595,706 +3724,19 @@ public sealed class UsersClient
     
     
 
-    public Paginator<GetUsersBlockingResponse> GetBlockingPages(string id, GetBlockingOptions? options = null)
+    public Paginator<GetUsersMeFollowingResponse> GetMeFollowingPages(GetMeFollowingOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetBlockingOptions();
+        var baseOpts = options?.Clone() ?? new GetMeFollowingOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersBlockingResponse>(
+        return new Paginator<GetUsersMeFollowingResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetBlockingAsync(id, pageOpts, ct);
+                return GetMeFollowingAsync(pageOpts, ct);
             },
             initialToken);
     }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UsersIdBlockResponse> IdBlockAsync(string id, UsersIdBlockRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/blocking";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UsersIdBlockResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersListMembershipsResponse> GetListMembershipsAsync(string id, GetListMembershipsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetListMembershipsOptions();
-        
-        var path = "/2/users/{id}/list_memberships";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersListMembershipsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersListMembershipsResponse> GetListMembershipsPages(string id, GetListMembershipsOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetListMembershipsOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersListMembershipsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetListMembershipsAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersOwnedListsResponse> GetOwnedListsAsync(string id, GetOwnedListsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetOwnedListsOptions();
-        
-        var path = "/2/users/{id}/owned_lists";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersOwnedListsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersOwnedListsResponse> GetOwnedListsPages(string id, GetOwnedListsOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetOwnedListsOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersOwnedListsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetOwnedListsAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersPinnedListsResponse> GetPinnedListsAsync(string id, GetPinnedListsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetPinnedListsOptions();
-        
-        var path = "/2/users/{id}/pinned_lists";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersPinnedListsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<PinListResponse> PinListAsync(string id, PinListRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/pinned_lists";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<PinListResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersByIdsResponse> GetByIdsAsync(List<string> ids, GetByIdsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetByIdsOptions();
-        
-        var path = "/2/users";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "ids", ids);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersByIdsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersByUsernameResponse> GetByUsernameAsync(string username, GetByUsernameOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetByUsernameOptions();
-        
-        var path = "/2/users/by/username/{username}";
-        
-        
-        path = path.Replace("{username}", XClient.EncodePathSegment(username));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersByUsernameResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersPostsResponse> GetPostsAsync(string id, GetPostsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetPostsOptions();
-        
-        var path = "/2/users/{id}/tweets";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "since_id", opts.SinceId);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "until_id", opts.UntilId);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "exclude", opts.Exclude);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersPostsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersPostsResponse> GetPostsPages(string id, GetPostsOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetPostsOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersPostsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetPostsAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteUsersBookmarkResponse> DeleteBookmarkAsync(string id, string tweetId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/bookmarks/{tweet_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{tweet_id}", XClient.EncodePathSegment(tweetId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteUsersBookmarkResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
     
 
 
@@ -3548,105 +3990,12 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersMeFollowingResponse> GetMeFollowingAsync(GetMeFollowingOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetUsersOwnedListsResponse> GetOwnedListsAsync(string id, GetOwnedListsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetMeFollowingOptions();
+        var opts = options ?? new GetOwnedListsOptions();
         
-        var path = "/2/users/me/following";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersMeFollowingResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersMeFollowingResponse> GetMeFollowingPages(GetMeFollowingOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetMeFollowingOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersMeFollowingResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetMeFollowingAsync(pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersAffiliatesResponse> GetAffiliatesAsync(string id, GetAffiliatesOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetAffiliatesOptions();
-        
-        var path = "/2/users/{id}/affiliates";
+        var path = "/2/users/{id}/owned_lists";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -3669,7 +4018,7 @@ public sealed class UsersClient
         
         
         
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        XClient.AddQueryParam(queryParams, "list.fields", opts.ListFields);
         
         
         
@@ -3681,7 +4030,7 @@ public sealed class UsersClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
         
         
         
@@ -3694,7 +4043,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersAffiliatesResponse>(
+        return _client.SendJsonAsync<GetUsersOwnedListsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -3713,16 +4062,16 @@ public sealed class UsersClient
     
     
 
-    public Paginator<GetUsersAffiliatesResponse> GetAffiliatesPages(string id, GetAffiliatesOptions? options = null)
+    public Paginator<GetUsersOwnedListsResponse> GetOwnedListsPages(string id, GetOwnedListsOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetAffiliatesOptions();
+        var baseOpts = options?.Clone() ?? new GetOwnedListsOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersAffiliatesResponse>(
+        return new Paginator<GetUsersOwnedListsResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetAffiliatesAsync(id, pageOpts, ct);
+                return GetOwnedListsAsync(id, pageOpts, ct);
             },
             initialToken);
     }
@@ -3738,13 +4087,17 @@ public sealed class UsersClient
 
 
     
-    public Task<UnblockUsersDmsResponse> UnblockDmsAsync(string id, CancellationToken cancellationToken = default)
+    public Task<UsersIdUnblockResponse> IdUnblockAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/users/{id}/dm/unblock";
+        var path = "/2/users/{source_user_id}/blocking/{target_user_id}";
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
+        
+        
+        
+        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
         
         
 
@@ -3759,202 +4112,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<UnblockUsersDmsResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersFollowingResponse> GetFollowingAsync(string id, GetFollowingOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetFollowingOptions();
-        
-        var path = "/2/users/{id}/following";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersFollowingResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersFollowingResponse> GetFollowingPages(string id, GetFollowingOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetFollowingOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersFollowingResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetFollowingAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<FollowUserResponse> FollowUserAsync(string id, FollowUserRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/following";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<FollowUserResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UnlikePostResponse> UnlikePostAsync(string id, string tweetId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/likes/{tweet_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{tweet_id}", XClient.EncodePathSegment(tweetId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UnlikePostResponse>(
+        return _client.SendJsonAsync<UsersIdUnblockResponse>(
             new HttpMethod("DELETE"),
             path,
             queryParams,
@@ -3980,19 +4138,65 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersMeResponse> GetMeAsync(GetMeOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetUsersPostsResponse> GetPostsAsync(string id, GetPostsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetMeOptions();
+        var opts = options ?? new GetPostsOptions();
         
-        var path = "/2/users/me";
+        var path = "/2/users/{id}/tweets";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
         
 
         var queryParams = new Dictionary<string, string>();
         
         
         
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "since_id", opts.SinceId);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "until_id", opts.UntilId);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "exclude", opts.Exclude);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
         
         
         
@@ -4004,7 +4208,25 @@ public sealed class UsersClient
         
         
         
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
         
         
         
@@ -4012,13 +4234,133 @@ public sealed class UsersClient
         var extraHeaders = new Dictionary<string, string>(opts.Headers);
         
 
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersPostsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+    
+    
+    
+
+    public Paginator<GetUsersPostsResponse> GetPostsPages(string id, GetPostsOptions? options = null)
+    {
+        var baseOpts = options?.Clone() ?? new GetPostsOptions();
+        var initialToken = baseOpts.PaginationToken;
+        return new Paginator<GetUsersPostsResponse>(
+            (token, ct) =>
+            {
+                var pageOpts = baseOpts.Clone();
+                pageOpts.PaginationToken = token;
+                return GetPostsAsync(id, pageOpts, ct);
+            },
+            initialToken);
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnfollowUserResponse> UnfollowUserAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{source_user_id}/following/{target_user_id}";
+        
+        
+        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
+        
+        
+        
+        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
         IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
         object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersMeResponse>(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<UnfollowUserResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<UnmuteUserResponse> UnmuteUserAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/users/{source_user_id}/muting/{target_user_id}";
+        
+        
+        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
+        
+        
+        
+        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<UnmuteUserResponse>(
+            new HttpMethod("DELETE"),
             path,
             queryParams,
             extraHeaders,
@@ -4187,292 +4529,6 @@ public sealed class UsersClient
 
 
     
-    public Task<UnmuteUserResponse> UnmuteUserAsync(string sourceUserId, string targetUserId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{source_user_id}/muting/{target_user_id}";
-        
-        
-        path = path.Replace("{source_user_id}", XClient.EncodePathSegment(sourceUserId));
-        
-        
-        
-        path = path.Replace("{target_user_id}", XClient.EncodePathSegment(targetUserId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UnmuteUserResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersByUsernamesResponse> GetByUsernamesAsync(List<string> usernames, GetByUsernamesOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetByUsernamesOptions();
-        
-        var path = "/2/users/by";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "usernames", usernames);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersByUsernamesResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<UnfollowListResponse> UnfollowListAsync(string id, string listId, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/users/{id}/followed_lists/{list_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{list_id}", XClient.EncodePathSegment(listId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<UnfollowListResponse>(
-            new HttpMethod("DELETE"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersLikedPostsResponse> GetLikedPostsAsync(string id, GetLikedPostsOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetLikedPostsOptions();
-        
-        var path = "/2/users/{id}/liked_tweets";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "post.fields", opts.PostFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "media.fields", opts.MediaFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "poll.fields", opts.PollFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "place.fields", opts.PlaceFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersLikedPostsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersLikedPostsResponse> GetLikedPostsPages(string id, GetLikedPostsOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetLikedPostsOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersLikedPostsResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetLikedPostsAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<GetUsersPublicKeysResponse> GetPublicKeysAsync(List<string> ids, GetPublicKeysOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -4530,12 +4586,67 @@ public sealed class UsersClient
 
 
     
-    public Task<GetUsersBookmarksResponse> GetBookmarksAsync(string id, GetBookmarksOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<GetUsersPublicKeyResponse> GetPublicKeyAsync(string id, GetPublicKeyOptions? options = null, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new GetBookmarksOptions();
+        var opts = options ?? new GetPublicKeyOptions();
         
-        var path = "/2/users/{id}/bookmarks";
+        var path = "/2/users/{id}/public_keys";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "public_key.fields", opts.PublicKeyFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetUsersPublicKeyResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetUsersTimelineResponse> GetTimelineAsync(string id, GetTimelineOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetTimelineOptions();
+        
+        var path = "/2/users/{id}/timelines/reverse_chronological";
         
         
         path = path.Replace("{id}", XClient.EncodePathSegment(id));
@@ -4553,6 +4664,36 @@ public sealed class UsersClient
         
         
         XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "since_id", opts.SinceId);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "until_id", opts.UntilId);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "exclude", opts.Exclude);
         
         
         
@@ -4601,7 +4742,7 @@ public sealed class UsersClient
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetUsersBookmarksResponse>(
+        return _client.SendJsonAsync<GetUsersTimelineResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,
@@ -4620,157 +4761,16 @@ public sealed class UsersClient
     
     
 
-    public Paginator<GetUsersBookmarksResponse> GetBookmarksPages(string id, GetBookmarksOptions? options = null)
+    public Paginator<GetUsersTimelineResponse> GetTimelinePages(string id, GetTimelineOptions? options = null)
     {
-        var baseOpts = options?.Clone() ?? new GetBookmarksOptions();
+        var baseOpts = options?.Clone() ?? new GetTimelineOptions();
         var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersBookmarksResponse>(
+        return new Paginator<GetUsersTimelineResponse>(
             (token, ct) =>
             {
                 var pageOpts = baseOpts.Clone();
                 pageOpts.PaginationToken = token;
-                return GetBookmarksAsync(id, pageOpts, ct);
-            },
-            initialToken);
-    }
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<JsonElement> CreateBookmarkAsync(string id, CreateUsersBookmarkRequest body, CreateBookmarkOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new CreateBookmarkOptions();
-        
-        var path = "/2/users/{id}/bookmarks";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-        
-        
-        if (opts.IdempotencyKey is not null)
-        {
-            extraHeaders["Idempotency-Key"] = opts.IdempotencyKey!.ToString()!;
-        }
-        
-        
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<JsonElement>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<GetUsersBookmarksByFolderIdResponse> GetBookmarksByFolderIdAsync(string id, string folderId, GetBookmarksByFolderIdOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetBookmarksByFolderIdOptions();
-        
-        var path = "/2/users/{id}/bookmarks/folders/{folder_id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-        
-        path = path.Replace("{folder_id}", XClient.EncodePathSegment(folderId));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "pagination_token", opts.PaginationToken);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetUsersBookmarksByFolderIdResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-    
-    
-    
-
-    public Paginator<GetUsersBookmarksByFolderIdResponse> GetBookmarksByFolderIdPages(string id, string folderId, GetBookmarksByFolderIdOptions? options = null)
-    {
-        var baseOpts = options?.Clone() ?? new GetBookmarksByFolderIdOptions();
-        var initialToken = baseOpts.PaginationToken;
-        return new Paginator<GetUsersBookmarksByFolderIdResponse>(
-            (token, ct) =>
-            {
-                var pageOpts = baseOpts.Clone();
-                pageOpts.PaginationToken = token;
-                return GetBookmarksByFolderIdAsync(id, folderId, pageOpts, ct);
+                return GetTimelineAsync(id, pageOpts, ct);
             },
             initialToken);
     }

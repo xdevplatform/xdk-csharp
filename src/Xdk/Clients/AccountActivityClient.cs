@@ -165,49 +165,6 @@ public sealed class AccountActivityClient
 
 
     
-    public Task<GetAccountActivitySubscriptionCountResponse> GetSubscriptionCountAsync(CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/account_activity/subscriptions/count";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetAccountActivitySubscriptionCountResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<DeleteAccountActivitySubscriptionResponse> DeleteSubscriptionAsync(string webhookId, string userId, CancellationToken cancellationToken = default)
     {
         
@@ -235,6 +192,49 @@ public sealed class AccountActivityClient
         
         return _client.SendJsonAsync<DeleteAccountActivitySubscriptionResponse>(
             new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetAccountActivitySubscriptionCountResponse> GetSubscriptionCountAsync(CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/account_activity/subscriptions/count";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetAccountActivitySubscriptionCountResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
