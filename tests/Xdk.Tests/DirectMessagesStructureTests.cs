@@ -29,20 +29,20 @@ public class DirectMessagesStructureTests
 
         
         Assert.True(
+            methodNames.Contains("DmConversationsMediaDownloadAsync") || methodNames.Contains("DmConversationsMediaDownloadStream"),
+            "Expected DmConversationsMediaDownloadAsync or DmConversationsMediaDownloadStream on DirectMessagesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateByParticipantIdAsync") || methodNames.Contains("CreateByParticipantIdStream"),
+            "Expected CreateByParticipantIdAsync or CreateByParticipantIdStream on DirectMessagesClient");
+        
+        
+        Assert.True(
             methodNames.Contains("GetEventsAsync") || methodNames.Contains("GetEventsStream"),
             "Expected GetEventsAsync or GetEventsStream on DirectMessagesClient");
         
         Assert.Contains("GetEventsPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateByConversationIdAsync") || methodNames.Contains("CreateByConversationIdStream"),
-            "Expected CreateByConversationIdAsync or CreateByConversationIdStream on DirectMessagesClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DmConversationsMediaDownloadAsync") || methodNames.Contains("DmConversationsMediaDownloadStream"),
-            "Expected DmConversationsMediaDownloadAsync or DmConversationsMediaDownloadStream on DirectMessagesClient");
         
         
         Assert.True(
@@ -58,16 +58,6 @@ public class DirectMessagesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetEventsByIdAsync") || methodNames.Contains("GetEventsByIdStream"),
-            "Expected GetEventsByIdAsync or GetEventsByIdStream on DirectMessagesClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteEventsAsync") || methodNames.Contains("DeleteEventsStream"),
-            "Expected DeleteEventsAsync or DeleteEventsStream on DirectMessagesClient");
-        
-        
-        Assert.True(
             methodNames.Contains("GetEventsByConversationIdAsync") || methodNames.Contains("GetEventsByConversationIdStream"),
             "Expected GetEventsByConversationIdAsync or GetEventsByConversationIdStream on DirectMessagesClient");
         
@@ -75,8 +65,18 @@ public class DirectMessagesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("CreateByParticipantIdAsync") || methodNames.Contains("CreateByParticipantIdStream"),
-            "Expected CreateByParticipantIdAsync or CreateByParticipantIdStream on DirectMessagesClient");
+            methodNames.Contains("CreateByConversationIdAsync") || methodNames.Contains("CreateByConversationIdStream"),
+            "Expected CreateByConversationIdAsync or CreateByConversationIdStream on DirectMessagesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetEventsByIdAsync") || methodNames.Contains("GetEventsByIdStream"),
+            "Expected GetEventsByIdAsync or GetEventsByIdStream on DirectMessagesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteEventsAsync") || methodNames.Contains("DeleteEventsStream"),
+            "Expected DeleteEventsAsync or DeleteEventsStream on DirectMessagesClient");
         
         
     }

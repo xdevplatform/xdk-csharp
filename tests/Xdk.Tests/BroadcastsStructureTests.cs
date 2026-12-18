@@ -29,117 +29,8 @@ public class BroadcastsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("GetRegionAsync") || methodNames.Contains("GetRegionStream"),
-            "Expected GetRegionAsync or GetRegionStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetSourceStreamKeyAsync") || methodNames.Contains("GetSourceStreamKeyStream"),
-            "Expected GetSourceStreamKeyAsync or GetSourceStreamKeyStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetSourceAsync") || methodNames.Contains("GetSourceStream"),
-            "Expected GetSourceAsync or GetSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("UpdateSourceAsync") || methodNames.Contains("UpdateSourceStream"),
-            "Expected UpdateSourceAsync or UpdateSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteSourceAsync") || methodNames.Contains("DeleteSourceStream"),
-            "Expected DeleteSourceAsync or DeleteSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("UnmuteBroadcastChatUserAsync") || methodNames.Contains("UnmuteBroadcastChatUserStream"),
-            "Expected UnmuteBroadcastChatUserAsync or UnmuteBroadcastChatUserStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetUserBroadcastAsync") || methodNames.Contains("GetUserBroadcastStream"),
-            "Expected GetUserBroadcastAsync or GetUserBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteUserBroadcastAsync") || methodNames.Contains("DeleteUserBroadcastStream"),
-            "Expected DeleteUserBroadcastAsync or DeleteUserBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetUserSourceAsync") || methodNames.Contains("GetUserSourceStream"),
-            "Expected GetUserSourceAsync or GetUserSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("UpdateUserSourceAsync") || methodNames.Contains("UpdateUserSourceStream"),
-            "Expected UpdateUserSourceAsync or UpdateUserSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteUserSourceAsync") || methodNames.Contains("DeleteUserSourceStream"),
-            "Expected DeleteUserSourceAsync or DeleteUserSourceStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetChatModeratorsAsync") || methodNames.Contains("GetChatModeratorsStream"),
-            "Expected GetChatModeratorsAsync or GetChatModeratorsStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("AddChatModeratorAsync") || methodNames.Contains("AddChatModeratorStream"),
-            "Expected AddChatModeratorAsync or AddChatModeratorStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetBroadcastChatAsync") || methodNames.Contains("GetBroadcastChatStream"),
-            "Expected GetBroadcastChatAsync or GetBroadcastChatStream on BroadcastsClient");
-        
-        Assert.Contains("GetBroadcastChatPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("SendBroadcastChatAsync") || methodNames.Contains("SendBroadcastChatStream"),
-            "Expected SendBroadcastChatAsync or SendBroadcastChatStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("ListScheduledAsync") || methodNames.Contains("ListScheduledStream"),
-            "Expected ListScheduledAsync or ListScheduledStream on BroadcastsClient");
-        
-        Assert.Contains("ListScheduledPages", methodNames);
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateScheduledBroadcastAsync") || methodNames.Contains("CreateScheduledBroadcastStream"),
-            "Expected CreateScheduledBroadcastAsync or CreateScheduledBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetBroadcastAsync") || methodNames.Contains("GetBroadcastStream"),
-            "Expected GetBroadcastAsync or GetBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("UpdateBroadcastAsync") || methodNames.Contains("UpdateBroadcastStream"),
-            "Expected UpdateBroadcastAsync or UpdateBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("DeleteBroadcastAsync") || methodNames.Contains("DeleteBroadcastStream"),
-            "Expected DeleteBroadcastAsync or DeleteBroadcastStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("ListSourcesAsync") || methodNames.Contains("ListSourcesStream"),
-            "Expected ListSourcesAsync or ListSourcesStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateSourceAsync") || methodNames.Contains("CreateSourceStream"),
-            "Expected CreateSourceAsync or CreateSourceStream on BroadcastsClient");
+            methodNames.Contains("GoLiveScheduledBroadcastAsync") || methodNames.Contains("GoLiveScheduledBroadcastStream"),
+            "Expected GoLiveScheduledBroadcastAsync or GoLiveScheduledBroadcastStream on BroadcastsClient");
         
         
         Assert.True(
@@ -155,18 +46,25 @@ public class BroadcastsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("ListUserAsync") || methodNames.Contains("ListUserStream"),
-            "Expected ListUserAsync or ListUserStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateUserBroadcastAsync") || methodNames.Contains("CreateUserBroadcastStream"),
-            "Expected CreateUserBroadcastAsync or CreateUserBroadcastStream on BroadcastsClient");
+            methodNames.Contains("DeleteBroadcastChatMessageAsync") || methodNames.Contains("DeleteBroadcastChatMessageStream"),
+            "Expected DeleteBroadcastChatMessageAsync or DeleteBroadcastChatMessageStream on BroadcastsClient");
         
         
         Assert.True(
             methodNames.Contains("RemoveChatModeratorAsync") || methodNames.Contains("RemoveChatModeratorStream"),
             "Expected RemoveChatModeratorAsync or RemoveChatModeratorStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetBroadcastChatAsync") || methodNames.Contains("GetBroadcastChatStream"),
+            "Expected GetBroadcastChatAsync or GetBroadcastChatStream on BroadcastsClient");
+        
+        Assert.Contains("GetBroadcastChatPages", methodNames);
+        
+        
+        Assert.True(
+            methodNames.Contains("SendBroadcastChatAsync") || methodNames.Contains("SendBroadcastChatStream"),
+            "Expected SendBroadcastChatAsync or SendBroadcastChatStream on BroadcastsClient");
         
         
         Assert.True(
@@ -180,25 +78,28 @@ public class BroadcastsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("DeleteBroadcastChatMessageAsync") || methodNames.Contains("DeleteBroadcastChatMessageStream"),
-            "Expected DeleteBroadcastChatMessageAsync or DeleteBroadcastChatMessageStream on BroadcastsClient");
+            methodNames.Contains("UpdateBroadcastStateAsync") || methodNames.Contains("UpdateBroadcastStateStream"),
+            "Expected UpdateBroadcastStateAsync or UpdateBroadcastStateStream on BroadcastsClient");
         
         
         Assert.True(
-            methodNames.Contains("UnmuteChatUserAsync") || methodNames.Contains("UnmuteChatUserStream"),
-            "Expected UnmuteChatUserAsync or UnmuteChatUserStream on BroadcastsClient");
+            methodNames.Contains("ListUserAsync") || methodNames.Contains("ListUserStream"),
+            "Expected ListUserAsync or ListUserStream on BroadcastsClient");
         
         
         Assert.True(
-            methodNames.Contains("ListAsync") || methodNames.Contains("ListStream"),
-            "Expected ListAsync or ListStream on BroadcastsClient");
-        
-        Assert.Contains("ListPages", methodNames);
+            methodNames.Contains("CreateUserBroadcastAsync") || methodNames.Contains("CreateUserBroadcastStream"),
+            "Expected CreateUserBroadcastAsync or CreateUserBroadcastStream on BroadcastsClient");
         
         
         Assert.True(
-            methodNames.Contains("CreateBroadcastAsync") || methodNames.Contains("CreateBroadcastStream"),
-            "Expected CreateBroadcastAsync or CreateBroadcastStream on BroadcastsClient");
+            methodNames.Contains("ListSourcesAsync") || methodNames.Contains("ListSourcesStream"),
+            "Expected ListSourcesAsync or ListSourcesStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateSourceAsync") || methodNames.Contains("CreateSourceStream"),
+            "Expected CreateSourceAsync or CreateSourceStream on BroadcastsClient");
         
         
         Assert.True(
@@ -217,18 +118,95 @@ public class BroadcastsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("UpdateBroadcastStateAsync") || methodNames.Contains("UpdateBroadcastStateStream"),
-            "Expected UpdateBroadcastStateAsync or UpdateBroadcastStateStream on BroadcastsClient");
+            methodNames.Contains("GetSourceStreamKeyAsync") || methodNames.Contains("GetSourceStreamKeyStream"),
+            "Expected GetSourceStreamKeyAsync or GetSourceStreamKeyStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("ListAsync") || methodNames.Contains("ListStream"),
+            "Expected ListAsync or ListStream on BroadcastsClient");
+        
+        Assert.Contains("ListPages", methodNames);
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateBroadcastAsync") || methodNames.Contains("CreateBroadcastStream"),
+            "Expected CreateBroadcastAsync or CreateBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetBroadcastAsync") || methodNames.Contains("GetBroadcastStream"),
+            "Expected GetBroadcastAsync or GetBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UpdateBroadcastAsync") || methodNames.Contains("UpdateBroadcastStream"),
+            "Expected UpdateBroadcastAsync or UpdateBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteBroadcastAsync") || methodNames.Contains("DeleteBroadcastStream"),
+            "Expected DeleteBroadcastAsync or DeleteBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UpdateBroadcastCohostAsync") || methodNames.Contains("UpdateBroadcastCohostStream"),
+            "Expected UpdateBroadcastCohostAsync or UpdateBroadcastCohostStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("RemoveBroadcastCohostAsync") || methodNames.Contains("RemoveBroadcastCohostStream"),
+            "Expected RemoveBroadcastCohostAsync or RemoveBroadcastCohostStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetRegionAsync") || methodNames.Contains("GetRegionStream"),
+            "Expected GetRegionAsync or GetRegionStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetChatModeratorsAsync") || methodNames.Contains("GetChatModeratorsStream"),
+            "Expected GetChatModeratorsAsync or GetChatModeratorsStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("AddChatModeratorAsync") || methodNames.Contains("AddChatModeratorStream"),
+            "Expected AddChatModeratorAsync or AddChatModeratorStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UnmuteBroadcastChatUserAsync") || methodNames.Contains("UnmuteBroadcastChatUserStream"),
+            "Expected UnmuteBroadcastChatUserAsync or UnmuteBroadcastChatUserStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetSourceAsync") || methodNames.Contains("GetSourceStream"),
+            "Expected GetSourceAsync or GetSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UpdateSourceAsync") || methodNames.Contains("UpdateSourceStream"),
+            "Expected UpdateSourceAsync or UpdateSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteSourceAsync") || methodNames.Contains("DeleteSourceStream"),
+            "Expected DeleteSourceAsync or DeleteSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetBroadcastCohostsAsync") || methodNames.Contains("GetBroadcastCohostsStream"),
+            "Expected GetBroadcastCohostsAsync or GetBroadcastCohostsStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("InviteBroadcastCohostAsync") || methodNames.Contains("InviteBroadcastCohostStream"),
+            "Expected InviteBroadcastCohostAsync or InviteBroadcastCohostStream on BroadcastsClient");
         
         
         Assert.True(
             methodNames.Contains("UpdateUserBroadcastStateAsync") || methodNames.Contains("UpdateUserBroadcastStateStream"),
             "Expected UpdateUserBroadcastStateAsync or UpdateUserBroadcastStateStream on BroadcastsClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GoLiveScheduledBroadcastAsync") || methodNames.Contains("GoLiveScheduledBroadcastStream"),
-            "Expected GoLiveScheduledBroadcastAsync or GoLiveScheduledBroadcastStream on BroadcastsClient");
         
         
         Assert.True(
@@ -239,6 +217,48 @@ public class BroadcastsStructureTests
         Assert.True(
             methodNames.Contains("CreateUserSourceAsync") || methodNames.Contains("CreateUserSourceStream"),
             "Expected CreateUserSourceAsync or CreateUserSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UnmuteChatUserAsync") || methodNames.Contains("UnmuteChatUserStream"),
+            "Expected UnmuteChatUserAsync or UnmuteChatUserStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetUserSourceAsync") || methodNames.Contains("GetUserSourceStream"),
+            "Expected GetUserSourceAsync or GetUserSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("UpdateUserSourceAsync") || methodNames.Contains("UpdateUserSourceStream"),
+            "Expected UpdateUserSourceAsync or UpdateUserSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteUserSourceAsync") || methodNames.Contains("DeleteUserSourceStream"),
+            "Expected DeleteUserSourceAsync or DeleteUserSourceStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetUserBroadcastAsync") || methodNames.Contains("GetUserBroadcastStream"),
+            "Expected GetUserBroadcastAsync or GetUserBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("DeleteUserBroadcastAsync") || methodNames.Contains("DeleteUserBroadcastStream"),
+            "Expected DeleteUserBroadcastAsync or DeleteUserBroadcastStream on BroadcastsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("ListScheduledAsync") || methodNames.Contains("ListScheduledStream"),
+            "Expected ListScheduledAsync or ListScheduledStream on BroadcastsClient");
+        
+        Assert.Contains("ListScheduledPages", methodNames);
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateScheduledBroadcastAsync") || methodNames.Contains("CreateScheduledBroadcastStream"),
+            "Expected CreateScheduledBroadcastAsync or CreateScheduledBroadcastStream on BroadcastsClient");
         
         
     }

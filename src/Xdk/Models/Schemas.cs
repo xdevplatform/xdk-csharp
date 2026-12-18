@@ -2527,6 +2527,34 @@ public partial class BroadcastChatMute
 
 
 /// <summary>
+/// Model for BroadcastCohost
+/// </summary>
+public partial class BroadcastCohost
+{
+    /// <summary>Whether the co-host is on air. Before the broadcast starts, whether they go on air when it starts.</summary>
+
+    [JsonPropertyName("on_air")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? OnAir { get; set; }
+
+    /// <summary>`invited` until the user accepts the invite, then `accepted`. Only an accepted co-host can go on air.</summary>
+
+    [JsonPropertyName("state")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? State { get; set; }
+
+    /// <summary>The co-host's user ID.</summary>
+
+    [JsonPropertyName("user_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? UserId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for Call
 /// </summary>
 public partial class Call
@@ -12043,6 +12071,28 @@ public partial class GetBroadcastChatResponse
 
 
 /// <summary>
+/// Model for GetBroadcastCohostsResponse
+/// </summary>
+public partial class GetBroadcastCohostsResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<BroadcastCohost>? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonPropertyName("meta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GetBroadcastCohostsResponseMeta? Meta { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for GetBroadcastResponse
 /// </summary>
 public partial class GetBroadcastResponse
@@ -15737,6 +15787,56 @@ public partial class InvalidRuleProblem
 
 
 /// <summary>
+/// Model for InviteBroadcastCohostRequest
+/// </summary>
+public partial class InviteBroadcastCohostRequest
+{
+    /// <summary>The user to invite.</summary>
+
+    [JsonPropertyName("user_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? UserId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for InviteBroadcastCohostResponse
+/// </summary>
+public partial class InviteBroadcastCohostResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public InviteBroadcastCohostResponseData? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for InviteBroadcastCohostResponseData
+/// </summary>
+public partial class InviteBroadcastCohostResponseData
+{
+    /// <summary>Whether the user is invited.</summary>
+
+    [JsonPropertyName("invited")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Invited { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for JoinCallGuest
 /// </summary>
 public partial class JoinCallGuest
@@ -16162,6 +16262,92 @@ public partial class LikeWithPostAuthor
     [JsonPropertyName("tweet_author_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? TweetAuthorId { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for LinkCallCalendarRequest
+/// </summary>
+public partial class LinkCallCalendarRequest
+{
+    /// <summary>Calendar provider already connected in Grok: google or outlook.</summary>
+
+    [JsonPropertyName("provider")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Provider { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for LinkCallCalendarResponse
+/// </summary>
+public partial class LinkCallCalendarResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public LinkCallCalendarResponseData? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for LinkCallCalendarResponseData
+/// </summary>
+public partial class LinkCallCalendarResponseData
+{
+    /// <summary>Email address of the linked calendar account, when reported.</summary>
+
+    [JsonPropertyName("account_email")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AccountEmail { get; set; }
+
+    /// <summary>Opaque identifier for this linked calendar row, when reported.</summary>
+
+    [JsonPropertyName("link_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkId { get; set; }
+
+    /// <summary>When the calendar was linked (RFC 3339).</summary>
+
+    [JsonPropertyName("linked_at")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkedAt { get; set; }
+
+    /// <summary>Calendar provider that was linked: google or outlook.</summary>
+
+    [JsonPropertyName("provider")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Provider { get; set; }
+
+    /// <summary>Whether the linked calendar is read-only, when reported.</summary>
+
+    [JsonPropertyName("read_only")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ReadOnly { get; set; }
+
+    /// <summary>How the calendar was linked: grok or direct.</summary>
+
+    [JsonPropertyName("source")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Source { get; set; }
+
+    /// <summary>State of the link: linked or revoked.</summary>
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Status { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -20065,6 +20251,40 @@ public partial class RejectChatGroupJoinRequestsResponseData
 
 
 /// <summary>
+/// Model for RemoveBroadcastCohostResponse
+/// </summary>
+public partial class RemoveBroadcastCohostResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public RemoveBroadcastCohostResponseData? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for RemoveBroadcastCohostResponseData
+/// </summary>
+public partial class RemoveBroadcastCohostResponseData
+{
+    /// <summary>Whether the user is no longer a co-host.</summary>
+
+    [JsonPropertyName("deleted")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Deleted { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for RemoveChatGroupAdminsActionSignatures
 /// </summary>
 public partial class RemoveChatGroupAdminsActionSignatures
@@ -23582,6 +23802,56 @@ public partial class UpdateBotResponseData
     [JsonPropertyName("updated")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Updated { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UpdateBroadcastCohostRequest
+/// </summary>
+public partial class UpdateBroadcastCohostRequest
+{
+    /// <summary>`true` to put the co-host on air, `false` to take them off.</summary>
+
+    [JsonPropertyName("on_air")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? OnAir { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UpdateBroadcastCohostResponse
+/// </summary>
+public partial class UpdateBroadcastCohostResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public UpdateBroadcastCohostResponseData? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UpdateBroadcastCohostResponseData
+/// </summary>
+public partial class UpdateBroadcastCohostResponseData
+{
+    /// <summary>Whether the co-host is on air after the change.</summary>
+
+    [JsonPropertyName("on_air")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? OnAir { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -27591,6 +27861,22 @@ public partial class GetBroadcastChatResponseMeta
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? NextToken { get; set; }
 
+    /// <summary>Number of items in the data array.</summary>
+
+    [JsonPropertyName("result_count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ResultCount { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for GetBroadcastCohostsResponseMeta
+/// </summary>
+public partial class GetBroadcastCohostsResponseMeta
+{
     /// <summary>Number of items in the data array.</summary>
 
     [JsonPropertyName("result_count")]
