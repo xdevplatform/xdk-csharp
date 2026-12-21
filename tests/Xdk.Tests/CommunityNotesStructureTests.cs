@@ -29,20 +29,8 @@ public class CommunityNotesStructureTests
 
         
         Assert.True(
-            methodNames.Contains("SearchEligiblePostsAsync") || methodNames.Contains("SearchEligiblePostsStream"),
-            "Expected SearchEligiblePostsAsync or SearchEligiblePostsStream on CommunityNotesClient");
-        
-        Assert.Contains("SearchEligiblePostsPages", methodNames);
-        
-        
-        Assert.True(
             methodNames.Contains("EvaluateAsync") || methodNames.Contains("EvaluateStream"),
             "Expected EvaluateAsync or EvaluateStream on CommunityNotesClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetQuotaAsync") || methodNames.Contains("GetQuotaStream"),
-            "Expected GetQuotaAsync or GetQuotaStream on CommunityNotesClient");
         
         
         Assert.True(
@@ -53,13 +41,25 @@ public class CommunityNotesStructureTests
         
         
         Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on CommunityNotesClient");
+            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
+            "Expected DeleteAsync or DeleteStream on CommunityNotesClient");
         
         
         Assert.True(
-            methodNames.Contains("DeleteAsync") || methodNames.Contains("DeleteStream"),
-            "Expected DeleteAsync or DeleteStream on CommunityNotesClient");
+            methodNames.Contains("SearchEligiblePostsAsync") || methodNames.Contains("SearchEligiblePostsStream"),
+            "Expected SearchEligiblePostsAsync or SearchEligiblePostsStream on CommunityNotesClient");
+        
+        Assert.Contains("SearchEligiblePostsPages", methodNames);
+        
+        
+        Assert.True(
+            methodNames.Contains("GetQuotaAsync") || methodNames.Contains("GetQuotaStream"),
+            "Expected GetQuotaAsync or GetQuotaStream on CommunityNotesClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on CommunityNotesClient");
         
         
     }

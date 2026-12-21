@@ -55,122 +55,6 @@ public class CallsContractsTests : IClassFixture<CallsLoopbackFixture>
 
     
     [Fact]
-    public async Task Contract_RespondToScheduledCall()
-    {
-        
-        var mockJson = "{\"data\":{\"response\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"occurrence_start_time\":\"test_value\",\"response\":\"accepted\",\"scope\":\"all\"}";
-        var reqBody = JsonSerializer.Deserialize<RespondToScheduledCallRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Calls.RespondToScheduledCallAsync("test_id", reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/calls/scheduled/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_LeaveCall()
-    {
-        
-        var mockJson = "{\"data\":{\"left\":true}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"session_id\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<LeaveCallRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Calls.LeaveCallAsync("test_id", reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/calls/", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
     public async Task Contract_CreateCall()
     {
         
@@ -349,31 +233,24 @@ public class CallsContractsTests : IClassFixture<CallsLoopbackFixture>
     }
     
     [Fact]
-    public async Task Contract_ListScheduled()
+    public async Task Contract_LeaveCall()
     {
         
-        var mockJson = "{\"data\":[{\"calendar\":\"test_value\",\"call_id\":\"test_value\",\"description\":\"test_value\",\"end_time\":\"test_value\",\"id\":\"1234567890\",\"invitees\":[{\"id\":\"1234567890\",\"response\":\"test_value\"}],\"join_url\":\"test_value\",\"occurrence_start_time\":\"test_value\",\"organizer_id\":\"test_value\",\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"status\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        var mockJson = "{\"data\":{\"left\":true}}";
         _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
             200,
             mockJson));
         
 
         
+        
+        var reqMockJson = "{\"session_id\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<LeaveCallRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
 
         
-        
-        var options = new CallsClient.ListScheduledOptions();
-        options.Headers["X-Contract-Operation"] = "ListScheduled";
-        
-        
-        
-        options.StartTime = "opt_startTime";
-        
-        
-        
-        
-        options.EndTime = "opt_endTime";
-        
+
         
         
         
@@ -389,65 +266,7 @@ public class CallsContractsTests : IClassFixture<CallsLoopbackFixture>
         
 
         
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Calls.ListScheduledAsync(options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/calls/scheduled", captured.Path);
-        
-        Assert.Equal("ListScheduled", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_ScheduleCall()
-    {
-        
-        var mockJson = "{\"data\":{\"calendar\":\"test_value\",\"call_id\":\"test_value\",\"description\":\"test_value\",\"end_time\":\"test_value\",\"id\":\"1234567890\",\"invitees\":[{\"id\":\"1234567890\"}],\"join_url\":\"test_value\",\"occurrence_start_time\":\"test_value\",\"organizer_id\":\"test_value\",\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"status\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            201,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"description\":\"test_value\",\"duration_minutes\":1,\"invitee_ids\":[\"test_value\"],\"notify_invitees\":true,\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}";
-        var reqBody = JsonSerializer.Deserialize<ScheduleCallRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Calls.ScheduleCallAsync(reqBody);
+        var result = await _client.Calls.LeaveCallAsync("test_id", reqBody);
         object? boxed = result;
         Assert.NotNull(boxed);
         var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
@@ -457,60 +276,7 @@ public class CallsContractsTests : IClassFixture<CallsLoopbackFixture>
         var captured = _server.LastRequest;
         Assert.NotNull(captured);
         Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/calls/scheduled", captured.Path);
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-        Assert.NotEmpty(captured.BodyBytes);
-        
-        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
-        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_LinkCallCalendar()
-    {
-        
-        var mockJson = "{\"data\":{\"account_email\":\"test_value\",\"link_id\":\"test_value\",\"linked_at\":\"2025-01-15T12:00:00.000Z\",\"provider\":\"test_value\",\"read_only\":true,\"source\":\"test_value\",\"status\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-        
-        var reqMockJson = "{\"provider\":\"google\"}";
-        var reqBody = JsonSerializer.Deserialize<LinkCallCalendarRequest>(reqMockJson, _client.JsonOptions)!;
-        
-        
-
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.Calls.LinkCallCalendarAsync(reqBody);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("POST", captured!.Method);
-        Assert.Contains("/2/calls/calendar/link", captured.Path);
+        Assert.Contains("/2/calls/", captured.Path);
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
@@ -714,6 +480,240 @@ public class CallsContractsTests : IClassFixture<CallsLoopbackFixture>
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_LinkCallCalendar()
+    {
+        
+        var mockJson = "{\"data\":{\"account_email\":\"test_value\",\"link_id\":\"test_value\",\"linked_at\":\"2025-01-15T12:00:00.000Z\",\"provider\":\"test_value\",\"read_only\":true,\"source\":\"test_value\",\"status\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"provider\":\"google\"}";
+        var reqBody = JsonSerializer.Deserialize<LinkCallCalendarRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Calls.LinkCallCalendarAsync(reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/calls/calendar/link", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_RespondToScheduledCall()
+    {
+        
+        var mockJson = "{\"data\":{\"response\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"occurrence_start_time\":\"test_value\",\"response\":\"accepted\",\"scope\":\"all\"}";
+        var reqBody = JsonSerializer.Deserialize<RespondToScheduledCallRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Calls.RespondToScheduledCallAsync("test_id", reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/calls/scheduled/", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_ListScheduled()
+    {
+        
+        var mockJson = "{\"data\":[{\"calendar\":\"test_value\",\"call_id\":\"test_value\",\"description\":\"test_value\",\"end_time\":\"test_value\",\"id\":\"1234567890\",\"invitees\":[{\"id\":\"1234567890\",\"response\":\"test_value\"}],\"join_url\":\"test_value\",\"occurrence_start_time\":\"test_value\",\"organizer_id\":\"test_value\",\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"status\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}],\"includes\":{\"calls\":[{\"id\":\"1234567890\"}],\"media\":[{}],\"places\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"polls\":[{\"id\":\"1234567890\"}],\"posts\":[{\"id\":\"1234567890\",\"text\":\"Hello from XDK!\",\"username\":\"XDevelopers\"}],\"topics\":[{\"id\":\"1234567890\",\"name\":\"test_value\"}],\"users\":[{\"id\":\"1234567890\",\"name\":\"test_value\",\"username\":\"XDevelopers\"}]},\"meta\":{\"result_count\":1}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new CallsClient.ListScheduledOptions();
+        options.Headers["X-Contract-Operation"] = "ListScheduled";
+        
+        
+        
+        options.StartTime = "opt_startTime";
+        
+        
+        
+        
+        options.EndTime = "opt_endTime";
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Calls.ListScheduledAsync(options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/calls/scheduled", captured.Path);
+        
+        Assert.Equal("ListScheduled", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
+    public async Task Contract_ScheduleCall()
+    {
+        
+        var mockJson = "{\"data\":{\"calendar\":\"test_value\",\"call_id\":\"test_value\",\"description\":\"test_value\",\"end_time\":\"test_value\",\"id\":\"1234567890\",\"invitees\":[{\"id\":\"1234567890\"}],\"join_url\":\"test_value\",\"occurrence_start_time\":\"test_value\",\"organizer_id\":\"test_value\",\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"status\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            201,
+            mockJson));
+        
+
+        
+        
+        var reqMockJson = "{\"description\":\"test_value\",\"duration_minutes\":1,\"invitee_ids\":[\"test_value\"],\"notify_invitees\":true,\"recurrence\":\"test_value\",\"start_time\":\"test_value\",\"time_zone\":\"test_value\",\"title\":\"test_value\"}";
+        var reqBody = JsonSerializer.Deserialize<ScheduleCallRequest>(reqMockJson, _client.JsonOptions)!;
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.Calls.ScheduleCallAsync(reqBody);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("POST", captured!.Method);
+        Assert.Contains("/2/calls/scheduled", captured.Path);
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+        Assert.NotEmpty(captured.BodyBytes);
+        
+        using var parsedReq = JsonDocument.Parse(captured.BodyBytes);
+        Assert.NotEqual(JsonValueKind.Undefined, parsedReq.RootElement.ValueKind);
         
         
     }

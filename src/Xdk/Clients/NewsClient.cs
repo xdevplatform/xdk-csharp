@@ -42,31 +42,6 @@ public sealed class NewsClient
 
 
 
-    public sealed class GetOptions
-    {
-        
-        
-        public List<string>? NewsFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetOptions Clone()
-        {
-            var copy = (GetOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class SearchOptions
     {
         
@@ -100,59 +75,29 @@ public sealed class NewsClient
 
 
 
-
-
-
-
-
-
-
-
-    
-    public Task<GetNewsResponse> GetAsync(string id, GetOptions? options = null, CancellationToken cancellationToken = default)
+    public sealed class GetOptions
     {
         
-        var opts = options ?? new GetOptions();
         
-        var path = "/2/news/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        public List<string>? NewsFields { get; set; }
         
         
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "news.fields", opts.NewsFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetNewsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public GetOptions Clone()
+        {
+            var copy = (GetOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
 
-    
-    
+
+
+
+
 
 
 
@@ -208,6 +153,61 @@ public sealed class NewsClient
 
         
         return _client.SendJsonAsync<SearchNewsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetNewsResponse> GetAsync(string id, GetOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetOptions();
+        
+        var path = "/2/news/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "news.fields", opts.NewsFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken", "BearerToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetNewsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

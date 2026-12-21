@@ -46,14 +46,6 @@ public sealed class CallsClient
 
 
 
-
-
-
-
-
-
-
-
     public sealed class GetCallOptions
     {
         
@@ -76,59 +68,6 @@ public sealed class CallsClient
         public GetCallOptions Clone()
         {
             var copy = (GetCallOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-    public sealed class ListScheduledOptions
-    {
-        
-        
-        public string? StartTime { get; set; }
-        
-        
-        
-        public string? EndTime { get; set; }
-        
-        
-        
-        public int? MaxResults { get; set; }
-        
-        
-        
-        public List<string>? ScheduledCallFields { get; set; }
-        
-        
-        
-        public List<string>? Expansions { get; set; }
-        
-        
-        
-        public List<string>? CallFields { get; set; }
-        
-        
-        
-        public List<string>? UserFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public ListScheduledOptions Clone()
-        {
-            var copy = (ListScheduledOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -230,43 +169,48 @@ public sealed class CallsClient
 
 
 
-    
-    public Task<RespondToScheduledCallResponse> RespondToScheduledCallAsync(string id, RespondToScheduledCallRequest body, CancellationToken cancellationToken = default)
+    public sealed class ListScheduledOptions
     {
         
-        var path = "/2/calls/scheduled/{id}/rsvp";
+        
+        public string? StartTime { get; set; }
         
         
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        public string? EndTime { get; set; }
         
         
+        
+        public int? MaxResults { get; set; }
+        
+        
+        
+        public List<string>? ScheduledCallFields { get; set; }
+        
+        
+        
+        public List<string>? Expansions { get; set; }
+        
+        
+        
+        public List<string>? CallFields { get; set; }
+        
+        
+        
+        public List<string>? UserFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
 
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<RespondToScheduledCallResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
+        public ListScheduledOptions Clone()
+        {
+            var copy = (ListScheduledOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
     }
-    
-
-    
-    
 
 
 
@@ -276,44 +220,6 @@ public sealed class CallsClient
 
 
 
-
-    
-    public Task<LeaveCallResponse> LeaveCallAsync(string id, LeaveCallRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/calls/{id}/leave";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<LeaveCallResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
 
 
 
@@ -482,97 +388,14 @@ public sealed class CallsClient
 
 
     
-    public Task<ListScheduledCallsResponse> ListScheduledAsync(ListScheduledOptions? options = null, CancellationToken cancellationToken = default)
+    public Task<LeaveCallResponse> LeaveCallAsync(string id, LeaveCallRequest body, CancellationToken cancellationToken = default)
     {
         
-        var opts = options ?? new ListScheduledOptions();
-        
-        var path = "/2/calls/scheduled";
-        
-
-        var queryParams = new Dictionary<string, string>();
+        var path = "/2/calls/{id}/leave";
         
         
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
         
-        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "scheduled_call.fields", opts.ScheduledCallFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "call.fields", opts.CallFields);
-        
-        
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<ListScheduledCallsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<ScheduleCallResponse> ScheduleCallAsync(ScheduleCallRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/calls/scheduled";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -581,55 +404,12 @@ public sealed class CallsClient
         var extraHeaders = new Dictionary<string, string>();
         
 
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "BearerToken" };
         object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<ScheduleCallResponse>(
-            new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<LinkCallCalendarResponse> LinkCallCalendarAsync(LinkCallCalendarRequest body, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/calls/calendar/link";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
-        object? requestBody = body;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<LinkCallCalendarResponse>(
+        return _client.SendJsonAsync<LeaveCallResponse>(
             new HttpMethod("POST"),
             path,
             queryParams,
@@ -818,6 +598,226 @@ public sealed class CallsClient
         
         return _client.SendJsonAsync<CancelScheduledCallResponse>(
             new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<LinkCallCalendarResponse> LinkCallCalendarAsync(LinkCallCalendarRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/calls/calendar/link";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<LinkCallCalendarResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<RespondToScheduledCallResponse> RespondToScheduledCallAsync(string id, RespondToScheduledCallRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/calls/scheduled/{id}/rsvp";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<RespondToScheduledCallResponse>(
+            new HttpMethod("POST"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<ListScheduledCallsResponse> ListScheduledAsync(ListScheduledOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new ListScheduledOptions();
+        
+        var path = "/2/calls/scheduled";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "start_time", opts.StartTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "end_time", opts.EndTime);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "max_results", opts.MaxResults);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "scheduled_call.fields", opts.ScheduledCallFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "expansions", opts.Expansions);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "call.fields", opts.CallFields);
+        
+        
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "user.fields", opts.UserFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ListScheduledCallsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<ScheduleCallResponse> ScheduleCallAsync(ScheduleCallRequest body, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/calls/scheduled";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = body;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<ScheduleCallResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,

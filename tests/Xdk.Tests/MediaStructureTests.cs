@@ -29,6 +29,11 @@ public class MediaStructureTests
 
         
         Assert.True(
+            methodNames.Contains("AppendUploadAsync") || methodNames.Contains("AppendUploadStream"),
+            "Expected AppendUploadAsync or AppendUploadStream on MediaClient");
+        
+        
+        Assert.True(
             methodNames.Contains("UpdateInLibraryAsync") || methodNames.Contains("UpdateInLibraryStream"),
             "Expected UpdateInLibraryAsync or UpdateInLibraryStream on MediaClient");
         
@@ -39,13 +44,13 @@ public class MediaStructureTests
         
         
         Assert.True(
-            methodNames.Contains("InitializeUploadAsync") || methodNames.Contains("InitializeUploadStream"),
-            "Expected InitializeUploadAsync or InitializeUploadStream on MediaClient");
+            methodNames.Contains("GetByKeyAsync") || methodNames.Contains("GetByKeyStream"),
+            "Expected GetByKeyAsync or GetByKeyStream on MediaClient");
         
         
         Assert.True(
-            methodNames.Contains("FinalizeUploadAsync") || methodNames.Contains("FinalizeUploadStream"),
-            "Expected FinalizeUploadAsync or FinalizeUploadStream on MediaClient");
+            methodNames.Contains("InitializeUploadAsync") || methodNames.Contains("InitializeUploadStream"),
+            "Expected InitializeUploadAsync or InitializeUploadStream on MediaClient");
         
         
         Assert.True(
@@ -54,23 +59,28 @@ public class MediaStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetAmplifyProgramPostsAsync") || methodNames.Contains("GetAmplifyProgramPostsStream"),
-            "Expected GetAmplifyProgramPostsAsync or GetAmplifyProgramPostsStream on MediaClient");
+            methodNames.Contains("FinalizeUploadAsync") || methodNames.Contains("FinalizeUploadStream"),
+            "Expected FinalizeUploadAsync or FinalizeUploadStream on MediaClient");
         
         
         Assert.True(
-            methodNames.Contains("AppendUploadAsync") || methodNames.Contains("AppendUploadStream"),
-            "Expected AppendUploadAsync or AppendUploadStream on MediaClient");
+            methodNames.Contains("GetByKeysAsync") || methodNames.Contains("GetByKeysStream"),
+            "Expected GetByKeysAsync or GetByKeysStream on MediaClient");
         
         
         Assert.True(
-            methodNames.Contains("CreateSubtitlesAsync") || methodNames.Contains("CreateSubtitlesStream"),
-            "Expected CreateSubtitlesAsync or CreateSubtitlesStream on MediaClient");
+            methodNames.Contains("AddToLibraryAsync") || methodNames.Contains("AddToLibraryStream"),
+            "Expected AddToLibraryAsync or AddToLibraryStream on MediaClient");
         
         
         Assert.True(
-            methodNames.Contains("DeleteSubtitlesAsync") || methodNames.Contains("DeleteSubtitlesStream"),
-            "Expected DeleteSubtitlesAsync or DeleteSubtitlesStream on MediaClient");
+            methodNames.Contains("GetLibraryCategoriesAsync") || methodNames.Contains("GetLibraryCategoriesStream"),
+            "Expected GetLibraryCategoriesAsync or GetLibraryCategoriesStream on MediaClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateMetadataAsync") || methodNames.Contains("CreateMetadataStream"),
+            "Expected CreateMetadataAsync or CreateMetadataStream on MediaClient");
         
         
         Assert.True(
@@ -84,13 +94,18 @@ public class MediaStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetLibraryCategoriesAsync") || methodNames.Contains("GetLibraryCategoriesStream"),
-            "Expected GetLibraryCategoriesAsync or GetLibraryCategoriesStream on MediaClient");
+            methodNames.Contains("CreateSubtitlesAsync") || methodNames.Contains("CreateSubtitlesStream"),
+            "Expected CreateSubtitlesAsync or CreateSubtitlesStream on MediaClient");
         
         
         Assert.True(
-            methodNames.Contains("GetByKeyAsync") || methodNames.Contains("GetByKeyStream"),
-            "Expected GetByKeyAsync or GetByKeyStream on MediaClient");
+            methodNames.Contains("DeleteSubtitlesAsync") || methodNames.Contains("DeleteSubtitlesStream"),
+            "Expected DeleteSubtitlesAsync or DeleteSubtitlesStream on MediaClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetAmplifyProgramPostsAsync") || methodNames.Contains("GetAmplifyProgramPostsStream"),
+            "Expected GetAmplifyProgramPostsAsync or GetAmplifyProgramPostsStream on MediaClient");
         
         
         Assert.True(
@@ -99,28 +114,13 @@ public class MediaStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetAnalyticsAsync") || methodNames.Contains("GetAnalyticsStream"),
-            "Expected GetAnalyticsAsync or GetAnalyticsStream on MediaClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetByKeysAsync") || methodNames.Contains("GetByKeysStream"),
-            "Expected GetByKeysAsync or GetByKeysStream on MediaClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateMetadataAsync") || methodNames.Contains("CreateMetadataStream"),
-            "Expected CreateMetadataAsync or CreateMetadataStream on MediaClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("AddToLibraryAsync") || methodNames.Contains("AddToLibraryStream"),
-            "Expected AddToLibraryAsync or AddToLibraryStream on MediaClient");
-        
-        
-        Assert.True(
             methodNames.Contains("AddPostToAmplifyProgramsAsync") || methodNames.Contains("AddPostToAmplifyProgramsStream"),
             "Expected AddPostToAmplifyProgramsAsync or AddPostToAmplifyProgramsStream on MediaClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetAnalyticsAsync") || methodNames.Contains("GetAnalyticsStream"),
+            "Expected GetAnalyticsAsync or GetAnalyticsStream on MediaClient");
         
         
     }
