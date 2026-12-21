@@ -29,18 +29,18 @@ public class CallsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("CreateCallAsync") || methodNames.Contains("CreateCallStream"),
-            "Expected CreateCallAsync or CreateCallStream on CallsClient");
-        
-        
-        Assert.True(
             methodNames.Contains("GetCallAsync") || methodNames.Contains("GetCallStream"),
             "Expected GetCallAsync or GetCallStream on CallsClient");
         
         
         Assert.True(
-            methodNames.Contains("JoinCallAsync") || methodNames.Contains("JoinCallStream"),
-            "Expected JoinCallAsync or JoinCallStream on CallsClient");
+            methodNames.Contains("ListScheduledAsync") || methodNames.Contains("ListScheduledStream"),
+            "Expected ListScheduledAsync or ListScheduledStream on CallsClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("ScheduleCallAsync") || methodNames.Contains("ScheduleCallStream"),
+            "Expected ScheduleCallAsync or ScheduleCallStream on CallsClient");
         
         
         Assert.True(
@@ -64,8 +64,8 @@ public class CallsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("LinkCallCalendarAsync") || methodNames.Contains("LinkCallCalendarStream"),
-            "Expected LinkCallCalendarAsync or LinkCallCalendarStream on CallsClient");
+            methodNames.Contains("JoinCallAsync") || methodNames.Contains("JoinCallStream"),
+            "Expected JoinCallAsync or JoinCallStream on CallsClient");
         
         
         Assert.True(
@@ -74,13 +74,13 @@ public class CallsStructureTests
         
         
         Assert.True(
-            methodNames.Contains("ListScheduledAsync") || methodNames.Contains("ListScheduledStream"),
-            "Expected ListScheduledAsync or ListScheduledStream on CallsClient");
+            methodNames.Contains("LinkCallCalendarAsync") || methodNames.Contains("LinkCallCalendarStream"),
+            "Expected LinkCallCalendarAsync or LinkCallCalendarStream on CallsClient");
         
         
         Assert.True(
-            methodNames.Contains("ScheduleCallAsync") || methodNames.Contains("ScheduleCallStream"),
-            "Expected ScheduleCallAsync or ScheduleCallStream on CallsClient");
+            methodNames.Contains("CreateCallAsync") || methodNames.Contains("CreateCallStream"),
+            "Expected CreateCallAsync or CreateCallStream on CallsClient");
         
         
     }

@@ -29,13 +29,13 @@ public class NewsStructureTests
 
         
         Assert.True(
-            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
-            "Expected SearchAsync or SearchStream on NewsClient");
+            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
+            "Expected GetAsync or GetStream on NewsClient");
         
         
         Assert.True(
-            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
-            "Expected GetAsync or GetStream on NewsClient");
+            methodNames.Contains("SearchAsync") || methodNames.Contains("SearchStream"),
+            "Expected SearchAsync or SearchStream on NewsClient");
         
         
     }

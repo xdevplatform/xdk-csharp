@@ -29,6 +29,21 @@ public class WebhooksStructureTests
 
         
         Assert.True(
+            methodNames.Contains("CreateWebhookReplayJobAsync") || methodNames.Contains("CreateWebhookReplayJobStream"),
+            "Expected CreateWebhookReplayJobAsync or CreateWebhookReplayJobStream on WebhooksClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
+            "Expected GetAsync or GetStream on WebhooksClient");
+        
+        
+        Assert.True(
+            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
+            "Expected CreateAsync or CreateStream on WebhooksClient");
+        
+        
+        Assert.True(
             methodNames.Contains("CreateStreamLinkAsync") || methodNames.Contains("CreateStreamLinkStream"),
             "Expected CreateStreamLinkAsync or CreateStreamLinkStream on WebhooksClient");
         
@@ -36,16 +51,6 @@ public class WebhooksStructureTests
         Assert.True(
             methodNames.Contains("DeleteStreamLinkAsync") || methodNames.Contains("DeleteStreamLinkStream"),
             "Expected DeleteStreamLinkAsync or DeleteStreamLinkStream on WebhooksClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateWebhookReplayJobAsync") || methodNames.Contains("CreateWebhookReplayJobStream"),
-            "Expected CreateWebhookReplayJobAsync or CreateWebhookReplayJobStream on WebhooksClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("GetStreamLinksAsync") || methodNames.Contains("GetStreamLinksStream"),
-            "Expected GetStreamLinksAsync or GetStreamLinksStream on WebhooksClient");
         
         
         Assert.True(
@@ -59,13 +64,8 @@ public class WebhooksStructureTests
         
         
         Assert.True(
-            methodNames.Contains("GetAsync") || methodNames.Contains("GetStream"),
-            "Expected GetAsync or GetStream on WebhooksClient");
-        
-        
-        Assert.True(
-            methodNames.Contains("CreateAsync") || methodNames.Contains("CreateStream"),
-            "Expected CreateAsync or CreateStream on WebhooksClient");
+            methodNames.Contains("GetStreamLinksAsync") || methodNames.Contains("GetStreamLinksStream"),
+            "Expected GetStreamLinksAsync or GetStreamLinksStream on WebhooksClient");
         
         
     }

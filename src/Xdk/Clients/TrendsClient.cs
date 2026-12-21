@@ -71,31 +71,6 @@ public sealed class TrendsClient
 
 
 
-    public sealed class GetPersonalizedOptions
-    {
-        
-        
-        public List<string>? PersonalizedTrendFields { get; set; }
-        
-        
-        
-        
-        public Dictionary<string, string> Headers { get; set; } = new();
-
-        public GetPersonalizedOptions Clone()
-        {
-            var copy = (GetPersonalizedOptions)MemberwiseClone();
-            copy.Headers = new Dictionary<string, string>(Headers);
-            return copy;
-        }
-    }
-
-
-
-
-
-
-
     public sealed class GetLocationsOptions
     {
         
@@ -110,6 +85,31 @@ public sealed class TrendsClient
         public GetLocationsOptions Clone()
         {
             var copy = (GetLocationsOptions)MemberwiseClone();
+            copy.Headers = new Dictionary<string, string>(Headers);
+            return copy;
+        }
+    }
+
+
+
+
+
+
+
+    public sealed class GetPersonalizedOptions
+    {
+        
+        
+        public List<string>? PersonalizedTrendFields { get; set; }
+        
+        
+        
+        
+        public Dictionary<string, string> Headers { get; set; } = new();
+
+        public GetPersonalizedOptions Clone()
+        {
+            var copy = (GetPersonalizedOptions)MemberwiseClone();
             copy.Headers = new Dictionary<string, string>(Headers);
             return copy;
         }
@@ -191,57 +191,6 @@ public sealed class TrendsClient
 
 
     
-    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        
-        var opts = options ?? new GetPersonalizedOptions();
-        
-        var path = "/2/users/personalized_trends";
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-        
-        
-        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
-        
-        
-        
-
-        var extraHeaders = new Dictionary<string, string>(opts.Headers);
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
-            new HttpMethod("GET"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
     public Task<GetTrendsLocationsResponse> GetLocationsAsync(GetLocationsOptions? options = null, CancellationToken cancellationToken = default)
     {
         
@@ -268,6 +217,57 @@ public sealed class TrendsClient
 
         
         return _client.SendJsonAsync<GetTrendsLocationsResponse>(
+            new HttpMethod("GET"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+    
+    public Task<GetTrendsPersonalizedTrendsResponse> GetPersonalizedAsync(GetPersonalizedOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        
+        var opts = options ?? new GetPersonalizedOptions();
+        
+        var path = "/2/users/personalized_trends";
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+        
+        
+        XClient.AddQueryParam(queryParams, "personalized_trend.fields", opts.PersonalizedTrendFields);
+        
+        
+        
+
+        var extraHeaders = new Dictionary<string, string>(opts.Headers);
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<GetTrendsPersonalizedTrendsResponse>(
             new HttpMethod("GET"),
             path,
             queryParams,

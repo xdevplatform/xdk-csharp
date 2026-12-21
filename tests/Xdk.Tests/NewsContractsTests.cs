@@ -55,6 +55,66 @@ public class NewsContractsTests : IClassFixture<NewsLoopbackFixture>
 
     
     [Fact]
+    public async Task Contract_Get()
+    {
+        
+        var mockJson = "{\"data\":{\"category\":\"test_value\",\"cluster_posts_results\":[{\"post_id\":\"test_value\"}],\"contexts\":{},\"disclaimer\":\"test_value\",\"hook\":\"test_value\",\"id\":\"1234567890\",\"keywords\":{},\"name\":\"test_value\",\"summary\":\"test_value\",\"updated_at\":\"test_value\"}}";
+        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
+            200,
+            mockJson));
+        
+
+        
+
+        
+        
+        var options = new NewsClient.GetOptions();
+        options.Headers["X-Contract-Operation"] = "Get";
+        
+        
+        
+        options.NewsFields = new List<string> { "id", "created_at" };
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        var result = await _client.News.GetAsync("test_id", options);
+        object? boxed = result;
+        Assert.NotNull(boxed);
+        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
+        Assert.False(string.IsNullOrEmpty(roundTripJson));
+        
+
+        var captured = _server.LastRequest;
+        Assert.NotNull(captured);
+        Assert.Equal("GET", captured!.Method);
+        Assert.Contains("/2/news/", captured.Path);
+        
+        Assert.Equal("Get", captured.FirstHeader("X-Contract-Operation"));
+        
+        
+        Assert.NotNull(captured.FirstHeader("Authorization"));
+        
+        
+    }
+    
+    [Fact]
     public async Task Contract_Search()
     {
         
@@ -114,66 +174,6 @@ public class NewsContractsTests : IClassFixture<NewsLoopbackFixture>
         Assert.Contains("/2/news/search", captured.Path);
         
         Assert.Equal("Search", captured.FirstHeader("X-Contract-Operation"));
-        
-        
-        Assert.NotNull(captured.FirstHeader("Authorization"));
-        
-        
-    }
-    
-    [Fact]
-    public async Task Contract_Get()
-    {
-        
-        var mockJson = "{\"data\":{\"category\":\"test_value\",\"cluster_posts_results\":[{\"post_id\":\"test_value\"}],\"contexts\":{},\"disclaimer\":\"test_value\",\"hook\":\"test_value\",\"id\":\"1234567890\",\"keywords\":{},\"name\":\"test_value\",\"summary\":\"test_value\",\"updated_at\":\"test_value\"}}";
-        _server.SetResponder(_ => MockXApiServer.MockResponse.Json(
-            200,
-            mockJson));
-        
-
-        
-
-        
-        
-        var options = new NewsClient.GetOptions();
-        options.Headers["X-Contract-Operation"] = "Get";
-        
-        
-        
-        options.NewsFields = new List<string> { "id", "created_at" };
-        
-        
-        
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
-        
-        var result = await _client.News.GetAsync("test_id", options);
-        object? boxed = result;
-        Assert.NotNull(boxed);
-        var roundTripJson = JsonSerializer.Serialize(result, _client.JsonOptions);
-        Assert.False(string.IsNullOrEmpty(roundTripJson));
-        
-
-        var captured = _server.LastRequest;
-        Assert.NotNull(captured);
-        Assert.Equal("GET", captured!.Method);
-        Assert.Contains("/2/news/", captured.Path);
-        
-        Assert.Equal("Get", captured.FirstHeader("X-Contract-Operation"));
         
         
         Assert.NotNull(captured.FirstHeader("Authorization"));
