@@ -16339,6 +16339,12 @@ public partial class LinkCallCalendarResponseData
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? AccountEmail { get; set; }
 
+    /// <summary>Whether events from this linked calendar are excluded from availability checks, when reported.</summary>
+
+    [JsonPropertyName("exclude_from_busy")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ExcludeFromBusy { get; set; }
+
     /// <summary>Opaque identifier for this linked calendar row, when reported.</summary>
 
     [JsonPropertyName("link_id")]
@@ -16374,6 +16380,12 @@ public partial class LinkCallCalendarResponseData
     [JsonPropertyName("status")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Status { get; set; }
+
+    /// <summary>Whether this linked calendar is the write-back target for scheduled calls, when reported.</summary>
+
+    [JsonPropertyName("write_target")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? WriteTarget { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -16442,6 +16454,92 @@ public partial class ListBroadcastsResponse
     [JsonPropertyName("meta")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ListBroadcastsResponseMeta? Meta { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for ListCallCalendarsResponse
+/// </summary>
+public partial class ListCallCalendarsResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<ListCallCalendarsResponseData>? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonPropertyName("meta")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ListCallCalendarsResponseMeta? Meta { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for ListCallCalendarsResponseData
+/// </summary>
+public partial class ListCallCalendarsResponseData
+{
+    /// <summary>Email address of the linked calendar account, when reported.</summary>
+
+    [JsonPropertyName("account_email")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? AccountEmail { get; set; }
+
+    /// <summary>Whether events from this linked calendar are excluded from availability checks, when reported.</summary>
+
+    [JsonPropertyName("exclude_from_busy")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ExcludeFromBusy { get; set; }
+
+    /// <summary>Opaque identifier for this linked calendar row, when reported.</summary>
+
+    [JsonPropertyName("link_id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkId { get; set; }
+
+    /// <summary>When the calendar was linked (RFC 3339).</summary>
+
+    [JsonPropertyName("linked_at")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LinkedAt { get; set; }
+
+    /// <summary>Calendar provider that was linked: google or outlook.</summary>
+
+    [JsonPropertyName("provider")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Provider { get; set; }
+
+    /// <summary>Whether the linked calendar is read-only, when reported.</summary>
+
+    [JsonPropertyName("read_only")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? ReadOnly { get; set; }
+
+    /// <summary>How the calendar was linked: grok or direct.</summary>
+
+    [JsonPropertyName("source")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Source { get; set; }
+
+    /// <summary>State of the link: linked or revoked.</summary>
+
+    [JsonPropertyName("status")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Status { get; set; }
+
+    /// <summary>Whether this linked calendar is the write-back target for scheduled calls, when reported.</summary>
+
+    [JsonPropertyName("write_target")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? WriteTarget { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -23221,6 +23319,40 @@ public partial class UnlikePostResponseData
 
 
 /// <summary>
+/// Model for UnlinkCallCalendarResponse
+/// </summary>
+public partial class UnlinkCallCalendarResponse
+{
+    [JsonPropertyName("data")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public UnlinkCallCalendarResponseData? Data { get; set; }
+
+    [JsonPropertyName("errors")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<JsonElement>? Errors { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for UnlinkCallCalendarResponseData
+/// </summary>
+public partial class UnlinkCallCalendarResponseData
+{
+    /// <summary>Whether the calendar link was unlinked.</summary>
+
+    [JsonPropertyName("unlinked")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Unlinked { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
 /// Model for UnmuteBroadcastChatUserResponse
 /// </summary>
 public partial class UnmuteBroadcastChatUserResponse
@@ -29205,6 +29337,22 @@ public partial class ListBroadcastsResponseMeta
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? NextToken { get; set; }
 
+    /// <summary>Number of items in the data array.</summary>
+
+    [JsonPropertyName("result_count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? ResultCount { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? AdditionalProperties { get; set; }
+}
+
+
+/// <summary>
+/// Model for ListCallCalendarsResponseMeta
+/// </summary>
+public partial class ListCallCalendarsResponseMeta
+{
     /// <summary>Number of items in the data array.</summary>
 
     [JsonPropertyName("result_count")]

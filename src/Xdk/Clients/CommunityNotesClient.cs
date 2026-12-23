@@ -42,6 +42,10 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
     public sealed class SearchEligiblePostsOptions
     {
         
@@ -146,6 +150,49 @@ public sealed class CommunityNotesClient
 
 
 
+
+
+
+
+
+
+    
+    public Task<DeleteCommunityNotesResponse> DeleteAsync(string id, CancellationToken cancellationToken = default)
+    {
+        
+        var path = "/2/notes/{id}";
+        
+        
+        path = path.Replace("{id}", XClient.EncodePathSegment(id));
+        
+        
+
+        var queryParams = new Dictionary<string, string>();
+        
+
+        var extraHeaders = new Dictionary<string, string>();
+        
+
+        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
+        object? requestBody = null;
+        var contentType = "application/json";
+
+        
+        return _client.SendJsonAsync<DeleteCommunityNotesResponse>(
+            new HttpMethod("DELETE"),
+            path,
+            queryParams,
+            extraHeaders,
+            requestBody,
+            contentType,
+            securitySchemes,
+            cancellationToken);
+        
+    }
+    
+
+    
+    
 
 
 
@@ -472,53 +519,6 @@ public sealed class CommunityNotesClient
         
         return _client.SendJsonAsync<CreateCommunityNotesResponse>(
             new HttpMethod("POST"),
-            path,
-            queryParams,
-            extraHeaders,
-            requestBody,
-            contentType,
-            securitySchemes,
-            cancellationToken);
-        
-    }
-    
-
-    
-    
-
-
-
-
-
-
-
-
-
-
-    
-    public Task<DeleteCommunityNotesResponse> DeleteAsync(string id, CancellationToken cancellationToken = default)
-    {
-        
-        var path = "/2/notes/{id}";
-        
-        
-        path = path.Replace("{id}", XClient.EncodePathSegment(id));
-        
-        
-
-        var queryParams = new Dictionary<string, string>();
-        
-
-        var extraHeaders = new Dictionary<string, string>();
-        
-
-        IReadOnlyList<string> securitySchemes = new[] { "OAuth2UserToken", "UserToken" };
-        object? requestBody = null;
-        var contentType = "application/json";
-
-        
-        return _client.SendJsonAsync<DeleteCommunityNotesResponse>(
-            new HttpMethod("DELETE"),
             path,
             queryParams,
             extraHeaders,

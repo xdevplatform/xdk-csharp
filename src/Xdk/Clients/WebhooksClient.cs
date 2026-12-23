@@ -104,10 +104,10 @@ public sealed class WebhooksClient
 
 
     
-    public Task<CreateWebhookReplayJobResponse> CreateWebhookReplayJobAsync(CreateWebhookReplayJobRequest body, CancellationToken cancellationToken = default)
+    public Task<GetWebhooksStreamLinksResponse> GetStreamLinksAsync(CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/webhooks/replay";
+        var path = "/2/tweets/search/webhooks";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -117,12 +117,12 @@ public sealed class WebhooksClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = body;
+        object? requestBody = null;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<CreateWebhookReplayJobResponse>(
-            new HttpMethod("POST"),
+        return _client.SendJsonAsync<GetWebhooksStreamLinksResponse>(
+            new HttpMethod("GET"),
             path,
             queryParams,
             extraHeaders,
@@ -429,10 +429,10 @@ public sealed class WebhooksClient
 
 
     
-    public Task<GetWebhooksStreamLinksResponse> GetStreamLinksAsync(CancellationToken cancellationToken = default)
+    public Task<CreateWebhookReplayJobResponse> CreateWebhookReplayJobAsync(CreateWebhookReplayJobRequest body, CancellationToken cancellationToken = default)
     {
         
-        var path = "/2/tweets/search/webhooks";
+        var path = "/2/webhooks/replay";
         
 
         var queryParams = new Dictionary<string, string>();
@@ -442,12 +442,12 @@ public sealed class WebhooksClient
         
 
         IReadOnlyList<string> securitySchemes = new[] { "BearerToken" };
-        object? requestBody = null;
+        object? requestBody = body;
         var contentType = "application/json";
 
         
-        return _client.SendJsonAsync<GetWebhooksStreamLinksResponse>(
-            new HttpMethod("GET"),
+        return _client.SendJsonAsync<CreateWebhookReplayJobResponse>(
+            new HttpMethod("POST"),
             path,
             queryParams,
             extraHeaders,
